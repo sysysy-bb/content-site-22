@@ -1,0 +1,142 @@
+@import '../../../assets/css/config.less';
+
+
+body {
+  margin: 0 auto;
+  width: 100%;
+  .text-info {
+    position: relative;
+    min-height: 100%;
+    // max-width: 1162px;
+    margin: 0 auto;
+    box-shadow: 0 7px 5px 1px rgba(0, 0, 0, 0.03), 0 22px 18px 1px rgba(0, 0, 0, 0.05), 0 100px 80px 1px rgba(0, 0, 0, 0.07);
+    .content-inner {
+      position: relative;
+      z-index: 999;
+      pointer-events: auto;
+    }
+    .text-content {
+      margin: 0 0 40px 0;
+      h2 {
+        margin: 0 auto;
+        color: #FFF;
+        font-family: "Arial Black";
+        text-align: center;
+        font-weight: 900;
+        font-size: 30px;
+        height: 100px;
+        line-height: 100px;
+        background-color: var(--theme-color);
+      }
+
+      h3 {
+        font-weight: 600;
+        color: black;
+        font-size: 20px;
+        line-height: 24px;
+        margin-bottom: 10px;
+      }
+
+      h4 {
+        font-weight: 600;
+        font-size: 14px;
+        color: black;
+        line-height: 20px;
+        margin-bottom: 10px;
+      }
+      div{
+        margin: 29px 75px;
+      }
+      p {
+        font-size: 14px;
+        color: #000;
+        line-height: 30px;
+        margin-bottom: 20px;
+      }
+
+      ul {
+        margin-bottom: 34px;
+
+        li {
+          color: black;
+          font-size: 14px;
+          line-height: 24px;
+        }
+      }
+
+      a {
+        color: #FB5092;
+      }
+
+      table{
+        table-layout: fixed;
+        width: 100% !important;
+        border: 1px solid var(--border_color);
+        overflow-x: auto;
+        margin-bottom: 34px;
+        border-collapse: collapse;
+        border-spacing: 0;
+        td{
+          padding: 12px 20px;
+          line-height: 24px;
+          font-size: 14px;
+          color: black;
+          border: 1px solid var(--border_color);
+        }
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 760px) {
+  body {
+    .text-info {
+      .text-content {
+        h2 {
+          font-size: 18px;
+          width: 100%;
+          height: 58px;
+          line-height: 58px;
+        }
+        .content-inner{
+          height: 70px;
+          margin:  0;
+          padding:5px 12px;
+          border-bottom: 1px solid var(--border_color);
+
+            .contact-img{
+              margin-left: 0;
+              height: 15px;
+              .back{
+                display: block;
+                width: 28px;
+                height: 28px;
+                background-image: url("../../content/images/back.png");
+                background-repeat: no-repeat;
+              }
+            }
+
+          .content-h3{
+            padding-left: 15px;
+            top: 40px;
+          }
+        }
+        div{
+          margin: 10px 30px;
+          
+        }
+      }
+    }
+  }
+}
+@media screen and(min-width:761px){
+  body {
+    .text-info {
+      .text-content {
+        .content-inner{
+          display: none;
+        }
+      }
+    }
+  }  
+}

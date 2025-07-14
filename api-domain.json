@@ -1,0 +1,50 @@
+{
+	"test": {
+		"adsTagHref": "https://sdk-test.beesads.com/v1/ads-tag.js",
+		"debugAdsTagHref": "https://sdk-test.beesads.com/v1/ads-tag.debug.js",
+		"host": "http://test-service.gamebridge.games",
+		"apiDomain": "http://test-service.gamebridge.games",
+		"imgDomain": "http://test-service.gamebridge.games/gamebridge/v1",
+		"videoDomain": "http://test-service.gamebridge.games/gamebridge/v1"
+	},
+	"pre-prod": {
+		"adsTagHref": "https://sdk-pre.beesads.com/v1/ads-tag.js",
+		"debugAdsTagHref": "https://sdk-pre.beesads.com/v1/ads-tag.debug.js",
+		"host": "http://gamebridge-go-server.game-publish-server-gcp-pro.svc.cluster.local:8089",
+		"apiDomain": "https://api.gamebridge.games",
+		"imgDomain": "https://img.enjoy4fun.com",
+		"videoDomain": "https://video.enjoy4fun.com"
+	},
+	"prod": {
+		"adsTagHref": "https://sdk.beesads.com/v1/ads-tag.js",
+		"debugAdsTagHref": "https://sdk.beesads.com/v1/ads-tag.debug.js",
+		"host": "http://gamebridge-go-server.game-publish-server-gcp-pro.svc.cluster.local:8089",
+		"apiDomain": "https://api.gamebridge.games",
+		"imgDomain": "https://img.enjoy4fun.com",
+		"videoDomain": "https://video.enjoy4fun.com"
+	},
+	"development": {
+		"adsTagHref": "https://sdk-test.beesads.com/v1/ads-tag.js",
+		"debugAdsTagHref": "https://sdk-test.beesads.com/v1/ads-tag.debug.js",
+		"host": "http://127.0.0.1:2204",
+		"apiDomain": "http://127.0.0.1:2204",
+		"imgDomain": "https://img.enjoy4fun.com",
+		"videoDomain": "https://video.enjoy4fun.com"
+	},
+	"qa": {
+		"adsTagHref": "https://sdk-test.beesads.com/v1/ads-tag.js",
+		"debugAdsTagHref": "https://sdk-test.beesads.com/v1/ads-tag.debug.js",
+		"host": "http://test-service.gamebridge.games",
+		"apiDomain": "http://test-service.gamebridge.games",
+		"imgDomain": "https://img.enjoy4fun.com",
+		"videoDomain": "http://test-service.gamebridge.games/gamebridge/v1"
+	},
+	"pro": {
+		"adsTagHref": "https://sdk.beesads.com/v1/ads-tag.js",
+		"debugAdsTagHref": "https://sdk-test.beesads.com/v1/ads-tag.debug.js",
+		"host": "https://service.gamebridge.games",
+		"apiDomain": "https://api.gamebridge.games",
+		"imgDomain": "https://img.enjoy4fun.com",
+		"videoDomain": "https://video.enjoy4fun.com"
+	}
+}

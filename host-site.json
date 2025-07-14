@@ -1,0 +1,141 @@
+{
+	"haokan.myworldfix.com": {
+		"siteId": "24787051",
+		"zoneMap": {
+			"300x250_mobile_content_top": "zone_44377",
+			"300x250_mobile_index_top": "zone_44378",
+			"interstitial_mobile": "zone_44379",
+			"anchor_mobile_bottom": "zone_44381",
+			"300x250_mobile_content_top_technology": "zone_44383",
+			"300x250_mobile_index_top_technology": "zone_44382",
+			"interstitial_mobile_technology": "zone_44384",
+			"anchor_mobile_bottom_technology": "zone_44385"
+		}
+	},
+	"todayfocus3.myworldfix.com": {
+		"siteId": "24787015",
+		"zoneMap": {
+			"300x250_mobile_content_top": "44026",
+			"300x250_mobile_index_top": "44025",
+			"interstitial_mobile": "44024",
+			"anchor_mobile_bottom": "44190",
+			"300x250_mobile_content_top_technology": "44192",
+			"300x250_mobile_index_top_technology": "44191",
+			"interstitial_mobile_technology": "44193",
+			"anchor_mobile_bottom_technology": "44194"
+		}
+	},
+	"todayfocus2.myworldfix.com": {
+		"siteId": "24787014",
+		"zoneMap": {
+			"300x250_mobile_content_top": "44023",
+			"300x250_mobile_index_top": "44022",
+			"interstitial_mobile": "44021",
+			"anchor_mobile_bottom": "44185",
+			"300x250_mobile_content_top_technology": "44187",
+			"300x250_mobile_index_top_technology": "44186",
+			"interstitial_mobile_technology": "44188",
+			"anchor_mobile_bottom_technology": "44189"
+		}
+	},
+	"todayfocus1.myworldfix.com": {
+		"siteId": "24787013",
+		"zoneMap": {
+			"300x250_mobile_content_top": "44020",
+			"300x250_mobile_index_top": "44019",
+			"interstitial_mobile": "44017",
+			"anchor_mobile_bottom": "44181",
+			"300x250_mobile_content_top_technology": "44183",
+			"300x250_mobile_index_top_technology": "44182",
+			"interstitial_mobile_technology": "44018",
+			"anchor_mobile_bottom_technology": "44184"
+		}
+	},
+	"button.myworldfix.com": {
+		"siteId": "24787007",
+		"zoneMap": {
+			"300x250_mobile_content_top": "43977",
+			"300x250_mobile_index_top": "43978",
+			"interstitial_mobile": "43979",
+			"anchor_mobile_bottom": "44066",
+			"300x250_mobile_content_top_technology": "44178",
+			"300x250_mobile_index_top_technology": "44177",
+			"interstitial_mobile_technology": "44179",
+			"anchor_mobile_bottom_technology": "44180"
+		}
+	},
+	"dreamefinance.myworldfix.com": {
+		"siteId": "24787023",
+		"zoneMap": {
+			"300x250_mobile_content_top": "zone_44119",
+			"300x250_mobile_index_top": "zone_44120",
+			"interstitial_mobile": "zone_44122",
+			"anchor_mobile_bottom": "zone_44121",
+			"300x250_mobile_content_top_technology": "44174",
+			"300x250_mobile_index_top_technology": "44173",
+			"interstitial_mobile_technology": "44175",
+			"anchor_mobile_bottom_technology": "44176"
+		}
+	},
+	"dreamefinance-a.myworldfix.com": {
+		"siteId": "site_24787027",
+		"zoneMap": {
+			"300x250_mobile_content_top": "zone_44148",
+			"300x250_mobile_index_top": "zone_44149",
+			"interstitial_mobile": "zone_44151",
+			"anchor_mobile_bottom": "zone_44150",
+			"300x250_mobile_content_top_technology": "44170",
+			"300x250_mobile_index_top_technology": "44169",
+			"interstitial_mobile_technology": "44171",
+			"anchor_mobile_bottom_technology": "44172"
+		}
+	},
+	"dreamefinance-b.myworldfix.com": {
+		"siteId": "site_24787028",
+		"zoneMap": {
+			"300x250_mobile_content_top": "zone_44152",
+			"300x250_mobile_index_top": "zone_44153",
+			"interstitial_mobile": "zone_44155",
+			"anchor_mobile_bottom": "zone_44154",
+			"300x250_mobile_content_top_technology": "44166",
+			"300x250_mobile_index_top_technology": "44165",
+			"interstitial_mobile_technology": "44167",
+			"anchor_mobile_bottom_technology": "44168"
+		}
+	},
+	"dreame.myworldfix.com": {
+		"siteId": "24787003",
+		"zoneMap": {
+			"300x250_mobile_content_top": "43923",
+			"300x250_mobile_index_top": "43924",
+			"interstitial_mobile": "43925",
+			"anchor_mobile_bottom": "44065",
+			"300x250_mobile_content_top_technology": "44162",
+			"300x250_mobile_index_top_technology": "44161",
+			"interstitial_mobile_technology": "44163",
+			"anchor_mobile_bottom_technology": "44164"
+		}
+	},
+	"www.myworldfix.com": {
+		"siteId": "24786993",
+		"zoneMap": {
+			"300x250_mobile_content_top": "43918",
+			"300x250_mobile_index_top": "43919",
+			"interstitial_mobile": "43920",
+			"300x250_mobile_content_top_technology": "44159",
+			"300x250_mobile_index_top_technology": "44158",
+			"interstitial_mobile_technology": "44160"
+		}
+	},
+	"default": {
+		"siteId": "24786993",
+		"zoneMap": {
+			"300x250_mobile_content_top": "43918",
+			"300x250_mobile_index_top": "43919",
+			"interstitial_mobile": "43920",
+			"300x250_mobile_content_top_technology": "44159",
+			"300x250_mobile_index_top_technology": "44158",
+			"interstitial_mobile_technology": "44160"
+		}
+	}
+}

@@ -1,0 +1,73 @@
+.header-component-mobile{ 
+	position: relative;
+	padding: 0;
+	height: 68px;
+	.header-content{
+		position: fixed;
+		width: 100%;
+		top: 0;
+		z-index: 2;
+		background-color: var(--header_bg_color);
+		padding: 0 20px;
+		border-bottom: 1px solid var(--border_color);
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		.title{
+			width: 101px;
+			height: 67px;
+			background-size: contain;
+			background-position: center left;
+			background-repeat: no-repeat;
+		}
+		.toSearch{
+			display: block;
+			width: 28px;
+			height: 28px;
+			background-image: url("../../assets/images/search.png");
+			background-repeat: no-repeat;
+		}
+	}
+	.header-content-input{
+		width: 95%;
+		position: absolute;
+		left:50%;
+		transform: translateX(-50%);
+		.header-input{
+			width: 100%;
+			line-height: 40px;
+			border-radius: 50px;
+			border:1px solid var(--border_color);
+			font-size: 20px;
+			padding: 0 60px;
+			box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); 
+		}
+		.header-input::placeholder {
+			color: #D0D0D0;
+		  }
+		.input-search{
+			position: absolute;
+			left: 30px;
+			top: 9px;
+		}
+		.input-delete{
+			position: absolute;
+			right: 30px;
+			top: 6px;
+		}
+		
+	}
+	.header-menu {
+		margin: 16px 28px;
+		a{
+			font-family: Poppins;
+			color: #181818;
+			font-weight: 500;
+			font-size: 14px;
+		}
+		a:hover{
+			font-weight: 800;
+			font-size: 18px;
+		}
+	}
+}

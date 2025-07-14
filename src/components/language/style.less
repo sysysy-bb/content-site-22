@@ -1,0 +1,250 @@
+.language-wrap {
+	position: fixed;
+	right: 24px;
+	top: 629px;
+	.language-switch {
+		display: flex;
+		align-items: center;
+		cursor: pointer;
+		justify-content: center;
+		width: 72px;
+		height: 72px;
+		border-radius: 50%;
+		flex-shrink: 0;
+		background-color: var(--card-bg-color);
+		&:hover{
+			background-color: rgba(0,0,0,0.4,);
+		}
+		.language-icon {
+			display: flex;
+			flex-direction: row;
+			align-items: center;
+			gap: 7px;
+
+			img {
+				width: 24px;
+				height: 24px;
+				margin: 0;
+			}
+
+			p {
+				text-transform: uppercase;
+				color: #000;
+				font-family: Inter;
+				font-size: 16px;
+				font-style: normal;
+				font-weight: 400;
+				line-height: normal;
+				letter-spacing: 0.16px;
+				// text-transform: capitalize;
+			}
+		}
+
+		img {
+			width: 36px;
+			height: 36px;
+			margin-right: 10px;
+			border-radius: 50%;
+		}
+
+		.display {
+			display: none;
+			// background-image: url(../../assets/images/union.svg);
+			background-position: center;
+			background-repeat: no-repeat;
+			background-size: contain;
+		}
+
+		&:hover {
+			.display {
+				display: block;
+				position: absolute;
+				top: 27px;
+				padding: 8px 14px 5px 15px;
+			}
+		}
+
+		p {
+			color: #fff;
+			font-size: 16px;
+		}
+	}
+
+	.language-slider {
+		display: none;
+		padding: 16px;
+		z-index: 100;
+		width: 242px;
+		height: 272px;
+		flex-shrink: 0;
+		border-radius: 12px;
+		background: #fff;
+		position: absolute;
+		right: 100px;
+		bottom: 0;
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		/* 将滚动条内嵌到容器内 */
+		scrollbar-gutter: stable;
+		/* 隐藏滚动条按钮并自定义滚动条样式 */
+		&::-webkit-scrollbar {
+			width: 8px; /* 滚动条宽度 */
+			height: 80%; /* 滚动条高度 */
+		}
+		&::-webkit-scrollbar-track {
+			background: #f0f5f8;
+			margin: 16px 0; /* 为滚动条轨道添加上下边距 */
+		}
+		&::-webkit-scrollbar-thumb {
+			border-radius: 12px;
+			background: #d5d5de;
+			margin: 16px 0; /* 为滚动条滑块添加上下边距 */
+		}
+		&::-webkit-scrollbar-button {
+			display: none; /* 隐藏滚动条按钮 */
+		}
+		&.active {
+			display: block;
+		}
+	}
+
+	.language-slider-background {
+		position: fixed;
+		top: 0;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		background-color: transparent;
+		z-index: 99;
+		transition: all 0.3s ease-in-out;
+		display: none;
+		&.active {
+			display: block;
+		}
+	}
+	.language-close {
+		margin-bottom: 24px;
+		cursor: pointer;
+		display: none;
+	}
+
+	.language-title {
+		color: #000;
+
+		font-family: Poppins;
+		font-size: 18px;
+		font-style: normal;
+		font-weight: 500;
+		line-height: normal;
+		text-transform: capitalize;
+		margin-bottom: 30px;
+	}
+
+	.language-list {
+		display: flex;
+		gap: 16px;
+		flex-direction: column;
+		gap: 16px;
+		.language-item {
+			display: flex;
+			align-items: center;
+			margin-bottom: 20px;
+			color: #000;
+			position: relative;
+			display: flex;
+			gap: 8px;
+			align-items: center;
+			height: 52px;
+			.language-item-name {
+				color: #000;
+				text-align: center;
+				font-family: Poppins;
+				font-size: 16px;
+				font-style: normal;
+				font-weight: 400;
+				line-height: 20.33px; /* 127.059% */
+				text-transform: capitalize;
+			}
+
+			.active {
+				color: #ff4a77;
+				text-align: center;
+				font-family: Poppins;
+				font-size: 16px;
+				font-style: normal;
+				font-weight: 500;
+				line-height: 20.33px; /* 127.059% */
+				text-transform: capitalize;
+			}
+
+			img {
+				width: 52px;
+				height: 34px;
+				border: 1px solid #eaf2ff;
+				object-fit: cover;
+				border-radius: 4px;
+			}
+
+			// p {
+			// 	color: #fff;
+			// 	font-size: 16px;
+			// }
+
+			.language-item-icon {
+				position: absolute;
+				top: 50%;
+				right: 10px;
+				transform: translateY(-50%);
+
+				svg {
+					width: 15px;
+					height: 15px;
+				}
+			}
+		}
+
+		.width-item {
+			width: 100%;
+		}
+	}
+}
+
+@media screen and (max-width: 768px) {
+	.language-wrap {
+		top: 73%;
+		.language-switch{
+			width: 54px;
+			height: 54px;
+		}
+		.language-slider-background {
+			display: none;
+			&.active {
+				display: none;
+			}
+		}
+		.language-slider {
+			position: fixed;
+			left: 0;
+			right: 0;
+			bottom: 0;
+			top: 0;
+			background-color: #fff;
+			width: 100vw;
+			height: 100vh;
+			border-radius: 0;
+			.language-list {
+				display: flex;
+				width: 100%;
+				border-radius: 12px;
+				background: #f8f8f8;
+				padding: 16px;
+				flex-direction: column;
+				align-items: flex-start;
+				gap: 10px;
+			}
+		}
+		.language-close {
+			display: block;
+		}
+	}
+}
