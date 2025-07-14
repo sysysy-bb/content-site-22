@@ -10,6 +10,7 @@ import PageHeader from '@components/page-header';
 import HeaderMobile from './header-mobile';
 import ContentLoadMore from '@components/loadMore';
 import Swiper from '@components/swiper';
+import MSearch from '@components/MSearch';
 export {
 	ContentCard,
 	ContentList,
@@ -22,5 +23,6 @@ export {
 	Footer,
 	PageHeader,
 	ContentLoadMore,
-	Swiper
+	Swiper,
+	MSearch
 }

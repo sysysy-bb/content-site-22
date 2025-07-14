@@ -1,26 +1,42 @@
-.header-component-mobile{ 
+.header-component-mobile {
 	position: relative;
 	padding: 0;
-	height: 68px;
-	.header-content{
-		position: fixed;
-		width: 100%;
-		top: 0;
-		z-index: 2;
-		background-color: var(--header_bg_color);
-		padding: 0 20px;
-		border-bottom: 1px solid var(--border_color);
+
+	.header-content {
 		display: flex;
+		width: 100%;
+
+		height: 63px;
+		padding: 16px;
 		justify-content: space-between;
 		align-items: center;
-		.title{
-			width: 101px;
-			height: 67px;
+		// flex-shrink: 0;
+		// position: fixed;
+		// width: 100%;
+		top: 0;
+		z-index: 2;
+		// background-color: var(--header_bg_color);
+
+
+		.title {
+			width: 200px;
+			height: 46px;
 			background-size: contain;
 			background-position: center left;
 			background-repeat: no-repeat;
+			background-image: url("../../assets/images/logoDefault.png");
+
 		}
-		.toSearch{
+
+		.right {
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			// margin-right:16px;
+
+		}
+
+		.toSearch {
 			display: block;
 			width: 28px;
 			height: 28px;
@@ -28,46 +44,169 @@
 			background-repeat: no-repeat;
 		}
 	}
-	.header-content-input{
+
+	.header-content-input {
 		width: 95%;
 		position: absolute;
-		left:50%;
+		left: 50%;
 		transform: translateX(-50%);
-		.header-input{
+
+		.header-input {
 			width: 100%;
 			line-height: 40px;
 			border-radius: 50px;
-			border:1px solid var(--border_color);
+			// border: 1px solid var(--border_color);
 			font-size: 20px;
 			padding: 0 60px;
-			box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); 
+			box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
 		}
+
 		.header-input::placeholder {
 			color: #D0D0D0;
-		  }
-		.input-search{
+		}
+
+		.input-search {
 			position: absolute;
 			left: 30px;
 			top: 9px;
 		}
-		.input-delete{
+
+		.input-delete {
 			position: absolute;
 			right: 30px;
 			top: 6px;
 		}
-		
+
 	}
+
 	.header-menu {
 		margin: 16px 28px;
-		a{
+
+		a {
 			font-family: Poppins;
 			color: #181818;
 			font-weight: 500;
 			font-size: 14px;
 		}
-		a:hover{
+
+		a:hover {
 			font-weight: 800;
 			font-size: 18px;
 		}
 	}
+
+	.menu,
+	.language-model {
+		position: fixed;
+		top: 0;
+		left: 0;
+		width: 100vw;
+		height: 100vh;
+		/* 动态高度 */
+		z-index: 2;
+		background-color: #fff;
+		padding: 91px 20px 0px 20px;
+		overflow-y: auto;
+
+		.close {
+			position: absolute;
+			right: 20px;
+			top: 25px;
+		}
+
+		.list {
+			display: flex;
+			flex-direction: column;
+			gap: 22px;
+
+			.list-item {
+				display: flex;
+				width: 100%;
+				padding: 14px 10px 14px 24px;
+				align-items: center;
+				gap: 10px;
+				border-radius: 8px;
+				border: 1px solid #e5e5e5;
+				color: #000;
+				// font-family: Poppins;category-list-box
+				font-size: 16px;
+				font-style: normal;
+				font-weight: 400;
+				line-height: normal;
+				text-transform: capitalize;
+			}
+
+			.active {
+				background: var(--theme-color);
+				border: none;
+				font-weight: 700;
+			}
+		}
+
+		.m-footer {
+			// position: fixed;
+			// bottom: 0;
+			z-index: 2;
+			display: flex;
+			width: 100%;
+			padding: 23px 39px;
+			flex-direction: column;
+			justify-content: center;
+			align-items: center;
+			gap: 24px;
+			border-radius: 16px;
+			background: #F4F4F4;
+
+			.top {
+				color: #000;
+				font-family: Poppins;
+				font-size: 14px;
+				font-style: normal;
+				font-weight: 500;
+				line-height: normal;
+				text-transform: capitalize;
+				display: flex;
+				align-items: center;
+				display: flex;
+				flex-direction: row;
+				/* 改为垂直排列 */
+				flex-wrap: wrap;
+				/* 允许换行 */
+				align-items: center;
+				/* 水平居中 */
+				justify-content: center;
+				/* 垂直居中 */
+				gap: 16px;
+
+			}
+
+			.top-item {
+
+
+				&::after {
+					content: '.';
+					margin-left: 16px;
+				}
+
+				&:last-child::after {
+					content: '';
+					margin: 0;
+				}
+			}
+
+			.bottom {
+				color: var(--gray-6, #ABAEB3);
+				text-align: right;
+				font-family: "Plus Jakarta Sans";
+				font-size: 12px;
+				font-style: normal;
+				font-weight: 300;
+				line-height: normal;
+			}
+		}
+
+
+	}
+
+
 }

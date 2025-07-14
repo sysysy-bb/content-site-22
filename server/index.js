@@ -23,7 +23,7 @@ axios.interceptors.response.use(
 
 // theme 默认值
 const themeDefault = {
-	logo: '/content-site/assets/logo.svg',
+	logo: '/content-site/assets/logoDefault.png',
 	icon: '/content-site/site-icon.ico',
 	title: 'content'
 }
