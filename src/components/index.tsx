@@ -10,6 +10,7 @@ import PageHeader from '@components/page-header';
 import HeaderMobile from './header-mobile';
 import ContentLoadMore from '@components/loadMore';
 import Swiper from '@components/swiper';
+import LinkOrA from './link-or-a';
 export {
 	ContentCard,
 	ContentList,
@@ -22,5 +23,6 @@ export {
 	Footer,
 	PageHeader,
 	ContentLoadMore,
-	Swiper
+	Swiper,
+	LinkOrA
 }

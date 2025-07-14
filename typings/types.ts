@@ -33,7 +33,7 @@ export interface IEnvMap {
 	imgDomain: string;
 	videoDomain: string;
 	siteId: string;
-	languageList: string;
+	languageList: Array<any>;
 	lang: string;
 	zoneMap: {
 		[key: string]: string;

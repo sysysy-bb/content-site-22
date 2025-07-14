@@ -1,6 +1,7 @@
 import { useState } from "preact/hooks";
 import cls from "classnames";
 import styles from "./style.less";
+import { IEnvMap } from "@types";
 
 interface IProps {
 	seoEnvMap: IEnvMap;
