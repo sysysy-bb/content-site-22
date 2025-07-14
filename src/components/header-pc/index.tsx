@@ -1,6 +1,6 @@
 import { useState } from 'preact/hooks';
 import cls from 'classnames';
-import defaultLogoUrl from '@assets/images/logo.svg'
+import defaultLogoUrl from '@assets/images/logoDefault.png'
 import searchUrl from '@assets/images/search.svg'
 import styles from './style.less';
 import { appendCreativeIdToHref } from '@utils';

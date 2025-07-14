@@ -23,7 +23,7 @@ axios.interceptors.response.use(
 
 // theme 默认值
 const themeDefault = {
-	logo: '/content-site/assets/logo.svg',
+	logo: '/content-site/assets/logoDefault.png',
 	icon: '/content-site/site-icon.ico',
 	title: 'content'
 }
@@ -140,7 +140,7 @@ const getSiteConfigByHostname = async function (url, hostname, imgDomain, creati
 			const { icon, logo, title, disableHeader, ...otherTheme }  = siteData.theme || {};
 			siteData.theme = {
 				icon: icon ? `${imgDomain}/site_icon/${icon}` : '/content-site/site-icon.ico',
-				logo: logo ? `${imgDomain}/site_logo/${logo}` : '/content-site/assets/logo.svg',
+				logo: logo ? `${imgDomain}/site_logo/${logo}` : '/content-site/assets/logoDefault.png',
 				title: title || hostname,
 				...otherTheme
 			}
