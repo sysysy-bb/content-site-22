@@ -2,7 +2,7 @@
 export interface ISystem {
 	isTablet: boolean;
 	isPhone: boolean;
-	isAndroid:boolean;
+	isAndroid: boolean;
 	isPC: boolean;
 }
 
@@ -53,6 +53,17 @@ export interface IEnvMap {
 	mainDomain?: string;
 	creativeId: string;
 	widgetId: string;
+}
+
+export interface ICategory {
+	id: number;
+	language: string;
+	name: string;
+}
+
+export interface ICategoryList {
+	listData: Array<IContent>,
+	category_name: string
 }
 
 //technology List
@@ -124,8 +135,8 @@ export interface IPolicyAndContact {
 }
 // 前端资源文件
 export interface IF2eFiles {
-    jsStr: string;
-    cssStr: string;
-    preactStr: string;
+	jsStr: string;
+	cssStr: string;
+	preactStr: string;
 	adsTagStr: string;
 }

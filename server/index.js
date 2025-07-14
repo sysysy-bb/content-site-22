@@ -265,7 +265,7 @@ app.get(['^/:lang/', '^/:lang/index.html', '^/:lang/home.html'], async function(
 	wgtNodeUtils.addCommonHeadersInfo(res);
 	const categoryList = await axios.get(`${API_PATH}/site/${siteId}/category`, {
 		params: {
-			page_size: 10,
+			page_size: 8,
 			page_index: 1,
 			language: lang.toUpperCase()
 		}
@@ -280,6 +280,27 @@ app.get(['^/:lang/', '^/:lang/index.html', '^/:lang/home.html'], async function(
 			site_id: siteId
 		}
 	})
+
+	// 获取分类的详细数据
+	const featchCategoryList =
+		seoCategoryListData.map((category, index) => {
+			return axios
+				.get(`${API_PATH}/summary/list2`, {
+					params: {
+						page_size: 12,
+						page_index: 1,
+						category_id: category.id,
+						site_id: siteId
+					},
+				})
+				.then((res) => {
+					return {
+						category_name: category.name,
+						listData: res.data.data,
+					};
+				});
+		}) || [];
+	let seoCategoryDataList = await Promise.all(featchCategoryList);
 
 	// 是否展示时间
 	const showTime = axios.get(`${API_GAME_BRIDGE_PATH}/site/${siteId}/property/content_time_show`);
@@ -311,7 +332,8 @@ app.get(['^/:lang/', '^/:lang/index.html', '^/:lang/home.html'], async function(
 				seoEnvMap,
 				seoCategoryListData,
 				seoActiveCategory: seoCategoryListData[0],
-				seoNewsListData
+				seoNewsListData,
+				seoCategoryDataList
 			}, f2eFiles));
 		}))
 		.catch(err => {
@@ -716,7 +738,7 @@ app.get(['^/:lang/search-result'], async function(req, res) {
 	// 添加公用头信息
 	wgtNodeUtils.addCommonHeadersInfo(res);
 
-	const searchResultList  = axios.get(`${API_PATH} `, {
+	const searchResultList  = axios.get(`${API_PATH}/summary/listForSearch`, {
 		params: {
 			page_size: 31,
 			page_index: 1,
@@ -725,14 +747,22 @@ app.get(['^/:lang/search-result'], async function(req, res) {
 		}
 	})
 
+	const categoryList = axios.get(`${API_PATH}/site/${siteId}/category`, {
+		params: {
+			page_size: 10,
+			page_index: 1,
+			language: lang.toUpperCase()
+		}
+	});
+
 	let sdkConfig = null;
 	if (creativeId) {
 		sdkConfig = axios.get(`${API_GAME_BRIDGE_PATH}/site/${siteId}/site-config?creative_id=${creativeId}`);
 	} else {
 		sdkConfig = axios.get(`${API_GAME_BRIDGE_PATH}/site/${siteId}/site-config`);
 	}
-	axios.all([wgtNodeUtils.getSdkF2eFiles(adsTagHrefUrl, ENV, { components, useSendFeiShu: true } ),sdkConfig, searchResultList])
-		.then(axios.spread((sdkF2eFilesRes, sdkSiteConfigRes, searchResultListRes) => {
+	axios.all([wgtNodeUtils.getSdkF2eFiles(adsTagHrefUrl, ENV, { components, useSendFeiShu: true } ),sdkConfig, searchResultList,categoryList])
+		.then(axios.spread((sdkF2eFilesRes, sdkSiteConfigRes, searchResultListRes,categoryListRes) => {
 			let sdkSiteConfigObj = {};
 			if (sdkSiteConfigRes && sdkSiteConfigRes.data && sdkSiteConfigRes.data.site_id === siteId) {
 				sdkSiteConfigObj = sdkSiteConfigRes.data;
@@ -748,7 +778,8 @@ app.get(['^/:lang/search-result'], async function(req, res) {
 			res.end(SSR(ENV, {
 				seoEnvMap,
 				seoSearchResultList,
-				seoSearchResult: search_result
+				seoSearchResult: search_result,
+				categoryListRes
 			}, f2eFiles));
 		}))
 		.catch(err => {
