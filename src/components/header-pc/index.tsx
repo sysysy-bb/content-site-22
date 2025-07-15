@@ -1,36 +1,79 @@
-import { useState } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
 import cls from 'classnames';
 import defaultLogoUrl from '@assets/images/logoDefault.png'
 import searchUrl from '@assets/images/search.svg'
 import styles from './style.less';
-import { appendCreativeIdToHref } from '@utils';
-import { ICategory, IEnvMap } from '@types';
-import Language from '@components/language';
+import { appendCreativeIdToHref, trackBiEvent } from '@utils';
+import { ICategory, IContent, IContentList, IEnvMap } from '@types';
 import { getLocale } from '@utils/locales';
 import LinkOrA from '@components/link-or-a';
+import LanguageList from './languageList';
+import CategoryListData from './CategoryListData';
+import { fetchSearchLists } from '@stores';
+import IsSearch from './isSearch';
+import { LazyImg } from '@components';
 
 interface IProps {
 	logo?: string,
 	searchResult?: string;
 	seoEnvMap: IEnvMap;
 	seoCategoryListData: Array<ICategory>;
+	ActiveCategory: string;
 }
+// 是否启用拉取
+let useFetch = false;
 
+// 每次拉取条数
+const PAGE_SIZE = 12;
+let nowPage = 1;
+let nowList: Array<IContent>;
 export default function HeaderPc(props: IProps) {
-	const { logo, searchResult, seoEnvMap, seoCategoryListData } = props
-	const { widgetId, creativeId, lang, languageList } = seoEnvMap;
+	const { logo, searchResult, seoEnvMap, seoCategoryListData, ActiveCategory } = props
+	const { widgetId, creativeId, lang, languageList, siteId } = seoEnvMap;
 	const [searchValue, setSearchValue] = useState(searchResult || '');
 	const [isLanguage, setIsLanguage] = useState(false)
+	const [isMore, setIsMore] = useState(false);
+	const [isSearch, setIsSearch] = useState(false);
+	const showTime = seoEnvMap && seoEnvMap.timeEnable && seoEnvMap.timeEnable.enable === false ? false : true;
+	const [listData, setListData] = useState<Array<IContent>>([]);
+	const [loading, setLoading] = useState(false);
+	const [time, setTime] = useState(null);
+	const [nextData, setNextData] = useState([]);
 
 	const handleSearch = () => {
+		setListData([])
 		if (searchValue) {
-			window.location.href = `/${lang}/search-result?search_result=${searchValue}`
+			setLoading(true);
+			fetchSearchLists({
+				page_size: PAGE_SIZE,
+				page_index: nowPage,
+				keyword: searchValue,
+				last_id: "",
+				site_id: siteId
+			}).then((res: IContentList) => {
+				const { data } = res;
+				nowList = listData.concat(data)
+				// console.log(nowList, 'nowList')
+				setNextData(data)
+				setListData(prevListData => {
+					const nowList = prevListData.concat(data);
+					// console.log(nowList, 'nowList');
+					return nowList; // Return the new array for the updated state
+				});
+				// 当存在数据 且 当前不为最后一页
+				if (data && data.length === PAGE_SIZE) {
+					useFetch = false;
+				}
+			}).finally(() => {
+				setLoading(false);
+			});
 		}
 	}
 	const inputKeyDown = (e: any) => {
-		if (searchValue && e.key === 'Enter') {
-			window.location.href = `/${lang}/search-result?search_result=${searchValue}`
+		if (e.key === 'Enter') {
+			handleSearch()
 		}
+
 	}
 	const inputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
 		setSearchValue(e.target.value)
@@ -68,15 +111,100 @@ export default function HeaderPc(props: IProps) {
 		}
 	]
 
+
+	// 发送事件
+	const sendEvent = (event_name: string) => {
+		const params: any = {
+			event_name,
+			page_id: ActiveCategory
+		}
+		if (event_name === 'page_leave') {
+			params.page_stayduration = (new Date().getTime() - time) / 1000
+		}
+		trackBiEvent(event_name, params);
+	}
+
+	// 滚动事件
+
+	var scrollSearch = () => {
+		// console.log(111);
+		if (!useFetch) {
+			nowPage = nowPage + 1;
+			useFetch = true;
+			// setLoading(true);
+			fetchSearchLists({
+				page_size: PAGE_SIZE,
+				page_index: nowPage,
+				keyword: searchValue,
+				last_id: nextData[nextData.length - 1]?.m_id,
+				site_id: siteId
+			}).then((res: IContentList) => {
+				const { data } = res;
+				nowList = listData.concat(data)
+				// console.log(nowList, 'nowList')
+				setNextData(data)
+				setListData(prevListData => {
+					const nowList = prevListData.concat(data);
+					// console.log(nowList, 'nowList');
+					return nowList; // Return the new array for the updated state
+				});
+				// 当存在数据 且 当前不为最后一页
+				if (data && data.length === PAGE_SIZE) {
+					useFetch = false;
+				}
+			}).finally(() => {
+				setLoading(false);
+			});
+		}
+
+	}
+
+
+	useEffect(() => {
+		// 发送gtm事件: 首页进入事件
+		// gtmEvent('search_result_pv', {
+		// 	event_label: 'search-result'
+		// });
+
+		// adsComponentsInit().then(() => {
+		// 	window.adsTag.cmd.push(() => {
+		// 		Object.keys(adsMap).forEach(adsId => {
+		// 			const { width, height, zoneId } = adsMap[adsId];
+		// 			const dom = document.querySelector(`[data-ads-id="${adsId}"]`);
+		// 			window.adsTag.renderAds(dom, width, height, zoneId);
+		// 		});
+		// 	});
+		// });
+
+		// category = activeCategory;
+		// setLoading(true);
+		setTime(new Date().getTime());
+	}, []);
+
+	// 绑定埋点事件
+	useEffect(() => {
+		if (!loading) {
+			return
+		}
+		sendEvent('page_reach');
+	}, [loading])
+
 	return (
 		<div className={styles['header-component']}>
 			<div className={styles["top"]}>
 				<div className={styles["header-lang"]}>
 					<div className={styles["header-policy"]}>
 						{
-							headerPolicy.map(item => {
+							headerPolicy.map((item, index) => {
 								return (
-									<a href={item.url} key={item.name} className={styles['header-policy-item']}>{item.name}</a>
+									<>
+										<a href={item.url} key={item.name} className={styles['header-policy-item']}>{item.name}</a>
+										{
+											index !== headerPolicy.length - 1 && (
+												<div className={styles["line"]} />
+											)
+										}
+									</>
 								)
 							})
 						}
@@ -92,51 +220,30 @@ export default function HeaderPc(props: IProps) {
 
 						{
 							isLanguage && (
-								<div className={styles["language-list"]}>
-									{
-										languageList.map(item => {
-											return (
-												<LinkOrA path={`/${item.code}`} className={`${styles["language-list-item"]} ${item.code === lang ? styles["active"] : ""}`}>{item.name}</LinkOrA>
-											)
-										})
-									}
-								</div>
+								<LanguageList lang={lang} languageList={languageList} setIsLanguage={setIsLanguage} />
 							)
 						}
 					</div>
-					{/* <Language seoEnvMap={seoEnvMap} /> */}
 				</div>
 				<div className={styles['header-wrap']}>
-					<a className={styles['title']} style={{ backgroundImage: logo ? `url(${logo})` : `url(${defaultLogoUrl})` }} href={appendCreativeIdToHref(`/${lang}`, creativeId, widgetId)} />
-					<div className={cls(styles['header-search'])}>
-						<img src={searchUrl} alt="" onClick={handleSearch} />
-						{/* <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-							<path d="M17.2049 15.952L21 19.7462L19.7462 21L15.952 17.2049C14.5402 18.3366 12.7842 18.9522 10.9748 18.9496C6.57271 18.9496 3 15.3769 3 10.9748C3 6.57271 6.57271 3 10.9748 3C15.3769 3 18.9496 6.57271 18.9496 10.9748C18.9522 12.7842 18.3366 14.5402 17.2049 15.952ZM15.4274 15.2945C16.5517 14.1379 17.1797 12.5878 17.1774 10.9748C17.1774 7.54829 14.4013 4.77218 10.9748 4.77218C7.54829 4.77218 4.77218 7.54829 4.77218 10.9748C4.77218 14.4013 7.54829 17.1774 10.9748 17.1774C12.5878 17.1797 14.1379 16.5517 15.2945 15.4274L15.4274 15.2945Z" fill="white" />
-						</svg> */}
-						{/* <input type="text" placeholder="Search..." value={searchValue} onChange={inputChange} onKeyDown={inputKeyDown} /> */}
-					</div>
+					<LinkOrA  className={styles['title']} path={appendCreativeIdToHref(`/${lang}`, creativeId, widgetId)} >
+						<LazyImg src={logo ? logo : defaultLogoUrl} alt={"logo"} />
+					</LinkOrA>
+					{/* <a  style={{ backgroundImage:  }}  /> */}
+					<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" onClick={() => { setIsSearch(!isSearch) }} className={styles['search-icon']}>
+						<path d="M17.2049 15.952L21 19.7462L19.7462 21L15.952 17.2049C14.5402 18.3366 12.7842 18.9522 10.9748 18.9496C6.57271 18.9496 3 15.3769 3 10.9748C3 6.57271 6.57271 3 10.9748 3C15.3769 3 18.9496 6.57271 18.9496 10.9748C18.9522 12.7842 18.3366 14.5402 17.2049 15.952ZM15.4274 15.2945C16.5517 14.1379 17.1797 12.5878 17.1774 10.9748C17.1774 7.54829 14.4013 4.77218 10.9748 4.77218C7.54829 4.77218 4.77218 7.54829 4.77218 10.9748C4.77218 14.4013 7.54829 17.1774 10.9748 17.1774C12.5878 17.1797 14.1379 16.5517 15.2945 15.4274L15.4274 15.2945Z" fill="white" />
+					</svg>
 				</div>
 			</div>
 			{
 				seoCategoryListData && seoCategoryListData.length > 0 && (
-					<div className={styles["bottom"]}>
-						<div className={styles["header-nav"]}>
-							{
-								seoCategoryListData.map((item, index) => {
-									let aHref = `/${lang}/list/${item.name}`;
-									return (
-										<LinkOrA path={appendCreativeIdToHref(
-											aHref,
-											creativeId,
-											widgetId
-										)}>
-											{item.name}
-										</LinkOrA>
-									)
-								})
-							}
-						</div>
-					</div>
+					<CategoryListData seoCategoryListData={seoCategoryListData} seoEnvMap={seoEnvMap} setIsMore={setIsMore} isMore={isMore} ActiveCategory={ActiveCategory} />
+				)
+			}
+
+			{
+				isSearch && (
+					<IsSearch scrollSearch={scrollSearch} showTime={showTime} loading={loading} imgDomain={seoEnvMap.imgDomain} listData={listData} setIsSearch={setIsSearch} isSearch={isSearch} lang={lang} searchValue={searchValue} inputChange={inputChange} inputKeyDown={inputKeyDown} handleSearch={handleSearch} />
 				)
 			}
 

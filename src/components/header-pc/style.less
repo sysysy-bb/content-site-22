@@ -1,8 +1,8 @@
 .header-component {
 	width: 100%;
-	position: fixed;
-	top: 0;
-	z-index: 99;
+	// position: fixed;
+	// top: 0;
+	// z-index: 99;
 	background: var(--theme-color);
 	display: flex;
 	flex-direction: column;
@@ -42,10 +42,17 @@
 					line-height: normal;
 					letter-spacing: 0.36px;
 					text-transform: capitalize;
+					white-space: nowrap;
 
 					&:hover {
 						color: #FFEB37;
 					}
+				}
+
+				.line {
+					width: 1px;
+					height: 10px;
+					background: rgba(255, 255, 255, 0.54);
 				}
 			}
 
@@ -64,6 +71,7 @@
 					align-items: flex-end;
 					justify-content: flex-end;
 					gap: 4px;
+					cursor: pointer;
 
 					.language-name {
 						color: #FFF;
@@ -81,52 +89,13 @@
 					}
 				}
 
-				.language-list {
-					width: 100%;
-					height: 100px;
-					overflow: hidden;
-					overflow-y: auto;
-					padding: 12px;
-					display: flex;
-					flex-direction: column;
-					align-items: center;
-					justify-content: center;
-					gap: 8px;
-					position: absolute;
-					background: #FFF;
-					border-radius: 8px;
-					top: 26px;
-					transition: all .3s ease-in-out;
 
-
-					.language-list-item {
-						border-radius: 8px;
-						border: 1px solid #E5E5E5;
-						display: flex;
-						width: 100%;
-						padding: 14px 10px 14px 24px;
-						align-items: center;
-						gap: 10px;
-
-						color: #000;
-						font-size: 16px;
-						font-style: normal;
-						font-weight: 400;
-						line-height: normal;
-						text-transform: capitalize;
-					}
-
-					.active {
-						background: rgba(206, 42, 45, 0.12);
-						color: #000;
-					}
-				}
 			}
 		}
 
 		.header-wrap {
 			width: 100%;
-			height: var(--header_height);
+			height: 46px;
 			margin: 0 auto;
 			display: flex;
 			align-items: center;
@@ -135,13 +104,21 @@
 
 			.title {
 				display: block;
-				width: 132px;
-				height: 68px;
-				background-image: url('/src/assets/images/logo.svg');
-				background-size: contain;
-				background-position: center left;
-				background-repeat: no-repeat;
-				margin-right: 8px;
+				width: 200px;
+				height: 46px;
+
+				img {
+					width: 100%;
+					height: 100%;
+					object-fit: cover;
+				}
+			}
+
+			.search-icon {
+				width: 24px;
+				height: 24px;
+				// margin-right: 12px;
+				cursor: pointer;
 			}
 
 			.header-search {
@@ -152,12 +129,7 @@
 				align-items: center;
 				padding: 10px 22px;
 
-				img {
-					width: 24px;
-					height: 24px;
-					margin-right: 12px;
-					cursor: pointer;
-				}
+
 
 				input {
 					outline: none;
@@ -174,5 +146,7 @@
 			}
 		}
 	}
+
+
 
 }

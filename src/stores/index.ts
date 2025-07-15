@@ -75,3 +75,15 @@ export const fetchResultList = (
 			});
 	});
 };
+
+
+export const fetchSearchLists = (params: IFetchListParams): Promise<IContentList> => {
+	return new Promise((resolve, reject) => {
+		basicService.get('/summary/listForSearch', { params }).then((res: any) => {
+			resolve(res || {});
+		})
+		.catch((err: any) => {
+			reject(err);
+		});
+	})
+} 

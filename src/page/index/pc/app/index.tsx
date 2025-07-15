@@ -16,7 +16,7 @@ export default function App(props: IProps) {
 
 	return (
 		<section className={styles['index-wrap-pc']}>
-			<HeaderPc logo={theme.logo} seoEnvMap={seoEnvMap} searchResult={""} />
+			<HeaderPc logo={theme.logo} seoEnvMap={seoEnvMap} searchResult={""} seoCategoryListData={seoCategoryListData} ActiveCategory={""} />
 		</section>
 	)
 }

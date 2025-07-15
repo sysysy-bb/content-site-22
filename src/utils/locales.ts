@@ -17,7 +17,9 @@ export const locales: { [key: string]: { [key: string]: string }} = {
         'learn more':'learn more',
         'see all':'see all',
         'popular news':'popular news',
-        'no result':'no result'
+        'no result':'no result',
+        'more': 'more',
+        'no_result': 'no result'
         
     },
     // 西班牙语
@@ -38,6 +40,8 @@ export const locales: { [key: string]: { [key: string]: string }} = {
         'see all':'Ver todo el contenido',
         'popular news':'Noticias populares',
         'no result':'Sin resultados',
+        'more': 'más',
+        'no_result': 'Ningún resultado'
     },
     // 法语
     'fr': {
@@ -57,6 +61,8 @@ export const locales: { [key: string]: { [key: string]: string }} = {
         'see all':'Voir tout le contenu',
         'popular news':'Nouvelles populaires',
         'no result':'Nenhum resultado',
+        'more': 'plus',
+        'no_result': 'Aucun résultat'
     },
     // 葡萄牙语
     'pt': {
@@ -76,6 +82,8 @@ export const locales: { [key: string]: { [key: string]: string }} = {
         'see all':'ver tudo',
         'popular news':'notícias populares',
         'no result':'nessun risultato',
+        'more': 'mais',
+        'no_result': 'sem resultado'
     },
     // 意大利语
     'it': {
@@ -95,6 +103,8 @@ export const locales: { [key: string]: { [key: string]: string }} = {
         'see all':'vedi tutto',
         'popular news':'notizie popolari',
         'no result':'nessun risultato',
+        'more': 'più',
+        'no_result': 'Nessun risultato'
     }
 }
 
@@ -102,6 +112,6 @@ export const getLocale = (lang: string, key: string, mainDomain?: string) => {
     if (locales[lang] && locales[lang][key]) {
         return locales[lang][key].replace('{mainDomain}', mainDomain || '')
     } else {
-        return key 
+        return locales['en'][key] || key; // 默认返回英文或原始key
     }
 }

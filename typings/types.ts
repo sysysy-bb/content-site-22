@@ -53,6 +53,7 @@ export interface IEnvMap {
 	mainDomain?: string;
 	creativeId: string;
 	widgetId: string;
+	hostname: string;
 }
 
 export interface ICategory {

@@ -23,7 +23,7 @@ axios.interceptors.response.use(
 
 // theme 默认值
 const themeDefault = {
-	logo: '/content-site/assets/logoDefault.png',
+	logo: '',
 	icon: '/content-site/site-icon.ico',
 	title: 'content'
 }
@@ -140,7 +140,7 @@ const getSiteConfigByHostname = async function (url, hostname, imgDomain, creati
 			const { icon, logo, title, disableHeader, ...otherTheme }  = siteData.theme || {};
 			siteData.theme = {
 				icon: icon ? `${imgDomain}/site_icon/${icon}` : '/content-site/site-icon.ico',
-				logo: logo ? `${imgDomain}/site_logo/${logo}` : '/content-site/assets/logoDefault.png',
+				logo: logo ? `${imgDomain}/site_logo/${logo}` : '',
 				title: title || hostname,
 				...otherTheme
 			}
@@ -379,13 +379,20 @@ app.get(['^/:lang/list/:category'], async function(req, res) {
 	// 添加公用头信息
 	wgtNodeUtils.addCommonHeadersInfo(res);
 
-	const categoryList = axios.get(`${API_PATH}/site/${siteId}/category`, {
+	const categoryList =  axios.get(`${API_PATH}/site/${siteId}/category`, {
 		params: {
 			page_size: 10,
 			page_index: 1,
 			language: lang.toUpperCase()
 		}
 	});
+
+	var categoryListData =  await categoryList;
+
+	// console.log('categoryListData', categoryListData.data.data);
+	
+
+	const index = categoryListData.data.data.findIndex(item => item.name === category);
 
 	// 是否展示时间
 	const showTime = axios.get(`${API_GAME_BRIDGE_PATH}/site/${siteId}/property/content_time_show`);
@@ -401,7 +408,7 @@ app.get(['^/:lang/list/:category'], async function(req, res) {
 		params: {
 			page_size: 12,
 			page_index: 1,
-			category_id: category,
+			category_id: categoryListData.data.data[index].id,
 			site_id: siteId
 		}
 	})
