@@ -401,7 +401,8 @@ app.get(['^/:lang/list/:category'], async function(req, res) {
 		params: {
 			page_size: 12,
 			page_index: 1,
-			category_id: category,
+			// category_id: category,
+			category:category,
 			site_id: siteId
 		}
 	})

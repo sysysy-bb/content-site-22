@@ -2,7 +2,7 @@ import styles from './style.less';
 import { useEffect, useRef } from 'preact/hooks';
 
 interface IProps {
-	loadMore: () => {}; // 加载更多数据的函数
+	loadMore: () => void; // 加载更多数据的函数
   	hasMore: boolean; // 是否还有更多数据
 }
 export default function LoadMore(props: IProps) {

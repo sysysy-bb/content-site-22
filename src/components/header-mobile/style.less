@@ -6,7 +6,7 @@
 		display: flex;
 		width: 100%;
 
-		height: 63px;
+		// height: 63px;
 		padding: 16px;
 		justify-content: space-between;
 		align-items: center;
@@ -20,11 +20,11 @@
 
 		.title {
 			width: 200px;
-			height: 46px;
+			height: 31px;
 			background-size: contain;
 			background-position: center left;
 			background-repeat: no-repeat;
-			background-image: url("../../assets/images/logoDefault.png");
+			// background-image: url("../../assets/images/logoDefault.png");
 
 		}
 
@@ -149,7 +149,7 @@
 			z-index: 2;
 			display: flex;
 			width: 100%;
-			padding: 23px 39px;
+			padding: 23px 25px;
 			flex-direction: column;
 			justify-content: center;
 			align-items: center;
@@ -159,7 +159,7 @@
 
 			.top {
 				color: #000;
-				font-family: Poppins;
+				// font-family: Poppins;
 				font-size: 14px;
 				font-style: normal;
 				font-weight: 500;
@@ -181,23 +181,21 @@
 			}
 
 			.top-item {
+				display: flex;
+				align-items: center;
+				gap: 16px;
 
-
-				&::after {
-					content: '.';
-					margin-left: 16px;
-				}
-
-				&:last-child::after {
-					content: '';
-					margin: 0;
+				
+				svg {
+					// margin-right: 16px;
+					flex-shrink: 0;
 				}
 			}
 
 			.bottom {
 				color: var(--gray-6, #ABAEB3);
 				text-align: right;
-				font-family: "Plus Jakarta Sans";
+				// font-family: "Plus Jakarta Sans";
 				font-size: 12px;
 				font-style: normal;
 				font-weight: 300;

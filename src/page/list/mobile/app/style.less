@@ -1,16 +1,47 @@
-.list-mobile-wrap{
-	.page-mobile-warp{
+.list-mobile-wrap {
+	.page-mobile-warp {
 		background-color: var(--theme-mobile-page-color);
-		.list-mobile-card-list{
-			.big-image-mobile-card{
+
+		.list-mobile-card-list {
+			.big-image-mobile-card {
 				border: 1px solid var(--border_color);
 				margin: 10px 0;
-				.title ,.time{
+
+				.title,
+				.time {
 					padding: 0 16px;
 				}
-				.image-card-category{
+
+				.image-card-category {
 					border-top-left-radius: 6px;
 				}
+			}
+		}
+	}
+
+	.list-card {
+		border-top: 0.5px solid #CCC;
+		width: 100%;
+
+		.list-content {
+			padding: 0 16px;
+			display: flex;
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 16px;
+			align-self: stretch;
+			width: 100%;
+
+			.list-title {
+				color: var(--theme-color);
+
+				/* lora/title/20 */
+				// font-family: Lora;
+				font-size: 20px;
+				font-style: normal;
+				font-weight: 700;
+				line-height: normal;
+				text-transform: capitalize;
 			}
 		}
 	}

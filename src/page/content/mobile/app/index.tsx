@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'preact/hooks';
-import { ContentList, BarHeader, Swiper, Footer ,HeaderMobile} from '@components'
+import { ContentList, BarHeader, Swiper, Footer, HeaderMobile } from '@components'
 import { fetchList } from '@stores';
-import { trackBiEvent, gtmEvent, getBrowser, adsComponentsInit, getAppBrowser, appendCreativeIdToHref ,getTimeSincePost, getFormattedDate} from '@utils';
+import { trackBiEvent, gtmEvent, getBrowser, adsComponentsInit, getAppBrowser, appendCreativeIdToHref, getTimeSincePost, getFormattedDate } from '@utils';
 import styles from './style.less';
 import { IContent, IContentList, IEnvMap } from '@types';
 import { SEARCH_AD_OPTIONS, PATTERN, REG_SEARCH_TAG, REG_CONTENT_PAGINATION } from '@constants';
@@ -26,7 +26,7 @@ const recommendAds = [
 
 // 2024-4-2 特殊处理 区分dreame搜索广告收益
 const DREAME_SITE = ['24787583', '24787636', 'site_24787027', '24787635', '24787003', 'site_24787028', '24787584'];
-let imgElements:any = [];
+let imgElements: any = [];
 
 interface IProps {
 	seoDetailsData: IContent;
@@ -34,9 +34,9 @@ interface IProps {
 	seoCategoryListData: Array<string>;
 }
 export default function App(props: IProps) {
-	
-	const { seoDetailsData, seoEnvMap ,	seoCategoryListData } = props;
-	let { id, title, content, published_time, category_name, imgs ,time_to_now } = seoDetailsData;
+
+	const { seoDetailsData, seoEnvMap, seoCategoryListData } = props;
+	let { id, title, content, published_time, category_name, imgs, time_to_now } = seoDetailsData;
 	const { zoneMap, isMobile, imgDomain, siteId, creativeId, theme } = seoEnvMap;
 	const { logo } = theme || {};
 	const [listData, setListData] = useState([]);
@@ -52,7 +52,7 @@ export default function App(props: IProps) {
 
 	const renderAdsDOM = (id: string, sizeW: number, sizeH: number) => {
 		const adsId = `ads-dom-${id}`;
-		if(!adsMap[adsId]) {
+		if (!adsMap[adsId]) {
 			adsMap[adsId] = {
 				width: sizeW,
 				height: sizeH,
@@ -66,7 +66,7 @@ export default function App(props: IProps) {
 
 	// 发送事件
 	const sendEvent = (event_name: string, pageCategory?: string) => {
-		const params:any = {
+		const params: any = {
 			event_name,
 			page_id: pageCategory || category_name
 		}
@@ -86,13 +86,13 @@ export default function App(props: IProps) {
 			const w = document.documentElement.clientWidth;
 			const useWebp = getBrowser() !== 'safari';
 			const suffix = useWebp ? '.webp' : '.jpeg';
-			const _imgs = imgs.map(item => `${imgDomain}/image/${w*1.5}*450/${item}${suffix}?type=news_icon`);
+			const _imgs = imgs.map(item => `${imgDomain}/image/${w * 1.5}*450/${item}${suffix}?type=news_icon`);
 			setImgArr(_imgs);
 		}
 		adsComponentsInit().then(() => {
 			window.adsTag.cmd.push(() => {
 				Object.keys(adsMap).forEach(adsId => {
-					const {width, height, zoneId} = adsMap[adsId];
+					const { width, height, zoneId } = adsMap[adsId];
 					const dom = document.querySelector(`[data-ads-id="${adsId}"]`);
 					window.adsTag.renderAds(dom, width, height, zoneId);
 				});
@@ -121,13 +121,13 @@ export default function App(props: IProps) {
 		sendEvent('news_page');
 		let isSendLeave = false;
 
-		window.addEventListener('pagehide', function(){
+		window.addEventListener('pagehide', function () {
 			if (!isSendLeave) {
 				sendEvent('news_page_leave');
 				isSendLeave = true;
 			}
 		}, false);
-		window.addEventListener('pagehide', function(){
+		window.addEventListener('pagehide', function () {
 			if (!isSendLeave) {
 				sendEvent('news_page_leave');
 				isSendLeave = true;
@@ -151,11 +151,11 @@ export default function App(props: IProps) {
 	const stringHtmlInsetAdDom = (stringHtml: string) => {
 		const parser = new DOMParser();
 		const doc = parser.parseFromString(stringHtml, 'text/html');
-		let pElements:any = [];
+		let pElements: any = [];
 		if (isSpecial) {
 			imgElements = doc.querySelectorAll('img');
-			imgElements.forEach((img:HTMLElement, index:number)=> {
-				img.setAttribute('loading','lazy');
+			imgElements.forEach((img: HTMLElement, index: number) => {
+				img.setAttribute('loading', 'lazy');
 				const adDom = createAdDom(`content-ad-${index}`);
 				img.insertAdjacentElement('afterend', adDom);
 			})
@@ -216,7 +216,7 @@ export default function App(props: IProps) {
 	const handleMoreClick = () => {
 		window.adsTag.cmd.push(() => {
 			if (isSpecial) {
-				imgElements.forEach((_:HTMLElement, index:number) => {
+				imgElements.forEach((_: HTMLElement, index: number) => {
 					if (index === 0) {
 						window.adsTag.renderAds(document.querySelector(`#content-ad-${index}`), 300, 250, zoneMap['300x250_mobile_content_middle_1']);
 					}
@@ -253,7 +253,7 @@ export default function App(props: IProps) {
 			if (imgArr.length === 1) {
 				return (
 					<div className="carousel">
-						<img src={imgArr[0]} alt=""/>
+						<img src={imgArr[0]} alt="" />
 					</div>
 				)
 			}
@@ -274,27 +274,36 @@ export default function App(props: IProps) {
 	if (!loading) {
 		return null
 	}
+	function formatDateTimeLocal(timeString: string) {
+		const date = new Date(timeString)
+		const year = date.getFullYear()
+		const month = String(date.getMonth() + 1).padStart(2, "0")
+		const day = String(date.getDate()).padStart(2, "0")
+		const hours = String(date.getHours()).padStart(2, "0")
+		const mins = String(date.getMinutes()).padStart(2, "0")
+		return `${year}-${month}-${day} ${hours}:${mins}`
+	}
 
 	return (
 		<>
-			<HeaderMobile seoEnvMap={seoEnvMap} useMenu={false} seoCategoryListData={seoCategoryListData} activeCategory={''}/>
+			<HeaderMobile seoEnvMap={seoEnvMap} useMenu={false} seoCategoryListData={seoCategoryListData} seoActiveCategory={""} />
 			<section className={styles["content-wrap"]}>
 				<div className={styles["content-text"]}>
-					<div className={styles["text-wrap"]} style={{ maxHeight: showMore ? '96px' : 'none' }}>
-						{ renderImg() }
+					<div className={styles["text-wrap"]} >
+						{/* { renderImg() } */}
 						<h1 className={styles["title"]}>
 							{title}
 							<span className={styles["title-time"]}>
-							{
-								getFormattedDate(published_time)
-							}
+								{
+									formatDateTimeLocal(published_time)
+								}
 							</span>
 						</h1>
-						<BarHeader headerName="Instructions"/>
-						<div className={styles["text"]} dangerouslySetInnerHTML={{__html: contentHtml}}/>
+						{/* <BarHeader headerName="Instructions"/> */}
+						<div className={styles["text"]} dangerouslySetInnerHTML={{ __html: contentHtml }} />
 					</div>
 				</div>
-				<Footer seoEnvMap={seoEnvMap}/>
+				{/* <Footer seoEnvMap={seoEnvMap}/> */}
 			</section>
 		</>
 	);
