@@ -3,6 +3,8 @@ import { adsComponentsInit, trackBiEvent } from '@utils';
 import { fetchList } from '@stores';
 import styles from './style.less';
 import { IContent, IContentList, IEnvMap } from '@types';
+import { ContentLoadMore, HeaderMobile } from '@components';
+import ListCard from './ListCard';
 
 interface IProps {
 	seoCategory: string;
@@ -107,7 +109,23 @@ export default function App(props: IProps) {
 	}, [])
 	return (
 		<section className={styles['list-mobile-wrap']}>
-			list - mobile
+			<HeaderMobile seoEnvMap={seoEnvMap} useMenu={false} seoCategoryListData={seoCategoryListData} seoActiveCategory={seoCategory} />
+			<div className={styles["list-card"]}>
+				<div className={styles["list-content"]}>
+					<div className={styles["list-title"]}>
+						{seoCategory}
+					</div>
+					<>
+						{listData.map((item,index)=>{
+							
+							return <ListCard  content={item} category={seoCategory} imgDomain={imgDomain} creativeId={creativeId} key={index} seoEnvMap={seoEnvMap}/>
+						})}
+					</>
+				</div>
+			</div>
+			<ContentLoadMore  loadMore={loadMoreData}
+				hasMore={hasMore}
+				/>
 		</section>
 	);
 }

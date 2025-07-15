@@ -52,7 +52,7 @@ export default function HeaderMobile(props: IProps) {
 	return (
 		<div className={styles['header-component-mobile']}>
 			<div className={styles['header-content']}>
-				<a className={styles['title']} href={appendCreativeIdToHref('/', creativeId)} title="Maticoo News" />
+				<a className={styles['title']} style={{ backgroundImage: `url(${logo ? logo : defaultLogo})` }} href={appendCreativeIdToHref('/', creativeId)} title="Maticoo News" />
 				<div className={styles['right']}>
 					<svg onClick={() => setShowMenu(true)} xmlns="http://www.w3.org/2000/svg" width="24" height="25" viewBox="0 0 24 25" fill="none">
 						<path d="M4.125 18.875H19.875M4.125 12.875H19.875M4.125 6.875H19.875" stroke="black" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" />
@@ -109,7 +109,7 @@ export default function HeaderMobile(props: IProps) {
 										<a href={appendCreativeIdToHref(`/${lang}/list/${item.name}`,
 											creativeId)} className={cls(
 												styles["list-item"],
-												seoActiveCategory.name === item.name &&
+												seoActiveCategory === item.name &&
 												styles["active"]
 											)}>
 											{item.name}
@@ -127,9 +127,9 @@ export default function HeaderMobile(props: IProps) {
 											>
 												{getLocale(lang, "about_us")}
 											</a>
-											{/* <svg xmlns="http://www.w3.org/2000/svg" width="3" height="3" viewBox="0 0 3 3" fill="none">
+											<svg xmlns="http://www.w3.org/2000/svg" width="3" height="3" viewBox="0 0 3 3" fill="none">
 												<circle cx="1.5" cy="1.5" r="1" fill="#474747" />
-											</svg> */}
+											</svg>
 										</div>
 										<div className={styles["top-item"]}>
 											<a
@@ -140,9 +140,9 @@ export default function HeaderMobile(props: IProps) {
 											>
 												{getLocale(lang, "privacy_policy")}
 											</a>
-											{/* <svg xmlns="http://www.w3.org/2000/svg" width="3" height="3" viewBox="0 0 3 3" fill="none">
+											<svg xmlns="http://www.w3.org/2000/svg" width="3" height="3" viewBox="0 0 3 3" fill="none">
 												<circle cx="1.5" cy="1.5" r="1" fill="#474747" />
-											</svg> */}
+											</svg>
 										</div>
 										<div className={styles["top-item"]}>
 											<a
@@ -157,9 +157,9 @@ export default function HeaderMobile(props: IProps) {
 
 										</div>
 										<div className={styles["top-item"]}>
-											{/* <svg xmlns="http://www.w3.org/2000/svg" width="3" height="3" viewBox="0 0 3 3" fill="none">
+											<svg xmlns="http://www.w3.org/2000/svg" width="3" height="3" viewBox="0 0 3 3" fill="none">
 												<circle cx="1.5" cy="1.5" r="1" fill="#474747" />
-											</svg> */}
+											</svg>
 											<a
 												href={appendCreativeIdToHref(
 													`/${lang}/terms-of-use`,
@@ -168,9 +168,9 @@ export default function HeaderMobile(props: IProps) {
 											>
 												{getLocale(lang, "terms_of_use")}
 											</a>
-											{/* <svg xmlns="http://www.w3.org/2000/svg" width="3" height="3" viewBox="0 0 3 3" fill="none">
+											<svg xmlns="http://www.w3.org/2000/svg" width="3" height="3" viewBox="0 0 3 3" fill="none">
 												<circle cx="1.5" cy="1.5" r="1" fill="#474747" />
-											</svg> */}
+											</svg>
 										</div>
 										<div onClick={() => {
 											setShowLanguage(true); 
