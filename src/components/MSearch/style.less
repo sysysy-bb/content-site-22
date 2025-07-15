@@ -1,0 +1,59 @@
+.m-search-warp {
+    width: 100vw;
+    height: 100vh;
+    background: #fff;
+    overflow-y: auto;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 2;
+
+    .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        cursor: pointer;
+        margin:30px 20px 25px 23px;
+    }
+
+    .close {
+        display: flex;
+        width: 30px;
+        height: 30px;
+        padding: 3px;
+        justify-content: center;
+        align-items: center;
+        flex-shrink: 0;
+        cursor: pointer;
+        // position: absolute;
+        // top: 37px;
+        // left: 20px;
+
+    }
+
+    .input {
+        display: flex;
+        width: 306px;
+        padding: 10px 20px 10px 20px;
+        align-items: flex-start;
+        gap: 13px;
+        border-radius: 58px;
+        border: 2px solid var(--theme-color);
+        background: #FFF;
+        // position: absolute;
+        // top: 30px;
+        // right: 20px;
+
+        input {
+            border: none;
+            outline: none;
+            color: #000;
+            font-family: Poppins;
+            font-size: 14px;
+            font-style: normal;
+            font-weight: 500;
+            line-height: normal;
+            text-transform: capitalize;
+        }
+    }
+}

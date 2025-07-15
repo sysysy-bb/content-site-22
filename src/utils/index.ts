@@ -313,3 +313,20 @@ export const appendCreativeIdToHref = (href: string, creativeId: string, widgetI
 	}
 	return `${href}?w_cid=${creativeId}&w_id=${widgetId}`;
 }
+// 防抖函数
+export const debounce = <T extends any[]>(
+	func: (...args: T) => void,
+	wait: number
+) => {
+	let timeout: ReturnType<typeof setTimeout>;
+	const debouncedFunction = function (...args: T) {
+		clearTimeout(timeout);
+		timeout = setTimeout(() => {
+			func.apply(this, args);
+		}, wait);
+	};
+	debouncedFunction.cancel = () => {
+		clearTimeout(timeout);
+	};
+	return debouncedFunction;
+};

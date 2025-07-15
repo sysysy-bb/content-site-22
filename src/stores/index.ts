@@ -60,3 +60,18 @@ interface IFetchCodeRes {
 export const fetchCopyCode = (params: any): Promise<IFetchCodeRes> => {
 	return couponService.get('/shop', { params })
 }
+
+export const fetchResultList = (
+	params: IFetchListParams
+): Promise<IContentList> => {
+	return new Promise((resolve, reject) => {
+		basicService
+			.get("/summary/listForSearch", { params })
+			.then((res: any) => {
+				resolve(res || {});
+			})
+			.catch((err: any) => {
+				reject(err);
+			});
+	});
+};
