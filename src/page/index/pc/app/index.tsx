@@ -2,7 +2,7 @@
 import { useState, useEffect } from 'preact/hooks';
 import styles from './style.less';
 import { ICategory, ICategoryList, IEnvMap } from '@types';
-import { HeaderPc } from '@components';
+import HeaderPc from '@components/header-pc';
 
 interface  IProps {
 	seoEnvMap: IEnvMap;
