@@ -1,33 +1,48 @@
+import { useState } from "preact/hooks";
 import LazyImage from "@components/lazy-img";
 import styles from "./style.less";
 import { appendCreativeIdToHref, getFormattedDate, getScaleImgSrc } from "@utils";
 import { trackBiEvent } from "@utils";
 import { gtmEvent } from "@utils";
 import cls from "classnames";
+import { fetchList } from "@stores";
+import { IEnvMap } from "@types";
+import { ContentLoadMore } from "@components";
 interface IProps {
-    item: any
+    list: any[]
     imgDomain: string;
     creativeId: string;
     lang: string;
     showTime: boolean;
+    category: string;
+
+
 }
+// 每次拉取条数
+const PAGE_SIZE = 12;
+let nowPage = 2;
 export default function LikeList(props: IProps) {
 
-    const { item, imgDomain, creativeId, lang, showTime } = props;
-    const { title, type, path, published_time, category,id } = item;
+    const { imgDomain, creativeId, lang, showTime, list, category} = props;
+    const [listData, setListData] = useState(list);
+
+
+    const [hasMore, setHasMore] = useState(true); // 是否有更多数据
+    // const { title, type, path, published_time, category, id } = item;
     // type[1.站点内容, 2.search广告]
-    const isSelfContent = type === 1;
+
 
     // const href = isSelfContent ? `/${id}` : link;
-    const href = appendCreativeIdToHref(`/${lang}/${path || id}`, creativeId);
+    // const href = appendCreativeIdToHref(`/${lang}/${path || id}`, creativeId);
 
-    const onContentClick = () => {
+    const onContentClick = (type: number, category: string, title: string) => {
+        const isSelfContent = type === 1;
         if (!isSelfContent) {
             return;
         }
         const params = {
             event_name: "news_click",
-            page_id: category[0],
+            page_id: category,
         };
         trackBiEvent("news_click", params);
 
@@ -36,16 +51,47 @@ export default function LikeList(props: IProps) {
             event_label: title,
         });
     };
-    
+    const loadMoreData = async () => {
+
+        if (!hasMore) return;
+        fetchList({
+            page_index: nowPage,
+            page_size: PAGE_SIZE,
+            category: category,
+            last_published_time: listData[listData.length - 1].published_time,
+            last_id: listData[listData.length - 1].id
+        }).then((res) => {
+            setListData((prevData) => [...prevData, ...res.data]);
+            nowPage++;
+            if (res.data.length < PAGE_SIZE) {
+                setHasMore(false);
+            }
+        })
+
+    }
+
     return (
-        <a className={cls(styles["result-card"])} href={href} onClick={onContentClick}>
-            <div className={styles["img"]}>
-                <LazyImage src={getScaleImgSrc(item, imgDomain, '157*131')} alt={title} />
-            </div>
-            <div className={styles["right"]}>
-                <div className={styles["title"]}>{title}</div>
-                <div className={styles["time"]}>{showTime && getFormattedDate(published_time)}</div>
-            </div>
-        </a>
+        <>
+            {
+                listData.map((item, index) => {
+                    return (
+                        <>
+                            <a className={cls(styles["result-card"])} href={appendCreativeIdToHref(`/${lang}/${item.path || item.id}`, creativeId)} onClick={() => onContentClick(item.type, item.category[0], item.title)}
+                            >
+                                <div className={styles["img"]}>
+                                    <LazyImage src={getScaleImgSrc(item, imgDomain, '157*131')} alt={item.title} />
+                                </div>
+                                <div className={styles["right"]}>
+                                    <div className={styles["title"]}>{item.title}</div>
+                                    <div className={styles["time"]}>{showTime && getFormattedDate(item.published_time)}</div>
+                                </div>
+                            </a>
+                           
+                        </>
+                    )
+                })
+            }
+             <ContentLoadMore  loadMore={loadMoreData} hasMore={hasMore} />
+        </>
     )
 }

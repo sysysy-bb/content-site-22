@@ -7,6 +7,7 @@ import { getScaleImgSrc } from '@utils';
 import Scroll from './Scroll';
 import ContentOne from "./ContentOne";
 import ContentTwo from "./ContentTwo";
+import LikeList from "./LikeList";
 interface IProps {
 	seoActiveCategory: string;
 	seoEnvMap: IEnvMap;
@@ -169,6 +170,7 @@ export default function App(props: IProps) {
 				</svg>
 				<div className={styles["like"]}>
 					<div className={styles["like-title"]}>You may like</div>
+					<LikeList category={seoCategoryDataList[2].category_name} list={seoCategoryDataList[2].listData} imgDomain={imgDomain} creativeId={creativeId} lang={lang} showTime={showTime} />
 				</div>
 			</div>
 		</section>
