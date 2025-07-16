@@ -84,7 +84,7 @@ export default function CategoryListData(props: IProps) {
 								<div className={styles["header-nav-item-more"]}>
 									{getLocale(lang, "more")}
 								</div>
-								<svg xmlns="http://www.w3.org/2000/svg" width="16" height="17" viewBox="0 0 16 17" fill="none">
+								<svg xmlns="http://www.w3.org/2000/svg" width="16" height="17" viewBox="0 0 16 17" fill="none" className={isMore ? styles["header-nav-item-more-icon"] : styles[""]}>
 									<path d="M4 7.18L8 11.18L12 7.18L11.06 6.24L8 9.29333L4.94 6.24L4 7.18Z" fill="white" />
 								</svg>
 							</div>

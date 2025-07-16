@@ -213,7 +213,7 @@ export default function HeaderPc(props: IProps) {
 
 						<div className={styles["language-item"]} onClick={() => { setIsLanguage(!isLanguage) }}>
 							<div className={styles["language-name"]}>{lang}</div>
-							<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" className={styles["language-icon"]}>
+							<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" className={cls(styles["language-icon"], isLanguage ? styles["language-icon-active"] : "")}>
 								<path d="M8 11L4.5359 6.5L11.4641 6.5L8 11Z" fill="white" fill-opacity="0.5" />
 							</svg>
 						</div>
