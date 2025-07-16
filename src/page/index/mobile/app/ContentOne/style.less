@@ -1,0 +1,41 @@
+.list-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    align-self: stretch;
+    width: 100%;
+
+    // .img {
+
+    //     align-self: stretch;
+    //     width: 100%;
+    //     background-position: center;
+    //     background-size: cover;
+    //     background-repeat: no-repeat;
+
+        img {
+            height: 207px;
+            width: 100%;
+            object-fit: cover;
+        }
+    // }
+
+    .title {
+        color: #000;
+        // font-family: Inter;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 600;
+        line-height: 22px;
+        /* 137.5% */
+        letter-spacing: 0.48px;
+        // text-transform: capitalize;
+        //两行 
+        overflow: hidden;
+        text-overflow: ellipsis;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+    }
+}

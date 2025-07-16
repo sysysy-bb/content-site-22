@@ -5,16 +5,19 @@ import { IEnvMap } from 'src/type';
 import LazyImage from '@components/lazy-img';
 import { getScaleImgSrc } from '@utils';
 import Scroll from './Scroll';
+import ContentOne from "./ContentOne";
+import ContentTwo from "./ContentTwo";
 interface IProps {
 	seoActiveCategory: string;
 	seoEnvMap: IEnvMap;
 	seoNewsListData: any;
 	seoCategoryListData: any;
+	seoCategoryDataList: any;
 }
 export default function App(props: IProps) {
-	const { seoActiveCategory, seoEnvMap, seoNewsListData, seoCategoryListData } = props;
+	const { seoActiveCategory, seoEnvMap, seoNewsListData, seoCategoryListData, seoCategoryDataList } = props;
 	const showTime = seoEnvMap && seoEnvMap.timeEnable && seoEnvMap.timeEnable.enable === false ? false : true;
-	const { imgDomain, lang } = seoEnvMap;
+	const { imgDomain, lang, creativeId } = seoEnvMap;
 	const scrollRef = useRef<HTMLDivElement>(null);
 	const [canScrollLeft, setCanScrollLeft] = useState(false);
 	const [canScrollRight, setCanScrollRight] = useState(false);
@@ -60,13 +63,14 @@ export default function App(props: IProps) {
 				<div className={styles["arrow"]}>
 					<svg
 						onClick={() => canScrollLeft && scrollByWidth("left")}
-						style={{ opacity: canScrollLeft ? 1 : 0.3, cursor: canScrollLeft ? "pointer" : "not-allowed" }}
+						style={{ opacity: canScrollLeft ? 1 : 0.4, cursor: canScrollLeft ? "pointer" : "not-allowed" }}
 						xmlns="http://www.w3.org/2000/svg"
 						width="24" height="24" viewBox="0 0 24 24" fill="none"
 					>
-						<path d="M10 16L6 12M6 12L10 8M6 12H18"
+						<path
+							d="M10 16L6 12M6 12L10 8M6 12H18"
 							stroke="black"
-							strokeOpacity="0.4"
+							strokeOpacity={canScrollLeft ? 1 : 0.4}
 							strokeWidth="1.5"
 							strokeMiterlimit="10"
 							strokeLinecap="round"
@@ -75,12 +79,14 @@ export default function App(props: IProps) {
 					</svg>
 					<svg
 						onClick={() => canScrollRight && scrollByWidth("right")}
-						style={{ opacity: canScrollRight ? 1 : 0.3, cursor: canScrollRight ? "pointer" : "not-allowed" }}
+						style={{ opacity: canScrollRight ? 1 : 0.4, cursor: canScrollRight ? "pointer" : "not-allowed" }}
 						xmlns="http://www.w3.org/2000/svg"
 						width="24" height="24" viewBox="0 0 24 24" fill="none"
 					>
-						<path d="M14 16L18 12M18 12L14 8M18 12H6"
+						<path
+							d="M14 16L18 12M18 12L14 8M18 12H6"
 							stroke="black"
+							strokeOpacity={canScrollRight ? 1 : 0.4}
 							strokeWidth="1.5"
 							strokeMiterlimit="10"
 							strokeLinecap="round"
@@ -111,6 +117,58 @@ export default function App(props: IProps) {
 							);
 						})
 					}
+				</div>
+				<div className={styles["category-show"]}>
+					<div className={styles["category-title"]}>{seoCategoryDataList[0].category_name}</div>
+					<div className={styles["category-card"]}>
+						{
+							seoCategoryDataList[0].listData.slice(0, 5).map((item, index) => {
+								return <ContentOne content={item} category={seoCategoryDataList[0].category_name} imgDomain={imgDomain} creativeId={creativeId} seoEnvMap={seoEnvMap} />
+							})
+						}
+					</div>
+
+				</div>
+				<div className={styles["category-show-t"]}>
+					<div className={styles["category-title"]}>{seoCategoryDataList[1].category_name}</div>
+					<div className={styles["category-card"]}>
+						{
+							seoCategoryDataList[1].listData.slice(0, 5).map((item, index) => {
+								return <ContentTwo content={item} category={seoCategoryDataList[1].category_name} imgDomain={imgDomain} creativeId={creativeId} seoEnvMap={seoEnvMap} />
+							})
+						}
+					</div>
+				</div>
+				<svg
+					xmlns="http://www.w3.org/2000/svg"
+					className={styles["long-divider"]}
+					viewBox="0 0 390 1"
+					fill="none"
+				>
+					<path d="M0 0.5H390" stroke="#CCCCCC" strokeWidth="0.5" />
+				</svg>
+
+				<div className={styles["category-list"]}>
+					{
+						seoCategoryListData.slice(2).map((item, index) => {
+							return (
+								<div className={styles["category-item"]}>
+									{item.name}
+								</div>
+							)
+						})
+					}
+				</div>
+				<svg
+					xmlns="http://www.w3.org/2000/svg"
+					className={styles["long-divider"]}
+					viewBox="0 0 390 1"
+					fill="none"
+				>
+					<path d="M0 0.5H390" stroke="#CCCCCC" strokeWidth="0.5" />
+				</svg>
+				<div className={styles["like"]}>
+					<div className={styles["like-title"]}>You may like</div>
 				</div>
 			</div>
 		</section>
