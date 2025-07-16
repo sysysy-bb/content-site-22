@@ -12,6 +12,7 @@ import ContentLoadMore from '@components/loadMore';
 import Swiper from '@components/swiper';
 import MSearch from '@components/MSearch';
 import LinkOrA from './link-or-a';
+import IndexSwiper from './index-swiper';
 export {
 	ContentCard,
 	ContentList,
@@ -26,5 +27,6 @@ export {
 	ContentLoadMore,
 	Swiper,
 	MSearch,
-	LinkOrA
+	LinkOrA,
+	IndexSwiper
 }

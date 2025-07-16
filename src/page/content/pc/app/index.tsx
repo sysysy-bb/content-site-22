@@ -216,7 +216,7 @@ export default function App(props: IProps) {
 				<div className={styles["content-warp"]}>
 					<div className={styles["content-left-warp"]}>
 						{
-							!showTime && (
+							showTime && (
 								<div className={styles["time"]}>
 									{getFormattedDateTwo(published_time)}
 								</div>
@@ -226,8 +226,6 @@ export default function App(props: IProps) {
 						<h1 className={styles["title"]}>
 							{title}
 						</h1>
-
-						{/* <div className={styles["line"]} /> */}
 						{/* {
 							renderImg()
 						} */}

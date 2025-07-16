@@ -465,11 +465,13 @@ app.get(['^/:lang/privacy-policy'], async function (req, res) {
 		apiDomain,
 		hostname: req.hostname,
 		siteId,
-		system,
 		adsTagHref: adsTagHrefUrl,
 		mainDomain,
+		system,
 		creativeId,
 		widgetId,
+		isMobile,
+		imgDomain,
 		languageList,
 		lang
 	}
@@ -530,11 +532,13 @@ app.get(['^/:lang/contact-me'], async function (req, res) {
 		apiDomain,
 		hostname: req.hostname,
 		siteId,
-		system,
 		adsTagHref: adsTagHrefUrl,
 		mainDomain,
+		system,
 		creativeId,
 		widgetId,
+		isMobile,
+		imgDomain,
 		languageList,
 		lang
 	}
