@@ -1,32 +1,39 @@
-@import "../../../assets/css/config.less";
+@import "../../../assets/css/common.less";
 
 .about-text-info {
 	height: calc(100vh - 40px);
-	
-	.about-text-content {
-		text-transform: capitalize;
-		padding: 50px 16px;
-		max-width: 1200px;
-		margin: 60px auto 0;
-		background-color: var(--card-bg-color);
-		border-radius: 12px;
 
-		
+
+	.about-text-content {
+		padding: 0px 120px;
+		margin: 0 auto;
+		color: #000;
 
 		.content-header {
-			color: #fff;
-			font-size: 24px;
-			font-weight: 800;
-			padding-bottom: 45px;
-			text-transform: capitalize;
+			margin: 0 auto;
+			color: #000;
+			font-family: Arial Black;
+			text-align: center;
+			font-weight: 900;
+			font-size: 30px;
+			height: 100px;
+			line-height: 100px;
+			padding: 0 120px;
 		}
 
 		.content-container {
 			line-height: 1.5;
-			font-size: 16px;
-			color:rgba(255, 255, 255, 0.7) ;
+			font-size: 20px;
+
+
+			a {
+				color: var(--theme-color);
+			}
+
 		}
 	}
+
+
 
 	.mobile-inner {
 		height: auto;
@@ -37,6 +44,7 @@
 		border-radius: 12px;
 		padding: 50px 16px;
 		color: #fff !important;
+
 		.content-container {
 			a {
 				color: var(--a_color);

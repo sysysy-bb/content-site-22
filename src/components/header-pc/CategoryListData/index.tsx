@@ -43,22 +43,22 @@ export default function CategoryListData(props: IProps) {
 
 
 	const CategoryRef = useRef<HTMLDivElement>(null);
-	
-	
-		useEffect(() => {
-			if (!isMore) return; // 只在 isMore 开启时监听
-			const handleClickOutside = (event: MouseEvent) => {
-				if (CategoryRef.current && !CategoryRef.current.contains(event.target as Node)) {
-					setIsMore(false);
-				}
-			};
-	
-			document.addEventListener('click', handleClickOutside);
-	
-			return () => {
-				document.removeEventListener('click', handleClickOutside);
-			};
-		}, [CategoryRef.current,isMore]);
+
+
+	useEffect(() => {
+		if (!isMore) return; // 只在 isMore 开启时监听
+		const handleClickOutside = (event: MouseEvent) => {
+			if (CategoryRef.current && !CategoryRef.current.contains(event.target as Node)) {
+				setIsMore(false);
+			}
+		};
+
+		document.addEventListener('click', handleClickOutside);
+
+		return () => {
+			document.removeEventListener('click', handleClickOutside);
+		};
+	}, [CategoryRef.current, isMore]);
 	return (
 		<div className={styles["bottom"]}>
 			<div className={styles["header-nav"]}>
@@ -88,33 +88,31 @@ export default function CategoryListData(props: IProps) {
 									<path d="M4 7.18L8 11.18L12 7.18L11.06 6.24L8 9.29333L4.94 6.24L4 7.18Z" fill="white" />
 								</svg>
 							</div>
-
-							{
-								isMore && (
-									<div className={styles["header-nav-more"]} ref={CategoryRef}>
-										{
-											seoCategoryListData.slice(5, seoCategoryListData.length).map((item, index) => {
-												let aHref = `/${lang}/list/${item.name}`;
-												return (
-													<LinkOrA path={appendCreativeIdToHref(
-														aHref,
-														creativeId,
-														widgetId
-													)} className={cls(styles["header-nav-item"], ActiveCategory === item.name ? styles["active"] : "")}>
-														{item.name}
-													</LinkOrA>
-												)
-											})
-										}
-									</div>
-
-								)
-							}
 						</>
 					)
 				}
 			</div>
+			{
+				isMore && (
+					<div className={styles["header-nav-more"]} ref={CategoryRef}>
+						{
+							seoCategoryListData.slice(5, seoCategoryListData.length).map((item, index) => {
+								let aHref = `/${lang}/list/${item.name}`;
+								return (
+									<LinkOrA path={appendCreativeIdToHref(
+										aHref,
+										creativeId,
+										widgetId
+									)} className={cls(styles["header-nav-item"], ActiveCategory === item.name ? styles["active"] : "")}>
+										{item.name}
+									</LinkOrA>
+								)
+							})
+						}
+					</div>
 
+				)
+			}
 			<div className={styles["header-share"]}>
 				<svg
 					onClick={() => handleShare("facebook")}

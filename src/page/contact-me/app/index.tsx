@@ -1,41 +1,56 @@
 import { useEffect } from 'preact/hooks';
 import { adsComponentsInit, appendCreativeIdToHref } from '@utils';
-import {Footer } from '@components';
+import { Footer, HeaderPc } from '@components';
 import styles from './style.less';
-import { IAboutRes, IEnvMap, IPolicyAndContact } from '@types';
+import { IAboutRes, ICategory, IEnvMap, IPolicyAndContact } from '@types';
+import { getLocale } from '@utils/locales';
 
 
 
 interface IProps {
-	seoAbout: IAboutRes,
 	seoPolicyAndContact: IPolicyAndContact,
 	seoEnvMap: IEnvMap;
+	seoCategoryListData: Array<ICategory>;
 }
 
 export default function App(props: IProps) {
-	const { seoAbout: { body = `<a href="mailto:gamebridgenoreply@gmail.com" target="">gamebridgenoreply@gmail.com</a></p>` }, seoPolicyAndContact, seoEnvMap } = props;
-	const { creativeId } = seoEnvMap;
-
+	const { seoCategoryListData, seoPolicyAndContact, seoEnvMap } = props;
+	const { creativeId, isMobile,theme,lang } = seoEnvMap;
+	const { txt } = seoPolicyAndContact;
 	const renderContent = () => {
-		if (seoPolicyAndContact.contact) {
+		if (seoPolicyAndContact.txt) {
 			return (
-				<div style={{ paddingTop: 20 }} dangerouslySetInnerHTML={{ __html: seoPolicyAndContact.contact }} />
+				<div style={{ paddingTop: 20 }} dangerouslySetInnerHTML={{ __html: txt }} />
 			)
 		}
 		return (
-			<div dangerouslySetInnerHTML={{ __html: body }} />
+			<div dangerouslySetInnerHTML={{ __html: txt }} />
 		)
 	}
-    return (
-        <section>
-			<div className={styles["contact-me-text-info"]}>
-				<h2>Contact me</h2>
-				<div className={styles["contact-img"]} >
-					<a href="/" className={styles["back"]} />
-				</div>
-				{renderContent()}
-			</div>
-			<Footer seoEnvMap={seoEnvMap}/>
+	return (
+		<section className={styles["contact-me-text-info"]}>
+			{isMobile ? (
+				<>
+					{/* <HeaderMobile seoEnvMap={seoEnvMap} seoCategoryListData={seoCategoryListData} activeCategory={""} isShowSearch={false} />
+						<div className="contact-me-text-info">
+							<div className="contact-title">
+								{getLocale(lang, "contact_us")}
+							</div>
+							{renderContent()}
+						</div> */}
+				</>
+			) : (
+				<>
+					<HeaderPc logo={theme.logo} seoEnvMap={seoEnvMap} searchResult={""} seoCategoryListData={seoCategoryListData} ActiveCategory={""} />
+
+					<div className={styles["contact-me-text-info-pc"]}>
+						<div className={styles["contact-title"]}>
+							{getLocale(lang, "contact_us")}
+						</div>
+						{renderContent()}
+					</div>
+				</>
+			)}
 		</section>
-    );
+	);
 }

@@ -6,6 +6,7 @@
 	flex-direction: row;
 	align-items: center;
 	justify-content: space-between;
+	position: relative;
 
 	.header-nav {
 		width: fit-content;
@@ -14,11 +15,10 @@
 		align-items: center;
 		justify-content: flex-start;
 		gap: 24px;
-		position: relative;
+
 
 		.header-nav-item {
 			color: #FFF;
-			font-family: Inter;
 			font-size: 14px;
 			font-style: normal;
 			font-weight: 500;
@@ -65,55 +65,76 @@
 			}
 		}
 
-		.header-nav-more {
-			width: 100vw;
-			background: rgba(0, 0, 0, 0.90);
-			height: 77px;
-			padding: 16px 120px;
-			gap: 24px;
-			overflow: hidden;
-			overflow-y: auto;
-			display: flex;
-			flex-direction: row;
-			align-items: center;
-			justify-content: flex-start;
-			position: absolute;
-			// border-radius: 8px;
-			top: 34px;
-			left: -120px;
-			right: 0;
-			// transition: all .3s ease-in-out;
-			z-index: 10;
 
-
-			&::-webkit-scrollbar {
-				width: 5px;
-				height: 80%;
-			}
-
-			&::-webkit-scrollbar-track {
-				background: rgb(179, 177, 177);
-				border-radius: 10px;
-			}
-
-			&::-webkit-scrollbar-thumb {
-				background: rgb(136, 136, 136);
-				border-radius: 10px;
-			}
-
-			&::-webkit-scrollbar-thumb:hover {
-				background: rgb(100, 100, 100);
-				border-radius: 10px;
-			}
-
-			&::-webkit-scrollbar-thumb:active {
-				background: rgb(68, 68, 68);
-				border-radius: 10px;
-			}
-		}
 
 		.active {
 			color: #FFEB37;
+		}
+	}
+
+	.header-nav-more {
+		width: 100%;
+		background: rgba(0, 0, 0, 0.90);
+		height: 77px;
+		padding: 16px 120px;
+		gap: 24px;
+		overflow: hidden;
+		overflow-y: auto;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: flex-start;
+		position: absolute;
+		// border-radius: 8px;
+		top: 48.98px;
+		left: 0;
+		right: 0;
+		// transition: all .3s ease-in-out;
+		z-index: 10;
+
+		.header-nav-item {
+			color: #FFF;
+			font-size: 14px;
+			font-style: normal;
+			font-weight: 500;
+			line-height: normal;
+			letter-spacing: 0.42px;
+			text-transform: capitalize;
+
+			&:hover {
+				color: #FFEB37;
+			}
+		}
+
+
+		.active {
+			color: #FFEB37;
+		}
+
+
+		&::-webkit-scrollbar {
+			width: 5px;
+			height: 80%;
+		}
+
+		&::-webkit-scrollbar-track {
+			background: rgb(179, 177, 177);
+			border-radius: 10px;
+		}
+
+		&::-webkit-scrollbar-thumb {
+			background: rgb(136, 136, 136);
+			border-radius: 10px;
+		}
+
+		&::-webkit-scrollbar-thumb:hover {
+			background: rgb(100, 100, 100);
+			border-radius: 10px;
+		}
+
+		&::-webkit-scrollbar-thumb:active {
+			background: rgb(68, 68, 68);
+			border-radius: 10px;
 		}
 	}
 
