@@ -1,0 +1,51 @@
+.result-card {
+    width: 100%;
+    display: flex;
+    height: 131px;
+    align-items: flex-start;
+    gap: 12px;
+    align-self: stretch;
+
+    .img {
+        img {
+            width: 157px;
+            height: 131px;
+        }
+    }
+
+    .right {
+        display: flex;
+        // width: 185px;
+        flex: 1;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+
+        .title {
+            color: #000;
+            // font-family: Inter;
+            font-size: 18px;
+            font-style: normal;
+            font-weight: 700;
+            line-height: normal;
+            //最多四行
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            -webkit-line-clamp: 4;
+            -webkit-box-orient: vertical;
+            // text-transform: capitalize;
+        }
+
+        .time {
+            align-self: stretch;
+            color: rgba(0, 0, 0, 0.40);
+            // font-family: Inter;
+            font-size: 12px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: normal;
+            // text-transform: capitalize;
+        }
+    }
+}
