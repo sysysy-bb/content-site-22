@@ -25,12 +25,13 @@ module.exports = () => {
                 {
                     test: /\.(le|c)ss$/,
                     use: [
+	                    { loader: 'style-loader' },
 	                    {
 		                    loader: 'css-loader',
 		                    options: {
 			                    modules: {
                                     localIdentName: '[hash:base64:4]', // ✅ 哈希 a1b2c
-                                    exportOnlyLocals: true // 仅导出类名，不生成样式 
+                                    exportOnlyLocals: false // 仅导出类名，不生成样式 
                                 },
 			                    importLoaders: 1,
 			                    url: true, // 启用/禁用 url() 处理
