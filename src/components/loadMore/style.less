@@ -1,20 +1,59 @@
+.spinner-item{
+	width: 100%;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
 
 .spinner {
-	width: 16px;
-	height: 16px;
-	border-radius: 50%;
-	border: 2px solid #42c2e2; /* 背景颜色 */
-	border-top: 2px solid white; /* 动画的颜色 */
-	animation: spin 1s linear infinite; /* 旋转动画 */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 40px;
+  gap: 4px;
+}
+
+.spinner div {
+  width: 6px;
+  height: 6px;
+  background-color: #CE2A2D;
+  animation: wave 1s infinite ease-in-out;
+  border-radius: 2px;
+}
+
+.spinner div:nth-child(1) {
+  background: rgba(206, 42, 45, 0.30);
+  animation-delay: 0s;
+}
+.spinner div:nth-child(2) {
+  background: rgba(206, 42, 45, 0.50);
+  animation-delay: 0.1s;
+}
+.spinner div:nth-child(3) {
+  background: rgba(206, 42, 45, 0.80);
+  animation-delay: 0.2s;
+}
+.spinner div:nth-child(4) {
+  background: #CE2A2D;
+  animation-delay: 0.3s;
+}
+.spinner div:nth-child(5) {
+  background: rgba(206, 42, 45, 0.12);
+  animation-delay: 0.4s;
+}
+
+@keyframes wave {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
 }
 .no-more {
 	font-size: 14px;
 	color: #666;
 	text-align: center;
 	line-height: 40px;
-}
-
-@keyframes spin {
-	0% { transform: rotate(0deg); }
-	100% { transform: rotate(360deg); }
 }

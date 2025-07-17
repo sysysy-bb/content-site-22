@@ -3,7 +3,7 @@ import { ICategory, IEnvMap, IPolicyAndContact } from "@types";
 import styles from "./style.less";
 import { useEffect } from "preact/hooks";
 import { adsComponentsInit } from "@utils";
-import { HeaderPc } from "@components";
+import { HeaderPc ,HeaderMobile } from "@components";
 import { getLocale } from "@utils/locales";
 
 interface IProps {
@@ -27,17 +27,19 @@ export default function App(props: IProps) {
 			<section className={styles["about-text-info"]}>
 				{isMobile ? (
 					<>
-						{/* <HeaderMobile seoEnvMap={seoEnvMap} seoCategoryListData={seoCategoryListData} activeCategory={""} isShowSearch={false} />
-						<div className="about-text-content">
+						
+						<HeaderMobile seoEnvMap={seoEnvMap} useMenu={true} seoCategoryListData={seoCategoryListData} seoActiveCategory={""} />
+						<div className={styles["about-text-content"]}>
 							<div>
-								<h3 className="content-header">
+								<h3 className={styles["content-header"]}>
 									{getLocale(lang, "about_us")}
 								</h3>
 							</div>
-							<div className="content-container">
+							<div className={styles["content-container"]}>
 								{renderContent()}
 							</div>
-						</div> */}
+						</div> 
+						
 					</>
 				) : (
 					<>

@@ -2,7 +2,7 @@ import { useEffect } from 'preact/hooks';
 import { adsComponentsInit } from '@utils';
 import { ICategory, IEnvMap, IPolicyAndContact } from '@types';
 import styles from './style.less';
-import { HeaderPc } from '@components';
+import { HeaderPc, HeaderMobile } from '@components';
 import { getLocale } from '@utils/locales';
 
 
@@ -13,8 +13,8 @@ interface IProps {
 }
 
 export default function App(props: IProps) {
-	const { seoPolicyAndContact, seoEnvMap,seoCategoryListData } = props;
-	const { creativeId,lang,theme,isMobile } = seoEnvMap;
+	const { seoPolicyAndContact, seoEnvMap, seoCategoryListData } = props;
+	const { creativeId, lang, theme, isMobile } = seoEnvMap;
 	const { txt } = seoPolicyAndContact;
 
 	const renderContent = () => {
@@ -26,13 +26,16 @@ export default function App(props: IProps) {
 		<section className={styles['text-info']}>
 			{isMobile ? (
 				<>
-					{/* <HeaderMobile seoEnvMap={seoEnvMap} seoCategoryListData={seoCategoryListData} activeCategory={""} isShowSearch={false} />
-					<section className="text-info">
-						<div className="text-content">
-							<h2 className="content-header">{getLocale(lang, 'privacy_policy')}</h2>
-							{renderContent()}
+
+					<HeaderMobile seoEnvMap={seoEnvMap} useMenu={true} seoCategoryListData={seoCategoryListData} seoActiveCategory={""} />
+					<section className={styles["text-info"]}>
+						<div className={styles["text-content"]}>
+							<div className={styles["content-header"]}>{getLocale(lang, 'privacy_policy')}</div>
+							<div className={styles["content-container"]}>
+								{renderContent()}
+							</div>
 						</div>
-					</section> */}
+					</section>
 
 				</>
 			) : (

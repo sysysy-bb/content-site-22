@@ -1,6 +1,7 @@
 import { useEffect } from 'preact/hooks';
 import { adsComponentsInit, appendCreativeIdToHref } from '@utils';
-import { Footer, HeaderPc } from '@components';
+import { Footer, HeaderPc,HeaderMobile } from '@components';
+
 import styles from './style.less';
 import { IAboutRes, ICategory, IEnvMap, IPolicyAndContact } from '@types';
 import { getLocale } from '@utils/locales';
@@ -31,13 +32,15 @@ export default function App(props: IProps) {
 		<section className={styles["contact-me-text-info"]}>
 			{isMobile ? (
 				<>
-					{/* <HeaderMobile seoEnvMap={seoEnvMap} seoCategoryListData={seoCategoryListData} activeCategory={""} isShowSearch={false} />
-						<div className="contact-me-text-info">
-							<div className="contact-title">
+					<HeaderMobile seoEnvMap={seoEnvMap} useMenu={true} seoCategoryListData={seoCategoryListData} seoActiveCategory={""} />
+						<div className={styles["contact-me-text-info"]}>
+							<div className={styles["contact-title"]}>
 								{getLocale(lang, "contact_us")}
 							</div>
-							{renderContent()}
-						</div> */}
+							<div className={styles["contact-content"]}>
+								{renderContent()}
+							</div>
+						</div> 
 				</>
 			) : (
 				<>

@@ -5,6 +5,7 @@ import { trackBiEvent, gtmEvent, getBrowser, adsComponentsInit, getAppBrowser, a
 import styles from './style.less';
 import { IContent, IContentList, IEnvMap } from '@types';
 import { SEARCH_AD_OPTIONS, PATTERN, REG_SEARCH_TAG, REG_CONTENT_PAGINATION } from '@constants';
+import ShowCard from './ShowCard';
 
 const adsMap: any = {};
 const rsblock1 = {
@@ -302,6 +303,16 @@ export default function App(props: IProps) {
 						{/* <BarHeader headerName="Instructions"/> */}
 						<div className={styles["text"]} dangerouslySetInnerHTML={{ __html: contentHtml }} />
 					</div>
+				</div>
+				<div className={styles["show-more"]}>
+					<div className={styles["show-title"]}>
+						news
+					</div>
+					<div className="show-card">
+						{
+
+						}
+					</div>			
 				</div>
 				{/* <Footer seoEnvMap={seoEnvMap}/> */}
 			</section>
