@@ -1,7 +1,7 @@
 
 import { getLocale } from "@utils/locales";
 import styles from "./style.less";
-import { HeaderPc } from "@components";
+import { HeaderPc, HeaderMobile } from "@components";
 import { ICategory, IEnvMap, IPolicyAndContact } from "@types";
 
 
@@ -19,9 +19,9 @@ export default function App(props: IProps) {
 	var defaultTxt = `<p>By accessing and using this website (briefthenews.com), you agree to be bound by these Terms of Use and our Privacy Policy. All content is provided for informational purposes only and may not be copied, reproduced, or distributed without permission.<br>We reserve the right to modify these terms at any time. Continued use of the site after changes implies acceptance.</p>`;
 
 	const renderContent = () => {
-		
+
 		return (
-			<div dangerouslySetInnerHTML={{ __html: defaultTxt || seoPolicyAndContact.txt  }} />
+			<div dangerouslySetInnerHTML={{ __html: defaultTxt || seoPolicyAndContact.txt }} />
 		)
 	}
 	return (
@@ -29,13 +29,15 @@ export default function App(props: IProps) {
 			<section className={styles['terms-text-info']}>
 				{isMobile ? (
 					<>
-						{/* <HeaderMobile seoEnvMap={seoEnvMap} seoCategoryListData={seoCategoryListData} activeCategory={""} isShowSearch={false} />
-						<div className="terms-text-content">
-							<div className="content-header">
+						<HeaderMobile seoEnvMap={seoEnvMap} useMenu={true} seoCategoryListData={seoCategoryListData} seoActiveCategory={""} />
+						<div className={styles["terms-text-content"]}>
+							<div className={styles["content-header"]}>
 								{getLocale(lang, "terms_of_use")}
 							</div>
-							{renderContent()}
-						</div> */}
+							<div className={styles["content-container"]}>
+								{renderContent()}
+							</div>
+						</div>
 					</>
 				) : (
 					<>
@@ -46,7 +48,7 @@ export default function App(props: IProps) {
 								{getLocale(lang, "terms_of_use")}
 							</div>
 							{renderContent()}
-							
+
 						</div>
 					</>
 				)}

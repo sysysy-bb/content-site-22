@@ -12,7 +12,7 @@
 		.content-header {
 			margin: 0 auto;
 			color: #000;
-			font-family: Arial Black;
+			// font-family: Arial Black;
 			text-align: center;
 			font-weight: 900;
 			font-size: 30px;
@@ -23,7 +23,7 @@
 
 		.content-container {
 			line-height: 1.5;
-			font-size: 20px;
+			font-size: 16px;
 
 
 			a {
@@ -64,6 +64,55 @@
 			padding-left: 15px;
 			font-size: 24px;
 			font-weight: 700;
+		}
+	}
+}
+
+body[data-system="mobile"] {
+	.about-text-info {
+		// padding-top: 84px;
+		// padding: 20px 12px 45px;
+		// background: var(--theme-bg-color);
+		height: fit-content;
+		width: 100%;
+
+		.about-text-content {
+			padding: 0;
+			width: 100%;
+			height: auto;
+			max-width: none;
+			// min-height: calc(100vh - 106px - 115px);
+
+			.content-header {
+				// font-family: Inter !important;
+				margin: 0 auto;
+				color: #000;
+				text-align: center;
+				font-weight: 900;
+				font-size: 30px;
+				height: 100px;
+				line-height: 100px;
+				padding: 0 120px;
+			}
+
+			.content-container {
+				// font-family: Inter !important;
+				margin: 0 16px;
+				padding: 0 16px;
+				text-transform: none;
+			}
+		}
+
+		.mobile-inner {
+			.content-mobile {
+				text-align: center;
+			}
+
+			.content-container {
+				font-size: 16px;
+				margin: 0 16px;
+				padding: 0 16px;
+			}
 		}
 	}
 }
