@@ -1,0 +1,150 @@
+.top {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 16px;
+	border-bottom: 0.5px solid #CCC;
+
+	.top-big {
+		display: flex;
+		padding: 16px 20px;
+		align-items: flex-start;
+		gap: 16px;
+		align-self: stretch;
+		width: 100%;
+		flex-direction: row;
+		border-bottom: 0.5px solid #CCC;
+
+
+		.big-img {
+			width: 323px;
+			height: 176px;
+			overflow: hidden;
+
+			img {
+				object-fit: cover;
+				width: 100%;
+				height: 100%;
+				transition: all 0.3s ease;
+			}
+		}
+
+		.big-right {
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			align-items: flex-start;
+			gap: 44px;
+			width: 100%;
+
+			.right-top {
+				color: #000;
+				font-family: Inter;
+				font-size: 24px;
+				font-style: normal;
+				font-weight: 700;
+				line-height: normal;
+				width: 100%;
+				display: -webkit-box;
+				-webkit-line-clamp: 3;
+				-webkit-box-orient: vertical;
+				overflow: hidden;
+				text-overflow: ellipsis;
+			}
+
+			.right-bottom {
+				width: 100%;
+				display: flex;
+				flex-direction: row;
+				justify-content: flex-end;
+				align-items: center;
+
+				.more {
+					cursor: pointer;
+					border-radius: 36px;
+					background: #CE2A2D;
+					display: flex;
+					width: 112px;
+					height: 36px;
+					padding: 8px;
+					justify-content: center;
+					align-items: center;
+					gap: 10px;
+
+
+					color: #FFF;
+					font-family: Inter;
+					font-size: 14px;
+					font-style: normal;
+					font-weight: 700;
+					line-height: normal;
+					text-transform: capitalize;
+					transition: all 0.3s ease;
+
+					&:hover {
+						box-shadow: 4px 4px 0px 0px #000;
+						transform: translate(-4px, -4px);
+					}
+				}
+
+			}
+		}
+
+		&:hover {
+			.big-img {
+				img {
+					transform: scale(1.06);
+				}
+			}
+		}
+	}
+
+	.top-three {
+		display: flex;
+		width: 100%;
+		padding: 0 20px 16px;
+		justify-content: space-between;
+		align-items: center;
+		flex-direction: row;
+		white-space: nowrap;
+
+
+		.three-left {
+			width: calc((100% - 80px ) / 3);
+			height: 76px;
+			flex-shrink: 0;
+			color: #000;
+			font-family: Inter;
+			font-size: 16px;
+			font-style: normal;
+			font-weight: 500;
+			line-height: normal;
+			letter-spacing: 0.48px;
+			white-space: wrap;
+
+			display: -webkit-box;
+			-webkit-line-clamp: 3;
+			-webkit-box-orient: vertical;
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
+
+		.line {
+			width: 1px;
+			height: 57.5px;
+			flex-shrink: 0;
+
+			background: #E1E1E1;
+		}
+	}
+}
+
+.top-border {
+	border-bottom: none;
+}
+
+.top-border-none {
+	border-bottom: none;
+	border-top: 0.5px solid #CCC;
+}
