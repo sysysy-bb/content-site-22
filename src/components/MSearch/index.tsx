@@ -8,10 +8,11 @@ import {
     useCallback,
     useMemo,
 } from "preact/hooks";
-import { fetchResultList } from "@stores";
+import { fetchResultList, fetchSearchLists } from "@stores";
 import { debounce } from "@utils";
 import ResultCard from "./ResultList"
 import { ContentLoadMore } from "@components"
+import { IContentList } from "@types";
 interface IProps {
     lang: string;
     creativeId: string;
@@ -20,6 +21,12 @@ interface IProps {
     siteId: string;
     showTime: boolean;
 }
+
+// 是否启用拉取
+let useFetch = false;
+
+// 每次拉取条数
+let nowPage = 1;
 // ...existing code...
 export default function MSearch(props: IProps) {
     const { lang, creativeId, imgDomain, onClose, siteId, showTime } = props;
@@ -105,35 +112,70 @@ export default function MSearch(props: IProps) {
         [handleSearch, searchValue]
     );
 
-    var loadMoreSearchResults = async () => {
-        setIsLoadingMore(true);
-        if (!hasMore || isLoadingMore || !searchValue) return;
-        try {
-            const params = {
-                page_index: page + 1,
+    
+
+
+    const [loading, setLoading] = useState(false);
+    const [nextData, setNextData] = useState([]);
+    // 滚动事件
+
+    var scrollSearch = () => {
+        // console.log(111);
+        if (!useFetch) {
+            nowPage = nowPage + 1;
+            useFetch = true;
+            // setLoading(true);
+            fetchSearchLists({
                 page_size: PAGE_SIZE,
+                page_index: nowPage,
                 keyword: searchValue,
-                site_id: siteId,
-                last_id: resultList[resultList.length - 1]?.id || ""
-            };
-            const res = await fetchResultList(params);
-            const { data } = res;
-            nowList = resultList.concat(data);
-            if (!isMountedRef.current) return;
-            setResultList((prev) => {
-                const nowList = prev.concat(data);
-                return nowList;
+                last_id: nextData[nextData.length - 1]?.m_id,
+                site_id: siteId
+            }).then((res: IContentList) => {
+                const { data } = res;
+                nowList = resultList.concat(data)
+                console.log(nowList, 'nowList')
+                setNextData(data)
+                setResultList(prevListData => {
+                    const nowList = prevListData.concat(data);
+                    // console.log(nowList, 'nowList');
+                    return nowList; // Return the new array for the updated state
+                });
+                // 当存在数据 且 当前不为最后一页
+                if (data && data.length === PAGE_SIZE) {
+                    useFetch = false;
+                }
+            }).finally(() => {
+                setLoading(false);
             });
-            setPage((prev) => prev + 1);
-            if (data && data.length < PAGE_SIZE) {
-                setHasMore(false);
-            }
-        } catch (error) {
-            console.error("Load more error:", error);
-        } finally {
-            setIsLoadingMore(false);
         }
+
     }
+
+
+    const lastItemRef = useRef<HTMLDivElement>(null);
+    useEffect(() => {
+        // console.log(lastItemRef.current, 'lastItemRef');
+
+        if (!lastItemRef.current) return;
+
+        const observer = new IntersectionObserver(([entry]) => {
+            if (entry.isIntersecting) {
+                scrollSearch()
+            }
+        }, {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        });
+
+        observer.observe(lastItemRef.current);
+
+        return () => {
+            observer.disconnect();
+        };
+    }, [lastItemRef, resultList, loading]);
+
     return (
         <div className={styles["m-search-warp"]}>
             <div className={styles["top"]}>
@@ -157,35 +199,33 @@ export default function MSearch(props: IProps) {
 
             {
                 resultList.length > 0 && (
-                <>
-                <div className={styles["search-title"]}>
-                        {searchValue}
-                    </div>
-                    <div className={styles["search-results"]}>{
-                        resultList.map((item, index) => (
-                            <ResultCard
-                                key={`${item?.id || index}`}
-                                imgDomain={imgDomain}
-                                creativeId={creativeId}
-                                lang={lang}
-                                showTime={showTime}
-                                item={item}
-                            />
-                        ))
-                    }
-                    </div>
-                 {/* <ContentLoadMore loadMore={loadMoreSearchResults} hasMore={hasMore && resultList.length > 0 && resultList[resultList.length - 1] !== undefined} /> */}
-                 </>
-                ) 
-                // : hasSearched && searchValue.trim() !== "" ? (
-                // <div className={styles["empty-state"]}>
-                //  <img src={Empty} alt="No results" />
-                //  </div>
-                // ) : null
+                    <>
+                        <div className={styles["search-title"]}>
+                            {searchValue}
+                        </div>
+                        <div className={styles["search-results"]}>{
+                            resultList.map((item, index) => (
+                                <div ref={index === resultList.length - 1 ? lastItemRef : null}>
+                                    <ResultCard
+                                        key={`${item?.id || index}`}
+                                        imgDomain={imgDomain}
+                                        creativeId={creativeId}
+                                        lang={lang}
+                                        showTime={showTime}
+                                        item={item}
+                                    />
+                                </div>
+                            ))
+                        }
+                        </div>
+                        
+                    </>
+                )
+               
 
 
             }
-            {/* <ContentLoadMore loadMore={loadMoreSearchResults} hasMore={hasMore && resultList.length > 0 && resultList[resultList.length - 1] !== undefined} /> */}
+            
         </div>
     )
 }

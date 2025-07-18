@@ -8,6 +8,9 @@ import Scroll from './Scroll';
 import ContentOne from "./ContentOne";
 import ContentTwo from "./ContentTwo";
 import LikeList from "./LikeList";
+import { appendCreativeIdToHref } from "@utils";
+import { getLocale } from "@utils/locales";
+
 interface IProps {
 	seoActiveCategory: string;
 	seoEnvMap: IEnvMap;
@@ -57,7 +60,9 @@ export default function App(props: IProps) {
 								<div className={styles["category"]}>Nature</div>
 								<div className={styles["title"]}>{seoNewsListData[0].title}</div>
 							</div>
-							<div className={styles["read-more"]}>read more</div>
+							<div className={styles["read-more"]} onClick={() => {
+								window.location.href = appendCreativeIdToHref(`/${lang}/${seoNewsListData[0].id || seoNewsListData[0].path}`, creativeId);
+							}}>read more</div>
 						</div>
 					</div>
 				</div>
@@ -139,37 +144,40 @@ export default function App(props: IProps) {
 							})
 						}
 					</div>
+
 				</div>
-				<svg
+
+				{/* <svg
 					xmlns="http://www.w3.org/2000/svg"
 					className={styles["long-divider"]}
 					viewBox="0 0 390 1"
 					fill="none"
 				>
 					<path d="M0 0.5H390" stroke="#CCCCCC" strokeWidth="0.5" />
-				</svg>
-
+				</svg> */}
 				<div className={styles["category-list"]}>
 					{
 						seoCategoryListData.slice(2).map((item, index) => {
 							return (
-								<div className={styles["category-item"]}>
+								<div key={index} onClick={() => {
+									window.location.href = appendCreativeIdToHref(`/${lang}/list/${item.name}`, creativeId);
+								}} className={styles["category-item"]}>
 									{item.name}
 								</div>
 							)
 						})
 					}
 				</div>
-				<svg
+				{/* <svg
 					xmlns="http://www.w3.org/2000/svg"
 					className={styles["long-divider"]}
 					viewBox="0 0 390 1"
 					fill="none"
 				>
 					<path d="M0 0.5H390" stroke="#CCCCCC" strokeWidth="0.5" />
-				</svg>
+				</svg> */}
 				<div className={styles["like"]}>
-					<div className={styles["like-title"]}>You may like</div>
+					<div className={styles["like-title"]}>{getLocale(lang, 'you_may_like')}</div>
 					<LikeList category={seoCategoryDataList[2].category_name} list={seoCategoryDataList[2].listData} imgDomain={imgDomain} creativeId={creativeId} lang={lang} showTime={showTime} />
 				</div>
 			</div>
