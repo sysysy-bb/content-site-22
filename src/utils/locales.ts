@@ -1,5 +1,5 @@
 
-export const locales: { [key: string]: { [key: string]: string }} = {
+export const locales: { [key: string]: { [key: string]: string } } = {
     // 英语
     'en': {
         'see_more': 'See more',
@@ -13,14 +13,16 @@ export const locales: { [key: string]: { [key: string]: string }} = {
         'terms_of_use_content': 'Information on the use of cookies and any associated relationships is provided separately on the {mainDomain} website.',
         'about_us': 'About Us',
         'about_us_content': 'Welcome to {mainDomain}, your trusted source for the latest and most reliable news from around the world. Our mission is to deliver accurate, insightful, and timely information to our readers, empowering them to stay informed and engaged with current events.',
-        'latest news':'latest news',
-        'learn more':'learn more',
-        'see all':'see all',
-        'popular news':'popular news',
-        'no result':'no result',
+        'latest news': 'latest news',
+        'learn more': 'learn more',
+        'see all': 'see all',
+        'popular news': 'popular news',
+        'no result': 'no result',
         'more': 'more',
-        'no_result': 'no result'
-        
+        'no_result': 'no result',
+        'language': 'Language',
+        'you_may_like': 'You may like'
+
     },
     // 西班牙语
     'es': {
@@ -35,13 +37,15 @@ export const locales: { [key: string]: { [key: string]: string }} = {
         'terms_of_use_content': 'Información sobre el uso de cookies y cualquier relación asociada se proporciona por separado en el sitio web de {mainDomain}.',
         'about_us': 'Sobre Nosotros',
         'about_us_content': 'Bienvenido a {mainDomain}, su fuente confiable para las últimas y más confiables noticias de todo el mundo. Nuestra misión es entregar información precisa, perspicaz y oportuna a nuestros lectores, capacitándolos para mantenerse informados y comprometidos con los eventos actuales.',
-        'latest news':'Últimas noticias',
-        'learn more':'Aprender más',
-        'see all':'Ver todo el contenido',
-        'popular news':'Noticias populares',
-        'no result':'Sin resultados',
+        'latest news': 'Últimas noticias',
+        'learn more': 'Aprender más',
+        'see all': 'Ver todo el contenido',
+        'popular news': 'Noticias populares',
+        'no result': 'Sin resultados',
         'more': 'más',
-        'no_result': 'Ningún resultado'
+        'no_result': 'Ningún resultado',
+        'language': 'Idioma',
+        'you_may_like': 'Te puede interesar'
     },
     // 法语
     'fr': {
@@ -56,13 +60,15 @@ export const locales: { [key: string]: { [key: string]: string }} = {
         'terms_of_use_content': 'Information sur l\'utilisation des cookies et toute relation associée est fournie séparément sur le site {mainDomain}.',
         'about_us': 'À propos de nous',
         'about_us_content': 'Bienvenue sur {mainDomain}, votre source de confiance pour les dernières et les plus fiables nouvelles du monde entier. Notre mission est de fournir des informations précises, perspicaces et opportunes à nos lecteurs, en les aidant à rester informés et engagés dans les événements actuels.',
-        'latest news':'Dernières nouvelles',
-        'learn more':'Apprendre plus',
-        'see all':'Voir tout le contenu',
-        'popular news':'Nouvelles populaires',
-        'no result':'Nenhum resultado',
+        'latest news': 'Dernières nouvelles',
+        'learn more': 'Apprendre plus',
+        'see all': 'Voir tout le contenu',
+        'popular news': 'Nouvelles populaires',
+        'no result': 'Nenhum resultado',
         'more': 'plus',
-        'no_result': 'Aucun résultat'
+        'no_result': 'Aucun résultat',
+        'language': 'Langue',
+        'you_may_like': 'Vous aimerez peut-être'
     },
     // 葡萄牙语
     'pt': {
@@ -77,13 +83,15 @@ export const locales: { [key: string]: { [key: string]: string }} = {
         'terms_of_use_content': 'Informações sobre o uso de cookies e qualquer relação associada são fornecidas separadamente no site {mainDomain}.',
         'about_us': 'Sobre nós',
         'about_us_content': 'Bem-vindo ao {mainDomain}, sua fonte confiável para as últimas e mais confiáveis notícias de todo o mundo. Nossa missão é fornecer informações precisas, perspicazes e oportunas aos nossos leitores, capacitando-os a se manterem informados e engajados nos eventos atuais.',
-        'latest news':'últimas notícias x',
-        'learn more':'saiba mais',
-        'see all':'ver tudo',
-        'popular news':'notícias populares',
-        'no result':'nessun risultato',
+        'latest news': 'últimas notícias x',
+        'learn more': 'saiba mais',
+        'see all': 'ver tudo',
+        'popular news': 'notícias populares',
+        'no result': 'nessun risultato',
         'more': 'mais',
-        'no_result': 'sem resultado'
+        'no_result': 'sem resultado',
+        'language': 'Idioma',
+        'you_may_like': 'Você pode gostar'
     },
     // 意大利语
     'it': {
@@ -98,13 +106,15 @@ export const locales: { [key: string]: { [key: string]: string }} = {
         'terms_of_use_content': 'Informazioni sull\'uso dei cookie e su eventuali relazioni associate sono fornite separatamente sul sito {mainDomain}.',
         'about_us': 'Chi siamo',
         'about_us_content': 'Benvenuto su {mainDomain}, la tua fonte affidabile per le ultime e più affidabili notizie da tutto il mondo. La nostra missione è fornire informazioni accurate, perspicaci e tempestive ai nostri lettori, consentendo loro di rimanere informati e coinvolti con gli eventi attuali.',
-        'latest news':'ultime notizie x',
-        'learn more':'saperne di più',
-        'see all':'vedi tutto',
-        'popular news':'notizie popolari',
-        'no result':'nessun risultato',
+        'latest news': 'ultime notizie x',
+        'learn more': 'saperne di più',
+        'see all': 'vedi tutto',
+        'popular news': 'notizie popolari',
+        'no result': 'nessun risultato',
         'more': 'più',
-        'no_result': 'Nessun risultato'
+        'no_result': 'Nessun risultato',
+        'language': 'Lingua',
+        'you_may_like': 'Potrebbe piacerti'
     }
 }
 

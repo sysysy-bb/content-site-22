@@ -38,7 +38,7 @@ export default function App(props: IProps) {
 
 	const { seoDetailsData, seoEnvMap, seoCategoryListData } = props;
 	let { id, title, content, published_time, category_name, imgs, time_to_now } = seoDetailsData;
-	const { zoneMap, isMobile, imgDomain, siteId, creativeId, theme } = seoEnvMap;
+	const { zoneMap, isMobile, imgDomain, siteId, creativeId, theme,timeEnable } = seoEnvMap;
 	const { logo } = theme || {};
 	const [listData, setListData] = useState([]);
 	const [showMore, setShowMore] = useState(false);
@@ -47,7 +47,7 @@ export default function App(props: IProps) {
 	const [loading, setLoading] = useState(false);
 	const [imgArr, setImgArr] = useState([]);
 	const [appBrowser, setAppBrowser] = useState(null);
-
+	const showTime = timeEnable && timeEnable.enable === false ? false : true;
 
 	const isSpecial = siteId === '24788157';
 
@@ -149,18 +149,110 @@ export default function App(props: IProps) {
 	}
 
 	// 给返回的内容里面插入渲染ad的dom
+	// const stringHtmlInsetAdDom = (stringHtml: string) => {
+	// 	const parser = new DOMParser();
+	// 	const doc = parser.parseFromString(stringHtml, 'text/html');
+	// 	let pElements: any = [];
+	// 	if (isSpecial) {
+	// 		imgElements = doc.querySelectorAll('img');
+	// 		imgElements.forEach((img: HTMLElement, index: number) => {
+	// 			img.setAttribute('loading', 'lazy');
+	// 			const adDom = createAdDom(`content-ad-${index}`);
+	// 			img.insertAdjacentElement('afterend', adDom);
+	// 		})
+	// 	} else {
+	// 		// 包装 h3 标签下的文本内容
+	// 		const h3Elements = doc.querySelectorAll('h3');
+	// 		h3Elements.forEach(h3 => {
+	// 			let nextNode = h3.nextSibling;
+	// 			while (nextNode && (nextNode.nodeType !== Node.TEXT_NODE || !nextNode.textContent.trim())) {
+	// 				nextNode = nextNode.nextSibling;
+	// 			}
+	// 			if (nextNode && nextNode.nodeType === Node.TEXT_NODE) {
+	// 				const p = doc.createElement('p');
+	// 				p.textContent = nextNode.textContent;
+	// 				nextNode.parentNode.replaceChild(p, nextNode);
+	// 			}
+	// 		});
+	// 		let pElements = doc.querySelectorAll('p');
+	// 		// const secondParagraph = pElements[0];
+	// 		// if (secondParagraph) {
+	// 		// 	const relatedAdDom = createAdDom('related-searches');
+	// 		// 	secondParagraph.appendChild(relatedAdDom);
+	// 		// }
+	// 		const bannerAdDom1 = pElements[0];
+	// 		if (bannerAdDom1) {
+	// 			const bannerDom = createAdDom('content-ad-1');
+	// 			bannerAdDom1.appendChild(bannerDom);
+	// 		}
+	// 		const bannerAdDom2 = pElements[3];
+	// 		if (bannerAdDom2) {
+	// 			const bannerDom = createAdDom('content-ad-2');
+	// 			bannerAdDom2.appendChild(bannerDom);
+	// 		}
+	// 		// if (bannerAdDom2) {
+	// 		// 	const relatedAdDom = createAdDom('related-searches-2');
+	// 		// 	bannerAdDom2.appendChild(relatedAdDom);
+	// 		// }
+	// 		const bannerAdDom3 = pElements[6];
+	// 		if (bannerAdDom3) {
+	// 			const bannerDom = createAdDom('content-ad-3');
+	// 			bannerAdDom3.appendChild(bannerDom);
+	// 		}
+	// 	}
+
+	// 	// 内容中清除 Relatedsearches 标识
+	// 	let relatedSearchesElements = Array.from(pElements).filter(p => p.textContent.trim() === "Relatedsearches");
+	// 	relatedSearchesElements.forEach(p => {
+	// 		p.parentNode.removeChild(p);
+	// 	})
+
+	// 	let innerHtml = doc.documentElement.querySelector('body').innerHTML;
+	// 	innerHtml = innerHtml.replace(PATTERN, replacer);
+	// 	innerHtml = innerHtml.replace(REG_SEARCH_TAG, '');
+	// 	innerHtml = innerHtml.replace(REG_CONTENT_PAGINATION, '');
+	// 	setContentHtml(innerHtml);
+	// }
+	// 给返回的内容里面插入渲染ad的dom
 	const stringHtmlInsetAdDom = (stringHtml: string) => {
 		const parser = new DOMParser();
 		const doc = parser.parseFromString(stringHtml, 'text/html');
 		let pElements: any = [];
 		if (isSpecial) {
+
 			imgElements = doc.querySelectorAll('img');
 			imgElements.forEach((img: HTMLElement, index: number) => {
 				img.setAttribute('loading', 'lazy');
 				const adDom = createAdDom(`content-ad-${index}`);
 				img.insertAdjacentElement('afterend', adDom);
 			})
+
+
+
 		} else {
+			// console.log(2);
+			pElements = doc.querySelectorAll('p');
+			if (imgs && imgs.length) {
+				const w = document.documentElement.clientWidth;
+				const useWebp = getBrowser() !== 'safari';
+				const suffix = useWebp ? '.webp' : '.jpeg';
+				
+
+				imgs.forEach((url, index) => {
+					const targetP = pElements[index * 2]; // 每 2 个 p 插一次图
+					if (targetP) {
+						const img = doc.createElement('img');
+						img.src = `${imgDomain}/image/${w * 1.5}*450/${url}${suffix}?type=news_icon`;
+						img.alt = `image-${index}`;
+						img.loading = 'lazy';
+						targetP.insertAdjacentElement('afterend', img);
+					}
+				});
+			}
+
+
+			// console.log(imgs);
+
 			// 包装 h3 标签下的文本内容
 			const h3Elements = doc.querySelectorAll('h3');
 			h3Elements.forEach(h3 => {
@@ -174,31 +266,31 @@ export default function App(props: IProps) {
 					nextNode.parentNode.replaceChild(p, nextNode);
 				}
 			});
-			let pElements = doc.querySelectorAll('p');
+			// pElements = doc.querySelectorAll('p');
 			// const secondParagraph = pElements[0];
 			// if (secondParagraph) {
 			// 	const relatedAdDom = createAdDom('related-searches');
 			// 	secondParagraph.appendChild(relatedAdDom);
 			// }
-			const bannerAdDom1 = pElements[0];
-			if (bannerAdDom1) {
-				const bannerDom = createAdDom('content-ad-1');
-				bannerAdDom1.appendChild(bannerDom);
-			}
-			const bannerAdDom2 = pElements[3];
-			if (bannerAdDom2) {
-				const bannerDom = createAdDom('content-ad-2');
-				bannerAdDom2.appendChild(bannerDom);
-			}
-			// if (bannerAdDom2) {
-			// 	const relatedAdDom = createAdDom('related-searches-2');
-			// 	bannerAdDom2.appendChild(relatedAdDom);
+			// const bannerAdDom1 = pElements[0];
+			// if (bannerAdDom1) {
+			// 	const bannerDom = createAdDom('content-ad-1');
+			// 	bannerAdDom1.appendChild(bannerDom);
 			// }
-			const bannerAdDom3 = pElements[6];
-			if (bannerAdDom3) {
-				const bannerDom = createAdDom('content-ad-3');
-				bannerAdDom3.appendChild(bannerDom);
-			}
+			// const bannerAdDom2 = pElements[3];
+			// if (bannerAdDom2) {
+			// 	const bannerDom = createAdDom('content-ad-2');
+			// 	bannerAdDom2.appendChild(bannerDom);
+			// }
+			// // if (bannerAdDom2) {
+			// // 	const relatedAdDom = createAdDom('related-searches-2');
+			// // 	bannerAdDom2.appendChild(relatedAdDom);
+			// // }
+			// const bannerAdDom3 = pElements[6];
+			// if (bannerAdDom3) {
+			// 	const bannerDom = createAdDom('content-ad-3');
+			// 	bannerAdDom3.appendChild(bannerDom);
+			// }
 		}
 
 		// 内容中清除 Relatedsearches 标识
@@ -294,11 +386,11 @@ export default function App(props: IProps) {
 						{/* { renderImg() } */}
 						<h1 className={styles["title"]}>
 							{title}
-							<span className={styles["title-time"]}>
+							{showTime && <span className={styles["title-time"]}>
 								{
 									formatDateTimeLocal(published_time)
 								}
-							</span>
+							</span>}
 						</h1>
 						{/* <BarHeader headerName="Instructions"/> */}
 						<div className={styles["text"]} dangerouslySetInnerHTML={{ __html: contentHtml }} />
