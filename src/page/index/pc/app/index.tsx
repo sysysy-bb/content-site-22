@@ -30,7 +30,7 @@ export default function App(props: IProps) {
 						<MoreCategory showTime={showTime} lang={lang} isTop={true} categoryName={seoCategoryDataList[0].category_name} categoryList={seoCategoryDataList[0].listData} imgDomain={imgDomain} />
 						<MoreCategoryList showTime={showTime} lang={lang} categoryName={seoCategoryDataList[0].category_name} categoryList={seoCategoryDataList[0].listData} imgDomain={imgDomain} />
 					</div>
-					<RedThree showTime={true} lang={lang} categoryList={seoCategoryDataList[0].listData.slice(0,3)} imgDomain={imgDomain} />
+					<RedThree showTime={showTime} lang={lang} categoryList={seoCategoryDataList[0].listData.slice(0,3)} imgDomain={imgDomain} />
 				</div>
 			</div>
 		</section>

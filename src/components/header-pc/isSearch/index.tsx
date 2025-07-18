@@ -78,7 +78,7 @@ export default function IsSearch(props: IProps) {
 										{
 											listData.map((item, index) => {
 												return (
-													<LinkOrA path={`/${lang}/${item.path}`} className={styles["search-result-list-item"]}>
+													<LinkOrA path={`/${lang}/${item.path || item.id}`} className={styles["search-result-list-item"]}>
 														<LazyImg src={getScaleImgSrc(item, imgDomain, '162*149')} alt={item.title} />
 														<div className={styles["search-result-list-text"]} ref={index === listData.length - 1 ? lastItemRef : null}>
 															<div className={styles["title-text"]}>{item.title}</div>
