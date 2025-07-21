@@ -21,7 +21,7 @@ interface IProps {
 
 export default function HeaderMobile(props: IProps) {
 	const { seoEnvMap, useMenu, seoCategoryListData, seoActiveCategory } = props;
-	const { theme, creativeId, lang, languageList,imgDomain,siteId,timeEnable } = seoEnvMap;
+	const { theme, creativeId, lang, languageList,imgDomain,siteId,timeEnable,widgetId } = seoEnvMap;
 	const { logo } = theme || {};
 	const [showMenu, setShowMenu] = useState(false);
 	const [showInput, setShowInput] = useState(false);
@@ -52,7 +52,7 @@ export default function HeaderMobile(props: IProps) {
 	return (
 		<div className={styles['header-component-mobile']}>
 			<div className={styles['header-content']}>
-				<a className={styles['title']} style={{ backgroundImage: `url(${logo ? logo : defaultLogo})` }} href={appendCreativeIdToHref('/', creativeId)} title="Maticoo News" />
+				<a className={styles['title']} style={{ backgroundImage: `url(${logo ? logo : defaultLogo})` }} href={appendCreativeIdToHref(`/${lang}`, creativeId,widgetId)} title="Maticoo News" />
 				<div className={styles['right']}>
 					<svg onClick={() => setShowMenu(true)} xmlns="http://www.w3.org/2000/svg" width="24" height="25" viewBox="0 0 24 25" fill="none">
 						<path d="M4.125 18.875H19.875M4.125 12.875H19.875M4.125 6.875H19.875" stroke="black" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" />
@@ -107,7 +107,7 @@ export default function HeaderMobile(props: IProps) {
 								{
 									seoCategoryListData && seoCategoryListData.map((item, index) => (
 										<a href={appendCreativeIdToHref(`/${lang}/list/${item.name}`,
-											creativeId)} className={cls(
+											creativeId,widgetId)} className={cls(
 												styles["list-item"],
 												seoActiveCategory === item.name &&
 												styles["active"]
@@ -122,7 +122,7 @@ export default function HeaderMobile(props: IProps) {
 											<a
 												href={appendCreativeIdToHref(
 													`/${lang}/about-us`,
-													creativeId
+													creativeId,widgetId
 												)}
 											>
 												{getLocale(lang, "about_us")}
@@ -135,7 +135,7 @@ export default function HeaderMobile(props: IProps) {
 											<a
 												href={appendCreativeIdToHref(
 													`/${lang}/privacy-policy`,
-													creativeId
+													creativeId,widgetId
 												)}
 											>
 												{getLocale(lang, "privacy_policy")}
@@ -148,7 +148,7 @@ export default function HeaderMobile(props: IProps) {
 											<a
 												href={appendCreativeIdToHref(
 													`/${lang}/contact-me`,
-													creativeId
+													creativeId,widgetId
 												)}
 											>
 												{getLocale(lang, "contact_us")}
@@ -163,7 +163,7 @@ export default function HeaderMobile(props: IProps) {
 											<a
 												href={appendCreativeIdToHref(
 													`/${lang}/terms-of-use`,
-													creativeId
+													creativeId,widgetId
 												)}
 											>
 												{getLocale(lang, "terms_of_use")}
@@ -233,7 +233,7 @@ export default function HeaderMobile(props: IProps) {
 			}
 			{
 				showSearch && (
-					<MSearch siteId={siteId} lang={lang} showTime={showTime} creativeId={creativeId} onClose={() => setShowSearch(false)} imgDomain={imgDomain} />
+					<MSearch widgetId={widgetId} siteId={siteId} lang={lang} showTime={showTime} creativeId={creativeId} onClose={() => setShowSearch(false)} imgDomain={imgDomain} />
 				)
 			}
 		</div>

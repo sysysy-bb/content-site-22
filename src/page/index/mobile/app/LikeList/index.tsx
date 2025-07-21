@@ -7,7 +7,7 @@ import { gtmEvent } from "@utils";
 import cls from "classnames";
 import { fetchList } from "@stores";
 import { IEnvMap } from "@types";
-import { ContentLoadMore } from "@components";
+import { ContentLoadMore, LinkOrA } from "@components";
 interface IProps {
     list: any[]
     imgDomain: string;
@@ -15,7 +15,7 @@ interface IProps {
     lang: string;
     showTime: boolean;
     category: string;
-
+    widgetId:string;
 
 }
 // 每次拉取条数
@@ -23,7 +23,7 @@ const PAGE_SIZE = 12;
 let nowPage = 2;
 export default function LikeList(props: IProps) {
 
-    const { imgDomain, creativeId, lang, showTime, list, category} = props;
+    const { imgDomain, creativeId, lang, showTime, list, category,widgetId} = props;
     const [listData, setListData] = useState(list);
 
 
@@ -76,7 +76,7 @@ export default function LikeList(props: IProps) {
                 listData.map((item, index) => {
                     return (
                         <>
-                            <a className={cls(styles["result-card"])} href={appendCreativeIdToHref(`/${lang}/${item.path || item.id}`, creativeId)} onClick={() => onContentClick(item.type, item.category[0], item.title)}
+                            <LinkOrA className={cls(styles["result-card"])} path={appendCreativeIdToHref(`/${lang}/${item.path || item.id}`, creativeId,widgetId)} onClick={() => onContentClick(item.type, item.category[0], item.title)}
                             >
                                 <div className={styles["img"]}>
                                     <LazyImage src={getScaleImgSrc(item, imgDomain, '157*131')} alt={item.title} />
@@ -85,7 +85,7 @@ export default function LikeList(props: IProps) {
                                     <div className={styles["title"]}>{item.title}</div>
                                     <div className={styles["time"]}>{showTime && getFormattedDate(item.published_time)}</div>
                                 </div>
-                            </a>
+                            </LinkOrA>
                            
                         </>
                     )

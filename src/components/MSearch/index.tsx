@@ -20,6 +20,7 @@ interface IProps {
     onClose: () => void;
     siteId: string;
     showTime: boolean;
+    widgetId:string;
 }
 
 // 是否启用拉取
@@ -29,7 +30,7 @@ let useFetch = false;
 let nowPage = 1;
 // ...existing code...
 export default function MSearch(props: IProps) {
-    const { lang, creativeId, imgDomain, onClose, siteId, showTime } = props;
+    const { lang, creativeId, imgDomain, onClose, siteId, showTime,widgetId } = props;
     const [searchValue, setSearchValue] = useState("");
     const [resultList, setResultList] = useState<any[]>([]);
     const [hasMore, setHasMore] = useState(true);
@@ -129,12 +130,12 @@ export default function MSearch(props: IProps) {
                 page_size: PAGE_SIZE,
                 page_index: nowPage,
                 keyword: searchValue,
-                last_id: nextData[nextData.length - 1]?.m_id,
+                last_id: resultList[resultList.length - 1].m_id,
                 site_id: siteId
             }).then((res: IContentList) => {
                 const { data } = res;
                 nowList = resultList.concat(data)
-                console.log(nowList, 'nowList')
+                // console.log(nowList, 'nowList')
                 setNextData(data)
                 setResultList(prevListData => {
                     const nowList = prevListData.concat(data);
@@ -207,6 +208,7 @@ export default function MSearch(props: IProps) {
                             resultList.map((item, index) => (
                                 <div ref={index === resultList.length - 1 ? lastItemRef : null}>
                                     <ResultCard
+                                        widgetId={widgetId}
                                         key={`${item?.id || index}`}
                                         imgDomain={imgDomain}
                                         creativeId={creativeId}
