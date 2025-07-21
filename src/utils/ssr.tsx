@@ -12,9 +12,9 @@ import { IF2eFiles } from '@types';
  * @param props
  * @param f2eFiles
  */
-export const getSsrHtml = (env: string, module: string,  content: string, props: any = {}, f2eFiles: IF2eFiles) => {
+export const getSsrHtml = (env: string, module: string, content: string, props: any = {}, f2eFiles: IF2eFiles) => {
 	const { seoEnvMap = {}, seoDetailsData } = props;
-	const { siteId, theme = {}, system, seoLan, title } = seoEnvMap;
+	const { siteId, theme = {}, system, seoLan, title, adsTagHref } = seoEnvMap;
 	const { icon } = theme;
 
 	let adsTagTitle = title;
@@ -30,7 +30,7 @@ export const getSsrHtml = (env: string, module: string,  content: string, props:
 			keywords = seoDetailsData.title;
 			description = `${seoDetailsData.title} | Maticoo News`;
 		}
-	} catch (e){
+	} catch (e) {
 
 	}
 
@@ -48,7 +48,7 @@ export const getSsrHtml = (env: string, module: string,  content: string, props:
 				.map((key: string) => theme[key] === '' ? '' : `--${key}: ${theme[key]};`)
 				.join('');
 			return (
-				<style dangerouslySetInnerHTML={{__html: `:root {${themeColorStr}}`}}/>
+				<style dangerouslySetInnerHTML={{ __html: `:root {${themeColorStr}}` }} />
 			);
 		}
 	}
@@ -60,8 +60,8 @@ export const getSsrHtml = (env: string, module: string,  content: string, props:
 				<>
 					<script dangerouslySetInnerHTML={
 						{ __html: f2eFiles.preactStr }
-					}/>
-					<script defer src={`/${BUILD_NAME}/${VERSION}/${module}.entry.js`}/>
+					} />
+					<script defer src={`/${BUILD_NAME}/${VERSION}/${module}.entry.js`} />
 				</>
 			)
 		}
@@ -70,10 +70,10 @@ export const getSsrHtml = (env: string, module: string,  content: string, props:
 			<>
 				<script dangerouslySetInnerHTML={
 					{ __html: f2eFiles.preactStr }
-				}/>
+				} />
 				<script dangerouslySetInnerHTML={{
 					__html: f2eFiles.jsStr
-				}}/>
+				}} />
 			</>
 		)
 	}
@@ -81,13 +81,13 @@ export const getSsrHtml = (env: string, module: string,  content: string, props:
 		// 本地环境，使用开发脚本
 		if (env === 'development' || env === 'qa' || env === 'pro') {
 			return (
-				<link rel="stylesheet" type="text/css" href={`/${BUILD_NAME}/${VERSION}/${module}.entry.css`}/>
+				<link rel="stylesheet" type="text/css" href={`/${BUILD_NAME}/${VERSION}/${module}.entry.css`} />
 			)
 		}
 		return (
 			<style dangerouslySetInnerHTML={{
 				__html: f2eFiles.cssStr
-			}}/>
+			}} />
 		);
 	}
 
@@ -96,12 +96,13 @@ export const getSsrHtml = (env: string, module: string,  content: string, props:
 		return (
 			<>
 				<script dangerouslySetInnerHTML={
-					{ __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+					{
+						__html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-WJ6SSRR');` }
-				}/>
+				} />
 
 			</>
 		);
@@ -122,19 +123,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 			<>
 				<script dangerouslySetInnerHTML={{
 					__html: `window.adsTag = window.adsTag || { cmd: [] }; window.templateFlag = true;`
-				}}/>
-				
-				<script async id="gpt-sdk" src="https://securepubads.g.doubleclick.net/tag/js/gpt.js"/>
+				}} />
 
-				<script defer id="ads-tag-sdk"  data-site-id={siteId} data-title={adsTagTitle} dangerouslySetInnerHTML={
-					{ __html: f2eFiles.adsTagStr }
-				}/>
+				<script async id="gpt-sdk" src="https://securepubads.g.doubleclick.net/tag/js/gpt.js" />
+
+				<script defer id="ads-tag-sdk" data-site-id={siteId} data-title={adsTagTitle} src={adsTagHref} />
 			</>
 		);
 	}
-
-	// 需要加载搜索广告脚本的模块
-	const searchModule = ['search-special', 'search-query', 'view-content-pc', 'view-content-mobile', 'landing-page'];// 'content-pc','content-mobile',
 
 	let systemAttr: string = '';
 	if (system.isPC) {
@@ -151,43 +147,43 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 		renderToStaticMarkup(
 			<html lang={seoLan}>
 				<head>
-					<meta charSet='UTF-8'/>
+					<meta charSet='UTF-8' />
 					<title>{title}</title>
-					<link rel='preconnect' href='https://sdk.beesads.com'/>
-					<link rel='preconnect' href='https://img.enjoy4fun.com'/>
-					<link rel='preconnect' href='https://api.gamebridge.games'/>
-					<link rel='preconnect' href='https://deapi.funsdata.com'/>
+					<link rel='preconnect' href='https://sdk.beesads.com' />
+					<link rel='preconnect' href='https://img.enjoy4fun.com' />
+					<link rel='preconnect' href='https://api.gamebridge.games' />
+					<link rel='preconnect' href='https://deapi.funsdata.com' />
 					{
 						renderCss()
 					}
 					{
 						renderRootCss()
 					}
-					<link type="image/x-icon" href={renderFavicon()} rel='shortcut icon'/>
-					<link type="image/x-icon" href={renderFavicon()} rel='icon'/>
+					<link type="image/x-icon" href={renderFavicon()} rel='shortcut icon' />
+					<link type="image/x-icon" href={renderFavicon()} rel='icon' />
 					<meta
 						content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover'
-						name='viewport'/>
-					<meta name='keywords' content={keywords}/>
-					<meta name='description' content={description}/>
+						name='viewport' />
+					<meta name='keywords' content={keywords} />
+					<meta name='description' content={description} />
 					{
 						renderAdsTag()
 					}
 				</head>
 				<body data-system={systemAttr}>
-				<section id="root" className={`${module}-page`} dangerouslySetInnerHTML={
-					{ __html: content }
-				} />
-				<script dangerouslySetInnerHTML={
-					{ __html: propsScript }
-				}/>
+					<section id="root" className={`${module}-page`} dangerouslySetInnerHTML={
+						{ __html: content }
+					} />
+					<script dangerouslySetInnerHTML={
+						{ __html: propsScript }
+					} />
 
-				{
-					renderScript()
-				}
-				{
-					renderGTM()
-				}
+					{
+						renderScript()
+					}
+					{
+						renderGTM()
+					}
 				</body>
 			</html>
 		)

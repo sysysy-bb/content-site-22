@@ -272,15 +272,6 @@ app.get(['^/:lang/', '^/:lang/index.html', '^/:lang/home.html'], async function 
 	});
 	let seoCategoryListData = categoryList.data.data || [];
 
-	const fetchNewsList = axios.get(`${API_PATH}/summary/list2`, {
-		params: {
-			page_size: 31,
-			page_index: 1,
-			category_id: seoCategoryListData[0].id ? seoCategoryListData[0].id : 'News',
-			site_id: siteId
-		}
-	})
-
 	// 获取分类的详细数据
 	const featchCategoryList =
 		seoCategoryListData.map((category, index) => {
@@ -311,20 +302,13 @@ app.get(['^/:lang/', '^/:lang/index.html', '^/:lang/home.html'], async function 
 	} else {
 		sdkConfig = axios.get(`${API_GAME_BRIDGE_PATH}/site/${siteId}/site-config`);
 	}
-	axios.all([wgtNodeUtils.getSdkF2eFiles(adsTagHrefUrl, ENV, { components, useSendFeiShu: true }), sdkConfig, showTime, fetchNewsList])
-		.then(axios.spread((sdkF2eFilesRes, sdkSiteConfigRes, showTimeRes, fetchNewsListRes) => {
+	axios.all([sdkConfig, showTime])
+		.then(axios.spread((sdkSiteConfigRes, showTimeRes) => {
 			let sdkSiteConfigObj = {};
 			if (sdkSiteConfigRes && sdkSiteConfigRes.data && sdkSiteConfigRes.data.site_id === siteId) {
 				sdkSiteConfigObj = sdkSiteConfigRes.data;
 			}
 
-			// console.log(fetchNewsListRes,'fetchNewsListRes');
-
-
-			let seoNewsListData = fetchNewsListRes.data.data || [];
-
-			// 合并SDK 文件
-			Object.assign(f2eFiles, { adsTagStr: sdkF2eFilesRes });
 
 			Object.assign(seoEnvMap, siteConfigRes, { sdkSiteConfig: sdkSiteConfigObj }, { timeEnable: showTimeRes.data.data.properties || {} });
 
@@ -332,7 +316,6 @@ app.get(['^/:lang/', '^/:lang/index.html', '^/:lang/home.html'], async function 
 				seoEnvMap,
 				seoCategoryListData,
 				seoActiveCategory: seoCategoryListData[0],
-				seoNewsListData,
 				seoCategoryDataList
 			}, f2eFiles));
 		}))
@@ -412,15 +395,13 @@ app.get(['^/:lang/list/:category'], async function (req, res) {
 			site_id: siteId
 		}
 	})
-	axios.all([wgtNodeUtils.getSdkF2eFiles(adsTagHrefUrl, ENV, { components, useSendFeiShu: true }), sdkConfig, getSiteConfigByHostname(siteConfigPath, req.hostname, imgDomain, creativeId, isMobile), categoryList, categoryDataList, showTime])
-		.then(axios.spread((sdkF2eFilesRes, sdkSiteConfigRes, siteConfigRes, categoryListRes, categoryDataListRes, showTimeRes) => {
+	axios.all([sdkConfig, getSiteConfigByHostname(siteConfigPath, req.hostname, imgDomain, creativeId, isMobile), categoryList, categoryDataList, showTime])
+		.then(axios.spread((sdkSiteConfigRes, siteConfigRes, categoryListRes, categoryDataListRes, showTimeRes) => {
 			let sdkSiteConfigObj = {};
 			if (sdkSiteConfigRes && sdkSiteConfigRes.data && sdkSiteConfigRes.data.site_id === siteId) {
 				sdkSiteConfigObj = sdkSiteConfigRes.data;
 			}
 
-			// 合并SDK 文件
-			Object.assign(f2eFiles, { adsTagStr: sdkF2eFilesRes });
 
 			Object.assign(seoEnvMap, siteConfigRes, { sdkSiteConfig: sdkSiteConfigObj }, { timeEnable: showTimeRes.data.data.properties || {} });
 			let seoCategoryListData = [];
@@ -490,11 +471,9 @@ app.get(['^/:lang/privacy-policy'], async function (req, res) {
 	);
 	let seoCategoryListData = categoryList.data.data || [];
 	axios.all([
-		wgtNodeUtils.getSdkF2eFiles(adsTagHref, ENV, { components, useSendFeiShu: true }),
 		getPolicyAndContact(siteId, lang, 'custom_privacy')])
-		.then(axios.spread((sdkF2eFilesRes, policyAndContactRes) => {
-			// 合并SDK 文件
-			Object.assign(f2eFiles, { adsTagStr: sdkF2eFilesRes });
+		.then(axios.spread((policyAndContactRes) => {
+
 			// 增加头信息Content-Type, 在开启gzip时会用到
 			const seoPolicyAndContact = policyAndContactRes || {};
 			res.setHeader('Content-Type', 'text/html; charset=utf-8');
@@ -560,11 +539,9 @@ app.get(['^/:lang/contact-me'], async function (req, res) {
 	const siteConfigRes = await getSiteConfigByHostname(siteConfigPath, req.hostname, imgDomain, creativeId, isMobile);
 	Object.assign(seoEnvMap, siteConfigRes);
 	axios.all([
-		wgtNodeUtils.getSdkF2eFiles(adsTagHref, ENV, { components, useSendFeiShu: true }),
 		getPolicyAndContact(siteId, lang, 'contact_us')
-	]).then(axios.spread((sdkF2eFilesRes, policyAndContactRes) => {
-		// 合并SDK 文件
-		Object.assign(f2eFiles, { adsTagStr: sdkF2eFilesRes });
+	]).then(axios.spread((policyAndContactRes) => {
+
 		res.setHeader('Content-Type', 'text/html');
 		const seoPolicyAndContact = policyAndContactRes || {};
 		res.end(contactMeSSR(ENV, {
@@ -641,14 +618,7 @@ app.get(["^/:lang/terms-of-use"], async function (req, res) {
 	// 添加公用头信息
 	wgtNodeUtils.addCommonHeadersInfo(res);
 
-	const sdkF2eFilesRes = await wgtNodeUtils.getSdkF2eFiles(
-		adsTagHref,
-		ENV,
-		{ components, useSendFeiShu: true }
-	);
 
-	// 合并SDK 文件
-	Object.assign(f2eFiles, { adsTagStr: sdkF2eFilesRes });
 	res.end(
 		termsOfUsSSR(
 			ENV,
@@ -717,17 +687,12 @@ app.get(["^/:lang/about-us"], async function (req, res) {
 	let seoCategoryListData = categoryList.data.data || [];
 	Object.assign(seoEnvMap, siteConfigRes);
 
-	const sdkF2eFilesRes = await wgtNodeUtils.getSdkF2eFiles(
-		adsTagHref,
-		ENV,
-		{ components, useSendFeiShu: true }
-	);
+
 
 	// 获取隐私政策和联系我们的内容
 	const policyAndContactRes = await getPolicyAndContact(siteId, lang, 'about_us');
 
-	// 合并SDK 文件
-	Object.assign(f2eFiles, { adsTagStr: sdkF2eFilesRes });
+
 	// 添加公用头信息
 	wgtNodeUtils.addCommonHeadersInfo(res);
 	res.end(
@@ -804,15 +769,13 @@ app.get(['^/:lang/search-result'], async function (req, res) {
 	} else {
 		sdkConfig = axios.get(`${API_GAME_BRIDGE_PATH}/site/${siteId}/site-config`);
 	}
-	axios.all([wgtNodeUtils.getSdkF2eFiles(adsTagHrefUrl, ENV, { components, useSendFeiShu: true }), sdkConfig, searchResultList, categoryList])
-		.then(axios.spread((sdkF2eFilesRes, sdkSiteConfigRes, searchResultListRes, categoryListRes) => {
+	axios.all([sdkConfig, searchResultList, categoryList])
+		.then(axios.spread((sdkSiteConfigRes, searchResultListRes, categoryListRes) => {
 			let sdkSiteConfigObj = {};
 			if (sdkSiteConfigRes && sdkSiteConfigRes.data && sdkSiteConfigRes.data.site_id === siteId) {
 				sdkSiteConfigObj = sdkSiteConfigRes.data;
 			}
 
-			// 合并SDK 文件
-			Object.assign(f2eFiles, { adsTagStr: sdkF2eFilesRes });
 
 			Object.assign(seoEnvMap, siteConfigRes, { sdkSiteConfig: sdkSiteConfigObj });
 			let seoSearchResultList = [];
@@ -915,15 +878,12 @@ app.get(['^/:lang/:contentId'], async function (req, res, next) {
 	}
 	const fetchList = [sdkConfig, await getSiteConfigByHostname(siteConfigPath, req.hostname, imgDomain, creativeId, isMobile), details, categoryList];
 
-	axios.all([wgtNodeUtils.getSdkF2eFiles(adsTagHrefUrl, ENV, { components, useSendFeiShu: true }), showTime, ...fetchList])
-		.then(axios.spread((sdkF2eFilesRes, showTimeRes, sdkSiteConfigRes, siteConfigRes, detailsRes, categoryListRes) => {
+	axios.all([showTime, ...fetchList])
+		.then(axios.spread((showTimeRes, sdkSiteConfigRes, siteConfigRes, detailsRes, categoryListRes) => {
 			let sdkSiteConfigObj = {};
 			if (sdkSiteConfigRes && sdkSiteConfigRes.data && sdkSiteConfigRes.data.site_id === siteId) {
 				sdkSiteConfigObj = sdkSiteConfigRes.data;
 			}
-
-			// 合并SDK 文件
-			Object.assign(f2eFiles, { adsTagStr: sdkF2eFilesRes });
 
 			Object.assign(seoEnvMap, siteConfigRes, { sdkSiteConfig: sdkSiteConfigObj }, { timeEnable: showTimeRes.data.data.properties || {} });
 			let seoDetailsData = {};

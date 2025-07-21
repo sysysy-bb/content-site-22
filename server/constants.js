@@ -6,6 +6,11 @@ const API_GAME_BRIDGE_PREFIX = '/gamebridge/v1';
 // 默认语言列表
 const DEFAULT_LANGUAGE_LIST = [
 	{
+		code: "en",
+		name: "English",
+		icon: "cfgv1bursfevmln3akj0.webp",
+	},
+	{
 		code: "el",
 		name: "希腊语",
 		icon: "cr25pqg8pbgrpvgibbgg.webp",
@@ -46,11 +51,6 @@ const DEFAULT_LANGUAGE_LIST = [
 		icon: "cfgv6hersfeil3ioej8g.webp",
 	},
 	{
-		code: "en",
-		name: "English",
-		icon: "cfgv1bursfevmln3akj0.webp",
-	},
-	{
 		code: "it",
 		name: "Italia",
 		icon: "cvhpooq6j49s72sgrjb0.webp",
@@ -59,7 +59,7 @@ const DEFAULT_LANGUAGE_LIST = [
 
 // 移动端zoneKey
 const MOBILE_ZONE_KEY_LIST = [
-   '300x100_mobile_content_bottom_1',
+	'300x100_mobile_content_bottom_1',
 	'300x100_mobile_content_bottom_2',
 	'300x100_mobile_index_content_bottom_1',
 	'300x100_mobile_index_content_bottom_2',
@@ -71,8 +71,8 @@ const MOBILE_ZONE_KEY_LIST = [
 	'300x250_mobile_index_top',
 	'300x250_mobile_index_top_technology',
 	'300x250_mobile_template1_top',
-    'sidewall',
-    'interstitial_mobile',
+	'sidewall',
+	'interstitial_mobile',
 	'interstitial_mobile_technology',
 	"webInterstitial",
 	"anchor"
@@ -88,8 +88,8 @@ const PC_ZONE_KEY_LIST = [
 	'300x250_pc_index_left',
 	'300x250_pc_index_right',
 	'728x90_pc_index_list',
-    'sidewall',
-    'interstitial_pc',
+	'sidewall',
+	'interstitial_pc',
 	'interstitial_pc1',
 	"webInterstitial",
 	"anchor"
@@ -97,7 +97,7 @@ const PC_ZONE_KEY_LIST = [
 
 
 // 语言code列表
-const LANGUAGE_CODE_LIST = ["es", "en", "fr", "pt", "it"];
+const LANGUAGE_CODE_LIST = ["en", "es", "fr", "pt", "it"];
 module.exports = {
 	API_PREFIX,
 	DEFAULT_SITE_ID,
