@@ -16,7 +16,7 @@ interface IProps {
 }
 export default function App(props: IProps) {
 	const { seoEnvMap, seoActiveCategory, seoCategoryListData, seoCategoryDataList } = props;
-	const { creativeId, theme, isMobile, lang, logo, imgDomain, timeEnable } = seoEnvMap;
+	const { creativeId, theme, isMobile, lang, logo, imgDomain, timeEnable,widgetId } = seoEnvMap;
 	const showTime = timeEnable && timeEnable.enable === false ? false : true;
 
 
@@ -25,12 +25,12 @@ export default function App(props: IProps) {
 			<HeaderPc logo={theme.logo} seoEnvMap={seoEnvMap} searchResult={""} seoCategoryListData={seoCategoryListData} ActiveCategory={""} />
 			<div className={styles['index-banner']}>
 				<div className={styles['banner-content']}>
-					<IndexSwiper isShow={true} lang={lang} categoryName={seoCategoryDataList[0].category_name} categoryList={seoCategoryDataList[0].listData.slice(0, 4)} imgDomain={imgDomain} />
+					<IndexSwiper creativeId={creativeId} widgetId={widgetId} isShow={true} lang={lang} categoryName={seoCategoryDataList[0].category_name} categoryList={seoCategoryDataList[0].listData.slice(0, 4)} imgDomain={imgDomain} />
 					<div className={styles['banner-content-right']}>
-						<MoreCategory showTime={showTime} lang={lang} isTop={true} categoryName={seoCategoryDataList[0].category_name} categoryList={seoCategoryDataList[0].listData} imgDomain={imgDomain} />
-						<MoreCategoryList showTime={showTime} lang={lang} categoryName={seoCategoryDataList[0].category_name} categoryList={seoCategoryDataList[0].listData} imgDomain={imgDomain} />
+						<MoreCategory creativeId={creativeId} widgetId={widgetId} showTime={showTime} lang={lang} isTop={true} categoryName={seoCategoryDataList[0].category_name} categoryList={seoCategoryDataList[0].listData} imgDomain={imgDomain} />
+						<MoreCategoryList creativeId={creativeId} widgetId={widgetId} showTime={showTime} lang={lang} categoryName={seoCategoryDataList[0].category_name} categoryList={seoCategoryDataList[0].listData} imgDomain={imgDomain} />
 					</div>
-					<RedThree showTime={showTime} lang={lang} categoryList={seoCategoryDataList[0].listData.slice(0,3)} imgDomain={imgDomain} />
+					<RedThree creativeId={creativeId} widgetId={widgetId} showTime={showTime} lang={lang} categoryList={seoCategoryDataList[0].listData.slice(0,3)} imgDomain={imgDomain} />
 				</div>
 			</div>
 		</section>

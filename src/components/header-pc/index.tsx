@@ -28,8 +28,9 @@ const PAGE_SIZE = 12;
 let nowPage = 1;
 let nowList: Array<IContent>;
 export default function HeaderPc(props: IProps) {
-	const { logo, searchResult, seoEnvMap, seoCategoryListData, ActiveCategory } = props
-	const { widgetId, creativeId, lang, languageList, siteId } = seoEnvMap;
+	const { searchResult, seoEnvMap, seoCategoryListData, ActiveCategory } = props
+	const { widgetId, creativeId, lang, languageList, siteId, theme } = seoEnvMap;
+	const { logo } = theme
 	const [searchValue, setSearchValue] = useState(searchResult || '');
 	const [isLanguage, setIsLanguage] = useState(false)
 	const [isMore, setIsMore] = useState(false);
@@ -226,7 +227,7 @@ export default function HeaderPc(props: IProps) {
 					</div>
 				</div>
 				<div className={styles['header-wrap']}>
-					<LinkOrA  className={styles['title']} path={appendCreativeIdToHref(`/${lang}`, creativeId, widgetId)} >
+					<LinkOrA className={styles['title']} path={appendCreativeIdToHref(`/${lang}`, creativeId, widgetId)} >
 						<LazyImg src={logo ? logo : defaultLogoUrl} alt={"logo"} />
 					</LinkOrA>
 					{/* <a  style={{ backgroundImage:  }}  /> */}
@@ -243,7 +244,7 @@ export default function HeaderPc(props: IProps) {
 
 			{
 				isSearch && (
-					<IsSearch scrollSearch={scrollSearch} showTime={showTime} loading={loading} imgDomain={seoEnvMap.imgDomain} listData={listData} setIsSearch={setIsSearch} isSearch={isSearch} lang={lang} searchValue={searchValue} inputChange={inputChange} inputKeyDown={inputKeyDown} handleSearch={handleSearch} />
+					<IsSearch  creativeId={creativeId} widgetId={widgetId} scrollSearch={scrollSearch} showTime={showTime} loading={loading} imgDomain={seoEnvMap.imgDomain} listData={listData} setIsSearch={setIsSearch} isSearch={isSearch} lang={lang} searchValue={searchValue} inputChange={inputChange} inputKeyDown={inputKeyDown} handleSearch={handleSearch} />
 				)
 			}
 

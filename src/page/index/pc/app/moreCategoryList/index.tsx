@@ -2,7 +2,7 @@ import { LazyImg, LinkOrA } from '@components';
 import styles from './style.less';
 import { getLocale } from '@utils/locales';
 import { IContent } from '@types';
-import { getFormattedDateTwo, getScaleImgSrc } from '@utils';
+import { appendCreativeIdToHref, getFormattedDateTwo, getScaleImgSrc } from '@utils';
 
 
 interface IProps {
@@ -11,11 +11,13 @@ interface IProps {
 	lang: string
 	categoryName: string
 	showTime: boolean
+	creativeId: string
+	widgetId: string
 }
 
 
 export default function MoreCategoryList(props: IProps) {
-	const { categoryList, imgDomain, lang, categoryName, showTime } = props;
+	const { categoryList, imgDomain, lang, categoryName, showTime,creativeId,widgetId } = props;
 
 	return (
 		<div className={styles['list']}>
@@ -24,7 +26,7 @@ export default function MoreCategoryList(props: IProps) {
 				{
 					categoryList.map(item => {
 						return (
-							<LinkOrA className={styles['item']} path={`/${lang}/${item.path || item.id}`}>
+							<LinkOrA className={styles['item']} path={appendCreativeIdToHref(`/${lang}/${item.path || item.id}`,creativeId,widgetId)}>
 								<div className={styles['item-img']}>
 									<LazyImg alt={item.title} src={getScaleImgSrc(item, imgDomain, "90*90")} />
 								</div>
@@ -42,7 +44,7 @@ export default function MoreCategoryList(props: IProps) {
 				}
 			</div>
 			<div className={styles['btn']}>
-				<LinkOrA path={`/${lang}/list/${categoryName}`} className={styles['more']}>
+				<LinkOrA path={appendCreativeIdToHref(`/${lang}/list/${categoryName}`,creativeId,widgetId)} className={styles['more']}>
 					{getLocale(lang, "learn more")}
 				</LinkOrA>
 			</div>

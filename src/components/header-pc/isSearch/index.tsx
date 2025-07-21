@@ -6,7 +6,7 @@ import { IContent, IEnvMap } from '@types';
 import { useEffect, useRef } from 'preact/hooks';
 import noneImg from '@assets/images/404.jpg'
 import LazyImg from '@components/lazy-img';
-import { getFormattedDateTwo, getScaleImgSrc } from '@utils';
+import { appendCreativeIdToHref, getFormattedDateTwo, getScaleImgSrc } from '@utils';
 
 interface IProps {
 	setIsSearch: (value: boolean) => void;
@@ -21,16 +21,18 @@ interface IProps {
 	imgDomain: string;
 	showTime: boolean;
 	scrollSearch: () => void
+	creativeId: string
+	widgetId: string
 }
 
 
 export default function IsSearch(props: IProps) {
-	const { setIsSearch, isSearch, lang, searchValue, inputChange, handleSearch, inputKeyDown, listData, loading, imgDomain, showTime, scrollSearch } = props;
+	const { setIsSearch, isSearch, lang, searchValue, inputChange, handleSearch, inputKeyDown, listData, loading, imgDomain, showTime, scrollSearch, creativeId, widgetId } = props;
 	const lastItemRef = useRef<HTMLDivElement>(null);
 
 	useEffect(() => {
 		// console.log(lastItemRef.current, 'lastItemRef');
-		
+
 		if (!lastItemRef.current) return;
 
 		const observer = new IntersectionObserver(([entry]) => {
@@ -38,7 +40,7 @@ export default function IsSearch(props: IProps) {
 				scrollSearch()
 			}
 		}, {
-			root: null, 
+			root: null,
 			rootMargin: '0px',
 			threshold: 0.1
 		});
@@ -48,7 +50,7 @@ export default function IsSearch(props: IProps) {
 		return () => {
 			observer.disconnect();
 		};
-	}, [lastItemRef, listData,loading]);
+	}, [lastItemRef, listData, loading]);
 
 	return (
 		<div className={styles['search-box']} onClick={() => { setIsSearch(!isSearch) }}>
@@ -78,7 +80,7 @@ export default function IsSearch(props: IProps) {
 										{
 											listData.map((item, index) => {
 												return (
-													<LinkOrA path={`/${lang}/${item.path || item.id}`} className={styles["search-result-list-item"]}>
+													<LinkOrA path={appendCreativeIdToHref(`/${lang}/${item.path || item.id}`, creativeId, widgetId)} className={styles["search-result-list-item"]}>
 														<LazyImg src={getScaleImgSrc(item, imgDomain, '162*149')} alt={item.title} />
 														<div className={styles["search-result-list-text"]} ref={index === listData.length - 1 ? lastItemRef : null}>
 															<div className={styles["title-text"]}>{item.title}</div>

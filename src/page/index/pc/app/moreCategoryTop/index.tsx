@@ -3,7 +3,7 @@ import styles from './style.less';
 import { getLocale } from '@utils/locales';
 import { LazyImg, LinkOrA } from '@components';
 import { IContent } from '@types';
-import { getFormattedDateTwo, getScaleImgSrc } from '@utils';
+import { appendCreativeIdToHref, getFormattedDateTwo, getScaleImgSrc } from '@utils';
 import cls from 'classnames';
 
 
@@ -12,16 +12,18 @@ interface IProps {
 	categoryList: Array<IContent>
 	imgDomain: string
 	lang: string
+	creativeId: string
+	widgetId: string
 }
 
 
 export default function MoreCategoryTop(props: IProps) {
-	const { isTop, categoryList, imgDomain, lang } = props;
+	const { isTop, categoryList, imgDomain, lang,creativeId,widgetId } = props;
 	const isFour = isTop ? 4 : 1;
 
 	return (
 		<div className={cls(styles['top'],!isTop ? styles['top-border']:styles['top-border-none'])}>
-			<LinkOrA path={`/${lang}/${categoryList[0].path || categoryList[0].id}`} className={styles['top-big']}>
+			<LinkOrA path={appendCreativeIdToHref(`/${lang}/${categoryList[0].path || categoryList[0].id}`,creativeId,widgetId)} className={styles['top-big']}>
 				<div className={styles['big-img']}>
 					<LazyImg alt={categoryList[0].title} src={getScaleImgSrc(categoryList[0], imgDomain, "323*176")} />
 				</div>
@@ -41,7 +43,7 @@ export default function MoreCategoryTop(props: IProps) {
 							categoryList.slice(1, categoryList.length > isFour ? isFour : categoryList.length).map((item, index) => {
 								return (
 									<>
-										<LinkOrA path={`/${lang}/${item.path || item.id}`} className={styles['three-left']}>{item.title}</LinkOrA>
+										<LinkOrA path={appendCreativeIdToHref(`/${lang}/${item.path || item.id}`,creativeId,widgetId)} className={styles['three-left']}>{item.title}</LinkOrA>
 										{
 											index !== (categoryList.length > 4 ? 2 : (categoryList.length - 2)) && (
 												<div className={styles['line']} />
