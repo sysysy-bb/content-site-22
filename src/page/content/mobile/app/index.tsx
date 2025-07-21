@@ -1,21 +1,13 @@
 import { useState, useEffect } from 'preact/hooks';
-import { ContentList, BarHeader, Swiper, Footer, HeaderMobile } from '@components'
+import { Swiper, HeaderMobile } from '@components'
 import { fetchList } from '@stores';
-import { trackBiEvent, gtmEvent, getBrowser, adsComponentsInit, getAppBrowser, appendCreativeIdToHref, getTimeSincePost, getFormattedDate } from '@utils';
+import { trackBiEvent, gtmEvent, getBrowser, adsComponentsInit } from '@utils';
 import styles from './style.less';
 import { IContent, IContentList, IEnvMap } from '@types';
-import { SEARCH_AD_OPTIONS, PATTERN, REG_SEARCH_TAG, REG_CONTENT_PAGINATION } from '@constants';
+import { PATTERN, REG_SEARCH_TAG, REG_CONTENT_PAGINATION } from '@constants';
 import ShowCard from './ShowCard';
 
 const adsMap: any = {};
-const rsblock1 = {
-	"container": "related-searches",
-	"relatedSearches": 4 // 此相关搜索单元中应展示的相关搜索数量。如果未指定，则默认为 0
-};
-const rsblock2 = {
-	"container": "related-searches-2",
-	"relatedSearches": 4 // 此相关搜索单元中应展示的相关搜索数量。如果未指定，则默认为 0
-};
 const recommendAds = [
 	{
 		zone_key: '300x100_mobile_content_bottom_1',
@@ -25,20 +17,19 @@ const recommendAds = [
 	}
 ]
 
-// 2024-4-2 特殊处理 区分dreame搜索广告收益
-const DREAME_SITE = ['24787583', '24787636', 'site_24787027', '24787635', '24787003', 'site_24787028', '24787584'];
 let imgElements: any = [];
 
 interface IProps {
 	seoDetailsData: IContent;
 	seoEnvMap: IEnvMap;
 	seoCategoryListData: Array<string>;
+	seoCategoryDataList: Array<any>;
 }
 export default function App(props: IProps) {
 
-	const { seoDetailsData, seoEnvMap, seoCategoryListData } = props;
-	let { id, title, content, published_time, category_name, imgs, time_to_now } = seoDetailsData;
-	const { zoneMap, isMobile, imgDomain, siteId, creativeId, theme,timeEnable } = seoEnvMap;
+	const { seoDetailsData, seoEnvMap, seoCategoryListData, seoCategoryDataList } = props;
+	let { id, title, content, published_time, category_name, imgs } = seoDetailsData;
+	const { zoneMap, imgDomain, siteId, creativeId, theme, timeEnable } = seoEnvMap;
 	const { logo } = theme || {};
 	const [listData, setListData] = useState([]);
 	const [showMore, setShowMore] = useState(false);
@@ -46,9 +37,9 @@ export default function App(props: IProps) {
 	const [time, setTime] = useState(null);
 	const [loading, setLoading] = useState(false);
 	const [imgArr, setImgArr] = useState([]);
-	const [appBrowser, setAppBrowser] = useState(null);
 	const showTime = timeEnable && timeEnable.enable === false ? false : true;
-
+	const [list, setList] = useState([]);
+	const [detailT, setDetailT] = useState({});
 	const isSpecial = siteId === '24788157';
 
 	const renderAdsDOM = (id: string, sizeW: number, sizeH: number) => {
@@ -76,6 +67,24 @@ export default function App(props: IProps) {
 		}
 		trackBiEvent(event_name, params);
 	}
+	useEffect(() => {
+		seoCategoryDataList.map((item, index) => {
+			if (item.category_name === category_name) {
+				setList(item.listData);
+			}
+		})
+		list.map((item, index) => {
+			if (item.id === id) {
+				if (index + 1 < list.length) {
+					setDetailT(list[index + 1]);
+				} else {
+					setDetailT(list[0]);
+				}
+			}
+		})
+		// console.log(detailT,'detailT');
+
+	})
 
 	useEffect(() => {
 		// 发送gtm事件: 内容页进入事件
@@ -112,7 +121,6 @@ export default function App(props: IProps) {
 		});
 		setLoading(true);
 		setTime(new Date().getTime());
-		setAppBrowser(getAppBrowser())
 	}, []);
 
 	useEffect(() => {
@@ -236,7 +244,7 @@ export default function App(props: IProps) {
 				const w = document.documentElement.clientWidth;
 				const useWebp = getBrowser() !== 'safari';
 				const suffix = useWebp ? '.webp' : '.jpeg';
-				
+
 
 				imgs.forEach((url, index) => {
 					const targetP = pElements[index * 2]; // 每 2 个 p 插一次图
@@ -400,13 +408,42 @@ export default function App(props: IProps) {
 					<div className={styles["show-title"]}>
 						news
 					</div>
-					<div className="show-card">
+					<div className={styles["show-card"]}>
 						{
-
+							list.slice(0, 3).map((item, index) => {
+								return <ShowCard category={category_name} imgDomain={imgDomain} creativeId={creativeId} seoEnvMap={seoEnvMap} content={item} />
+							})
 						}
-					</div>			
+					</div>
 				</div>
-				{/* <Footer seoEnvMap={seoEnvMap}/> */}
+				<div className={styles["detail-more"]}>
+					<div className={styles["content-text"]}>
+						<div className={styles["text-wrap"]}>
+							<h1 className={styles["title"]}>
+								{detailT.title}
+								{showTime && <span className={styles["title-time"]}>
+									{
+										formatDateTimeLocal(detailT.published_time)
+									}
+								</span>
+								}
+							</h1>
+							<div className={styles["text"]} dangerouslySetInnerHTML={{ __html: detailT.content }} />
+						</div>
+					</div>
+				</div>
+				<div className={styles["show-more"]}>
+					<div className={styles["show-title"]}>
+						news
+					</div>
+					<div className={styles["show-card"]}>
+						{
+							list.slice(3, 6).map((item, index) => {
+								return <ShowCard category={category_name} imgDomain={imgDomain} creativeId={creativeId} seoEnvMap={seoEnvMap} content={item} />
+							})
+						}
+					</div>
+				</div>
 			</section>
 		</>
 	);

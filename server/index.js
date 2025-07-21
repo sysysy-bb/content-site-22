@@ -636,7 +636,7 @@ app.get(["^/:lang/terms-of-use"], async function (req, res) {
 	// 获取隐私政策和联系我们的内容
 	const policyAndContactRes = await getPolicyAndContact(siteId, lang, 'terms_of_use');
 	// console.log(policyAndContactRes,"policyAndContactRes");
-	
+
 	Object.assign(seoEnvMap, siteConfigRes);
 	// 添加公用头信息
 	wgtNodeUtils.addCommonHeadersInfo(res);
@@ -844,7 +844,6 @@ app.get(['^/:lang/:contentId'], async function (req, res, next) {
 	const system = wgtNodeUtils.getCloudFrontSystem(device);
 	const isMobile = system.isPhone || system.isAndroid;
 	const { lang } = req.params;
-
 	const SSR = isMobile ? contentMobileSSR : contentPcSSR;
 
 	const f2eFiles = wgtNodeUtils.getModelF2eFiles('content', isMobile, false);
@@ -875,7 +874,7 @@ app.get(['^/:lang/:contentId'], async function (req, res, next) {
 		}
 	});
 
-	const categoryList = axios.get(`${API_PATH}/site/${siteId}/category`, {
+	const categoryList = await axios.get(`${API_PATH}/site/${siteId}/category`, {
 		params: {
 			page_size: 10,
 			page_index: 1,
@@ -883,6 +882,28 @@ app.get(['^/:lang/:contentId'], async function (req, res, next) {
 		}
 	});
 
+
+	let seoCategoryListData = categoryList.data.data || [];
+	// 获取分类的详细数据
+	const featchCategoryList =
+		seoCategoryListData.map((category, index) => {
+			return axios
+				.get(`${API_PATH}/summary/list2`, {
+					params: {
+						page_size: 12,
+						page_index: 1,
+						category_id: category.id,
+						site_id: siteId
+					},
+				})
+				.then((res) => {
+					return {
+						category_name: category.name,
+						listData: res.data.data,
+					};
+				});
+		}) || [];
+	let seoCategoryDataList = await Promise.all(featchCategoryList);
 	// 是否展示时间
 	const showTime = axios.get(`${API_GAME_BRIDGE_PATH}/site/${siteId}/property/content_time_show`);
 
@@ -915,7 +936,9 @@ app.get(['^/:lang/:contentId'], async function (req, res, next) {
 			res.end(SSR(ENV, {
 				seoEnvMap,
 				seoDetailsData,
-				seoCategoryListData: categoryListRes.data.data
+				seoCategoryListData: categoryListRes.data.data,
+				seoCategoryDataList,
+				// seoArticleDetails
 			}, f2eFiles));
 		}))
 		.catch(err => {

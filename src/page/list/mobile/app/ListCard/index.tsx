@@ -3,7 +3,7 @@ import cls from 'classnames';
 import { getTimeSincePost, trackBiEvent, gtmEvent, appendCreativeIdToHref, getScaleImgSrc, getFormattedDate } from '@utils';
 import styles from './style.less';
 import { IContent, IEnvMap } from '@types';
-import { LazyImg } from '@components';
+import { LazyImg, LinkOrA } from '@components';
 
 interface IProps {
     content: IContent,
@@ -39,12 +39,12 @@ export default function ListCard(props: IProps) {
 		});
 	}
     return (
-        <a href={href} onClick={onContentClick} className={cls(styles["list-item"])}>
+        <LinkOrA path={href} onClick={onContentClick} className={cls(styles["list-item"])}>
             {/* <div className={styles['img']}> */}
                 <LazyImg src={getScaleImgSrc(content,imgDomain,'720*460')} alt={title} />
             {/* </div> */}
             <div className={styles['title']}>{title}</div>
-        </a>
+        </LinkOrA>
 
     )
 }

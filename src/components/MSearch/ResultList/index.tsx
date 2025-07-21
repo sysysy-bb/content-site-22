@@ -4,22 +4,24 @@ import { appendCreativeIdToHref, getFormattedDate, getScaleImgSrc } from "@utils
 import { trackBiEvent } from "@utils";
 import { gtmEvent } from "@utils";
 import cls from "classnames";
+import LinkOrA from "@components/link-or-a";
 interface IProps {
     item: any
     imgDomain: string;
     creativeId: string;
     lang: string;
     showTime: boolean;
+    widgetId:string;
 }
 export default function ResultCard(props: IProps) {
 
-    const { item, imgDomain, creativeId, lang, showTime } = props;
+    const { item, imgDomain, creativeId, lang, showTime,widgetId } = props;
     const { title, type, path, published_time, category,id } = item;
     // type[1.站点内容, 2.search广告]
     const isSelfContent = type === 1;
 
     // const href = isSelfContent ? `/${id}` : link;
-    const href = appendCreativeIdToHref(`/${lang}/${path || id}`, creativeId);
+    const href = appendCreativeIdToHref(`/${lang}/${path || id}`, creativeId,widgetId);
 
     const onContentClick = () => {
         if (!isSelfContent) {
@@ -37,7 +39,7 @@ export default function ResultCard(props: IProps) {
         });
     };
     return (
-        <a className={cls(styles["result-card"])} href={href} onClick={onContentClick}>
+        <LinkOrA className={cls(styles["result-card"])} path={href} onClick={onContentClick}>
             <div className={styles["img"]}>
                 <LazyImage src={getScaleImgSrc(item, imgDomain, '157*131')} alt={title} />
             </div>
@@ -45,6 +47,6 @@ export default function ResultCard(props: IProps) {
                 <div className={styles["title"]}>{title}</div>
                 <div className={styles["time"]}>{showTime && getFormattedDate(published_time)}</div>
             </div>
-        </a>
+        </LinkOrA>
     )
 }
