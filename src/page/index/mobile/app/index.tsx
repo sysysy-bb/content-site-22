@@ -14,12 +14,11 @@ import { getLocale } from "@utils/locales";
 interface IProps {
 	seoActiveCategory: string;
 	seoEnvMap: IEnvMap;
-	seoNewsListData: any;
 	seoCategoryListData: any;
 	seoCategoryDataList: any;
 }
 export default function App(props: IProps) {
-	const { seoActiveCategory, seoEnvMap, seoNewsListData, seoCategoryListData, seoCategoryDataList } = props;
+	const { seoActiveCategory, seoEnvMap, seoCategoryListData, seoCategoryDataList } = props;
 	const showTime = seoEnvMap && seoEnvMap.timeEnable && seoEnvMap.timeEnable.enable === false ? false : true;
 	const { imgDomain, lang, creativeId, widgetId } = seoEnvMap;
 	// console.log(widgetId, 'widgetId');
@@ -54,17 +53,14 @@ export default function App(props: IProps) {
 			<HeaderMobile seoEnvMap={seoEnvMap} useMenu={true} seoCategoryListData={seoCategoryListData} seoActiveCategory={""} />
 			<div className={styles["index-card"]}>
 				<div className={styles["index-top"]}>
-					<LazyImage src={getScaleImgSrc(seoNewsListData[0], imgDomain, "585*466")} alt={seoNewsListData[0].title} />
+					<LazyImage src={getScaleImgSrc(seoCategoryDataList[0].listData[0], imgDomain, "585*466")} alt={seoCategoryDataList[0].listData[0].title} />
 					<div className={styles["top-show"]}>
 						<div className={styles["show-content"]}>
 							<div className={styles["txt-content"]}>
 								<div className={styles["category"]}>Nature</div>
-								<div className={styles["title"]}>{seoNewsListData[0].title}</div>
+								<div className={styles["title"]}>{seoCategoryDataList[0].listData[0].title}</div>
 							</div>
-							<LinkOrA className={styles["read-more"]} path={appendCreativeIdToHref(`/${lang}/${seoNewsListData[0].id || seoNewsListData[0].path}`, creativeId, widgetId)}>{getLocale(lang,'read_more')}</LinkOrA>
-							{/* <div  onClick={() => {
-								window.location.href = ;
-							}}></div> */}
+							<LinkOrA className={styles["read-more"]} path={appendCreativeIdToHref(`/${lang}/${seoCategoryDataList[0].listData[0].id || seoCategoryDataList[0].listData[0].path}`, creativeId, widgetId)}>{getLocale(lang,'read_more')}</LinkOrA>
 						</div>
 					</div>
 				</div>
@@ -104,7 +100,7 @@ export default function App(props: IProps) {
 				</div>
 				<div className={styles["scroll-wrap"]} ref={scrollRef} style={{ overflowX: "auto", whiteSpace: "nowrap" }}>
 					{
-						seoNewsListData.slice(1, 5).map((item, index, arr) => {
+						seoCategoryDataList[0].listData.slice(1, 5).map((item, index, arr) => {
 							const isLast = index === arr.length - 1;
 							return (
 								<div key={index} className={styles["scroll-item-wrap"]}>
@@ -149,36 +145,15 @@ export default function App(props: IProps) {
 
 				</div>
 
-				{/* <svg
-					xmlns="http://www.w3.org/2000/svg"
-					className={styles["long-divider"]}
-					viewBox="0 0 390 1"
-					fill="none"
-				>
-					<path d="M0 0.5H390" stroke="#CCCCCC" strokeWidth="0.5" />
-				</svg> */}
 				<div className={styles["category-list"]}>
 					{
 						seoCategoryListData.slice(2).map((item, index) => {
 							return (
-								// <div key={index} onClick={() => {
-								// 	window.location.href = appendCreativeIdToHref(`/${lang}/list/${item.name}`, creativeId);
-								// }} className={styles["category-item"]}>
-								// 	{item.name}
-								// </div>
 								<LinkOrA path={appendCreativeIdToHref(`/${lang}/list/${item.name}`, creativeId,widgetId)} className={styles["category-item"]}>{item.name}</LinkOrA>
 							)
 						})
 					}
 				</div>
-				{/* <svg
-					xmlns="http://www.w3.org/2000/svg"
-					className={styles["long-divider"]}
-					viewBox="0 0 390 1"
-					fill="none"
-				>
-					<path d="M0 0.5H390" stroke="#CCCCCC" strokeWidth="0.5" />
-				</svg> */}
 				<div className={styles["like"]}>
 					<div className={styles["like-title"]}>{getLocale(lang, 'you_may_like')}</div>
 					<LikeList widgetId={widgetId} category={seoCategoryDataList[2].category_name} list={seoCategoryDataList[2].listData} imgDomain={imgDomain} creativeId={creativeId} lang={lang} showTime={showTime} />

@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'preact/hooks';
 import { Swiper, HeaderMobile } from '@components'
-import { fetchList } from '@stores';
+import { details, fetchList } from '@stores';
 import { trackBiEvent, gtmEvent, getBrowser, adsComponentsInit } from '@utils';
 import styles from './style.less';
 import { IContent, IContentList, IEnvMap } from '@types';
@@ -39,7 +39,7 @@ export default function App(props: IProps) {
 	const [imgArr, setImgArr] = useState([]);
 	const showTime = timeEnable && timeEnable.enable === false ? false : true;
 	const [list, setList] = useState([]);
-	const [detailT, setDetailT] = useState({});
+	const [detailT, setDetailT] = useState<IContent>();
 	const isSpecial = siteId === '24788157';
 
 	const renderAdsDOM = (id: string, sizeW: number, sizeH: number) => {
@@ -68,23 +68,28 @@ export default function App(props: IProps) {
 		trackBiEvent(event_name, params);
 	}
 	useEffect(() => {
-		seoCategoryDataList.map((item, index) => {
-			if (item.category_name === category_name) {
-				setList(item.listData);
-			}
+		// seoCategoryDataList.map((item, index) => {
+		// 	if (item.category_name === category_name) {
+		// 		setList(item.listData);
+		// 	}
+		// })
+		// list.map((item, index) => {
+		// 	if (item.id === id) {
+		// 		if (index + 1 < list.length) {
+		// 			setDetailT(list[index + 1]);
+		// 		} else {
+		// 			setDetailT(list[0]);
+		// 		}
+		// 	}
+		// })
+		details(seoCategoryDataList[0].listData[0].path, siteId).then((res: any) => {
+			setDetailT(res.data.data);
+			// console.log(res.data.data);
+			
+			// console.log(detailT, 'detailT');
 		})
-		list.map((item, index) => {
-			if (item.id === id) {
-				if (index + 1 < list.length) {
-					setDetailT(list[index + 1]);
-				} else {
-					setDetailT(list[0]);
-				}
-			}
-		})
-		// console.log(detailT,'detailT');
 
-	})
+	}, [])
 
 	useEffect(() => {
 		// 发送gtm事件: 内容页进入事件
@@ -416,22 +421,27 @@ export default function App(props: IProps) {
 						}
 					</div>
 				</div>
-				<div className={styles["detail-more"]}>
-					<div className={styles["content-text"]}>
-						<div className={styles["text-wrap"]}>
-							<h1 className={styles["title"]}>
-								{detailT.title}
-								{showTime && <span className={styles["title-time"]}>
-									{
-										formatDateTimeLocal(detailT.published_time)
-									}
-								</span>
-								}
-							</h1>
-							<div className={styles["text"]} dangerouslySetInnerHTML={{ __html: detailT.content }} />
+				{
+					detailT && (
+						<div className={styles["detail-more"]}>
+							<div className={styles["content-text"]}>
+								<div className={styles["text-wrap"]}>
+									<h1 className={styles["title"]}>
+										{detailT.title}
+										{showTime && <span className={styles["title-time"]}>
+											{
+												formatDateTimeLocal(detailT.published_time)
+											}
+										</span>
+										}
+									</h1>
+									<div className={styles["text"]} dangerouslySetInnerHTML={{ __html: detailT.content }} />
+								</div>
+							</div>
 						</div>
-					</div>
-				</div>
+					)
+				}
+
 				<div className={styles["show-more"]}>
 					<div className={styles["show-title"]}>
 						news

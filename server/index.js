@@ -836,6 +836,11 @@ app.get(['^/:lang/:contentId'], async function (req, res, next) {
 			site_id: siteId
 		}
 	});
+	// console.log(`${API_PATH}/${encodeURIComponent(contentId)}`, {
+	// 	params: {
+	// 		site_id: siteId
+	// 	}
+	// });
 
 	const categoryList = await axios.get(`${API_PATH}/site/${siteId}/category`, {
 		params: {

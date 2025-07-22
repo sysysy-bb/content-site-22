@@ -1,5 +1,6 @@
 import http, { basicService, couponService } from '@http';
-import { IContentList } from 'typings/types';
+import axios from 'axios';
+import { IContent, IContentList } from 'typings/types';
 
 interface IFetchListParams {
 	category?: string;
@@ -16,9 +17,20 @@ export const fetchList = (params: IFetchListParams): Promise<IContentList> => {
 		basicService.get('/summary/list', { params }).then((res: any) => {
 			resolve(res || {});
 		})
-		.catch((err: any) => {
-			reject(err);
-		});
+			.catch((err: any) => {
+				reject(err);
+			});
+	})
+}
+
+export const details = (contentId: string, siteId: string): Promise<IContent> => {
+	return new Promise((resolve, reject) => {
+		axios.get(`https://service.gamebridge.games/feed/${contentId}`, { params: { site_id: siteId } }).then((res: any) => {
+			resolve(res || {});
+		})
+			.catch((err: any) => {
+				reject(err);
+			});
 	})
 }
 
@@ -38,9 +50,9 @@ export const fetchSearchList = (params: any): Promise<any> => {
 				});
 			}
 		})
-		.catch((err: any) => {
-			reject(err);
-		});
+			.catch((err: any) => {
+				reject(err);
+			});
 	})
 }
 
@@ -82,8 +94,8 @@ export const fetchSearchLists = (params: IFetchListParams): Promise<IContentList
 		basicService.get('/summary/listForSearch', { params }).then((res: any) => {
 			resolve(res || {});
 		})
-		.catch((err: any) => {
-			reject(err);
-		});
+			.catch((err: any) => {
+				reject(err);
+			});
 	})
 } 
