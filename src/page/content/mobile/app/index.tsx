@@ -40,8 +40,8 @@ export default function App(props: IProps) {
 	const showTime = timeEnable && timeEnable.enable === false ? false : true;
 	const [list, setList] = useState([]);
 	const [detailT, setDetailT] = useState<IContent>();
-	const isSpecial = siteId === '24788157';
-
+	const isSpecial = siteId === "24788157";
+	const [detailTContentHtml, setDetailTContentHtml] = useState("");
 	const renderAdsDOM = (id: string, sizeW: number, sizeH: number) => {
 		const adsId = `ads-dom-${id}`;
 		if (!adsMap[adsId]) {
@@ -68,28 +68,26 @@ export default function App(props: IProps) {
 		trackBiEvent(event_name, params);
 	}
 	useEffect(() => {
-		// seoCategoryDataList.map((item, index) => {
-		// 	if (item.category_name === category_name) {
-		// 		setList(item.listData);
-		// 	}
-		// })
-		// list.map((item, index) => {
-		// 	if (item.id === id) {
-		// 		if (index + 1 < list.length) {
-		// 			setDetailT(list[index + 1]);
-		// 		} else {
-		// 			setDetailT(list[0]);
-		// 		}
-		// 	}
-		// })
-		details(seoCategoryDataList[0].listData[0].path, siteId).then((res: any) => {
-			setDetailT(res.data.data);
-			// console.log(res.data.data);
-			
-			// console.log(detailT, 'detailT');
-		})
+		// 找到当前分类的数据
+		const matched = seoCategoryDataList.find(item => item.category_name === category_name);
+		if (matched) {
+			// 过滤掉与当前内容 id 相同的数据
+			const filteredList = matched.listData.filter(item => item.id !== id);
+			setList(filteredList);
+		}
+	}, [seoCategoryDataList, category_name, id]);
 
-	}, [])
+
+
+	useEffect(() => {
+
+		if (list.length > 0) {
+			details(list[3].path, siteId).then((res: any) => {
+				setDetailT(res.data.data);
+			})
+		}
+	}, [list])
+
 
 	useEffect(() => {
 		// 发送gtm事件: 内容页进入事件
@@ -149,6 +147,44 @@ export default function App(props: IProps) {
 		}, false);
 	}, [loading])
 
+	useEffect(() => {
+		if (detailT && detailT.content) {
+			// 这里可以直接用 stringHtmlInsetAdDom 的逻辑
+			const parser = new DOMParser();
+			const doc = parser.parseFromString(detailT.content, 'text/html');
+			let pElements: any = [];
+			if (isSpecial) {
+				imgElements = doc.querySelectorAll('img');
+				imgElements.forEach((img: HTMLElement, index: number) => {
+					img.setAttribute('loading', 'lazy');
+					const adDom = createAdDom(`detailT-content-ad-${index}`);
+					img.insertAdjacentElement('afterend', adDom);
+				})
+			} else {
+				pElements = doc.querySelectorAll('p');
+				if (detailT.imgs && detailT.imgs.length) {
+					const w = document.documentElement.clientWidth;
+					const useWebp = getBrowser() !== 'safari';
+					const suffix = useWebp ? '.webp' : '.jpeg';
+					detailT.imgs.forEach((url, index) => {
+						const targetP = pElements[index * 1];
+						if (targetP) {
+							const img = doc.createElement('img');
+							img.src = `${imgDomain}/image/${w * 1.5}*450/${url}${suffix}?type=news_icon`;
+							img.alt = `image-${index}`;
+							img.loading = 'lazy';
+							targetP.insertAdjacentElement('afterend', img);
+						}
+					});
+				}
+			}
+			let innerHtml = doc.documentElement.querySelector('body').innerHTML;
+			innerHtml = innerHtml.replace(PATTERN, replacer);
+			innerHtml = innerHtml.replace(REG_SEARCH_TAG, '');
+			innerHtml = innerHtml.replace(REG_CONTENT_PAGINATION, '');
+			setDetailTContentHtml(innerHtml);
+		}
+	}, [detailT]);
 	const replacer = (reg: string, p1: string) => {
 		return `<iframe width="100%" height="315px" src="https://www.youtube.com/embed/${p1}" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe/>`;
 	}
@@ -227,23 +263,21 @@ export default function App(props: IProps) {
 	// 	setContentHtml(innerHtml);
 	// }
 	// 给返回的内容里面插入渲染ad的dom
+
+	// 给返回的内容里面插入渲染ad的dom
 	const stringHtmlInsetAdDom = (stringHtml: string) => {
 		const parser = new DOMParser();
 		const doc = parser.parseFromString(stringHtml, 'text/html');
 		let pElements: any = [];
 		if (isSpecial) {
-
 			imgElements = doc.querySelectorAll('img');
 			imgElements.forEach((img: HTMLElement, index: number) => {
 				img.setAttribute('loading', 'lazy');
 				const adDom = createAdDom(`content-ad-${index}`);
 				img.insertAdjacentElement('afterend', adDom);
 			})
-
-
-
 		} else {
-			// console.log(2);
+
 			pElements = doc.querySelectorAll('p');
 			if (imgs && imgs.length) {
 				const w = document.documentElement.clientWidth;
@@ -252,7 +286,7 @@ export default function App(props: IProps) {
 
 
 				imgs.forEach((url, index) => {
-					const targetP = pElements[index * 2]; // 每 2 个 p 插一次图
+					const targetP = pElements[index * 1];
 					if (targetP) {
 						const img = doc.createElement('img');
 						img.src = `${imgDomain}/image/${w * 1.5}*450/${url}${suffix}?type=news_icon`;
@@ -262,10 +296,6 @@ export default function App(props: IProps) {
 					}
 				});
 			}
-
-
-			// console.log(imgs);
-
 			// 包装 h3 标签下的文本内容
 			const h3Elements = doc.querySelectorAll('h3');
 			h3Elements.forEach(h3 => {
@@ -279,34 +309,24 @@ export default function App(props: IProps) {
 					nextNode.parentNode.replaceChild(p, nextNode);
 				}
 			});
-			// pElements = doc.querySelectorAll('p');
-			// const secondParagraph = pElements[0];
-			// if (secondParagraph) {
-			// 	const relatedAdDom = createAdDom('related-searches');
-			// 	secondParagraph.appendChild(relatedAdDom);
-			// }
-			// const bannerAdDom1 = pElements[0];
-			// if (bannerAdDom1) {
-			// 	const bannerDom = createAdDom('content-ad-1');
-			// 	bannerAdDom1.appendChild(bannerDom);
-			// }
-			// const bannerAdDom2 = pElements[3];
-			// if (bannerAdDom2) {
-			// 	const bannerDom = createAdDom('content-ad-2');
-			// 	bannerAdDom2.appendChild(bannerDom);
-			// }
-			// // if (bannerAdDom2) {
-			// // 	const relatedAdDom = createAdDom('related-searches-2');
-			// // 	bannerAdDom2.appendChild(relatedAdDom);
-			// // }
-			// const bannerAdDom3 = pElements[6];
-			// if (bannerAdDom3) {
-			// 	const bannerDom = createAdDom('content-ad-3');
-			// 	bannerAdDom3.appendChild(bannerDom);
-			// }
-		}
 
-		// 内容中清除 Relatedsearches 标识
+			const bannerAdDom1 = pElements[0];
+			if (bannerAdDom1) {
+				const bannerDom = createAdDom('content-ad-1');
+				bannerAdDom1.appendChild(bannerDom);
+			}
+			const bannerAdDom2 = pElements[3];
+			if (bannerAdDom2) {
+				const bannerDom = createAdDom('content-ad-2');
+				bannerAdDom2.appendChild(bannerDom);
+			}
+			const bannerAdDom3 = pElements[6];
+			if (bannerAdDom3) {
+				const bannerDom = createAdDom('content-ad-3');
+				bannerAdDom3.appendChild(bannerDom);
+			}
+		}
+		// 内容清除 Relatedsearches 标识
 		let relatedSearchesElements = Array.from(pElements).filter(p => p.textContent.trim() === "Relatedsearches");
 		relatedSearchesElements.forEach(p => {
 			p.parentNode.removeChild(p);
@@ -392,7 +412,7 @@ export default function App(props: IProps) {
 
 	return (
 		<>
-			<HeaderMobile seoEnvMap={seoEnvMap} useMenu={false} seoCategoryListData={seoCategoryListData} seoActiveCategory={""} />
+			<HeaderMobile seoEnvMap={seoEnvMap} useMenu={false} seoCategoryListData={seoCategoryListData} seoActiveCategory={category_name} />
 			<section className={styles["content-wrap"]}>
 				<div className={styles["content-text"]}>
 					<div className={styles["text-wrap"]} >
@@ -411,11 +431,11 @@ export default function App(props: IProps) {
 				</div>
 				<div className={styles["show-more"]}>
 					<div className={styles["show-title"]}>
-						news
+						{category_name}
 					</div>
 					<div className={styles["show-card"]}>
 						{
-							list.slice(0, 3).map((item, index) => {
+							list.length >= 3 && list.slice(0, 3).map((item, index) => {
 								return <ShowCard category={category_name} imgDomain={imgDomain} creativeId={creativeId} seoEnvMap={seoEnvMap} content={item} />
 							})
 						}
@@ -435,7 +455,7 @@ export default function App(props: IProps) {
 										</span>
 										}
 									</h1>
-									<div className={styles["text"]} dangerouslySetInnerHTML={{ __html: detailT.content }} />
+									<div className={styles["text"]} dangerouslySetInnerHTML={{ __html: detailTContentHtml }} />
 								</div>
 							</div>
 						</div>
@@ -444,11 +464,11 @@ export default function App(props: IProps) {
 
 				<div className={styles["show-more"]}>
 					<div className={styles["show-title"]}>
-						news
+						{category_name}
 					</div>
 					<div className={styles["show-card"]}>
 						{
-							list.slice(3, 6).map((item, index) => {
+							list.length >= 7 && list.slice(4, 7).map((item, index) => {
 								return <ShowCard category={category_name} imgDomain={imgDomain} creativeId={creativeId} seoEnvMap={seoEnvMap} content={item} />
 							})
 						}

@@ -5,6 +5,7 @@ import { trackBiEvent } from "@utils";
 import { gtmEvent } from "@utils";
 import cls from "classnames";
 import LinkOrA from "@components/link-or-a";
+import { useEffect } from "react";
 interface IProps {
     item: any
     imgDomain: string;
@@ -17,6 +18,7 @@ export default function ResultCard(props: IProps) {
 
     const { item, imgDomain, creativeId, lang, showTime,widgetId } = props;
     const { title, type, path, published_time, category,id } = item;
+    // const [categoryname, setCategoryname] = useState('')
     // type[1.站点内容, 2.search广告]
     const isSelfContent = type === 1;
 
@@ -38,6 +40,7 @@ export default function ResultCard(props: IProps) {
             event_label: title,
         });
     };
+    
     return (
         <LinkOrA className={cls(styles["result-card"])} path={href} onClick={onContentClick}>
             <div className={styles["img"]}>

@@ -14,7 +14,7 @@ interface IProps {
 }
 // 每次拉取条数
 const PAGE_SIZE = 12;
-let nowPage = 2;
+let nowPage = 3;
 
 const recommendAds = [
 	{
@@ -49,7 +49,7 @@ export default function App(props: IProps) {
 		fetchList({
 			page_index: nowPage,
 			page_size: PAGE_SIZE,
-			category: seoCategoryListData[0],
+			category: seoCategory,
 			// 后端返回的推荐newList是根据published_time排序的，所以这里需要根据published_time来获取下一页数据
 			last_published_time: listData[listData.length -1].published_time,
 			last_id: listData[listData.length -1].id

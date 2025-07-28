@@ -22,7 +22,8 @@ export const locales: { [key: string]: { [key: string]: string } } = {
         'no_result': 'no result',
         'language': 'Language',
         'you_may_like': 'You may like',
-        'read_more': 'Read more'
+        'read_more': 'Read more',
+        'nature': 'Nature'
 
     },
     // 西班牙语
@@ -47,7 +48,8 @@ export const locales: { [key: string]: { [key: string]: string } } = {
         'no_result': 'Ningún resultado',
         'language': 'Idioma',
         'you_may_like': 'Te puede interesar',
-        'read_more': 'Leer más'
+        'read_more': 'Leer más',
+        'nature': 'Naturaleza'
     },
     // 法语
     'fr': {
@@ -71,7 +73,8 @@ export const locales: { [key: string]: { [key: string]: string } } = {
         'no_result': 'Aucun résultat',
         'language': 'Langue',
         'you_may_like': 'Vous aimerez peut-être',
-        'read_more': 'Lire plus'
+        'read_more': 'Lire plus',
+        'nature': 'Nature'
     },
     // 葡萄牙语
     'pt': {
@@ -95,7 +98,8 @@ export const locales: { [key: string]: { [key: string]: string } } = {
         'no_result': 'sem resultado',
         'language': 'Idioma',
         'you_may_like': 'Você pode gostar',
-        'read_more': 'Ler mais'
+        'read_more': 'Ler mais',
+        'nature': 'Natureza'
     },
     // 意大利语
     'it': {
@@ -119,7 +123,8 @@ export const locales: { [key: string]: { [key: string]: string } } = {
         'no_result': 'Nessun risultato',
         'language': 'Lingua',
         'you_may_like': 'Potrebbe piacerti',
-        'read_more': 'Leggi di più'
+        'read_more': 'Leggi di più',
+        'nature': 'Natura'
     }
 }
 

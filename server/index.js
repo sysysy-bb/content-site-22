@@ -292,7 +292,23 @@ app.get(['^/:lang/', '^/:lang/index.html', '^/:lang/home.html'], async function 
 				});
 		}) || [];
 	let seoCategoryDataList = await Promise.all(featchCategoryList);
+	//综合分类下的最新文章
+	let seoNewList = [];
+	const mergeListData=seoCategoryDataList.flatMap(item=>item.listData);
+	//降序
+	const sortListData=mergeListData.sort((a,b)=>{
+		return new Date(b.published_time) - new Date(a.published_time);
+	})
 
+	const excludeIds = new Set(sortListData.slice(0,isMobile? 4 : 8).map(item => item.id));
+	//排除综合分类的数据
+	const filterData=seoCategoryDataList.map((section,index)=>{
+		const filteredListData=section.listData.filter(item => !excludeIds.has(item.id));
+		return {
+			...section,
+			listData: filteredListData
+		}
+	})
 	// 是否展示时间
 	const showTime = axios.get(`${API_GAME_BRIDGE_PATH}/site/${siteId}/property/content_time_show`);
 
@@ -316,7 +332,8 @@ app.get(['^/:lang/', '^/:lang/index.html', '^/:lang/home.html'], async function 
 				seoEnvMap,
 				seoCategoryListData,
 				seoActiveCategory: seoCategoryListData[0],
-				seoCategoryDataList
+				seoCategoryDataList: filterData,
+				seoNewList: sortListData.slice(0,isMobile? 4 : 8)
 			}, f2eFiles));
 		}))
 		.catch(err => {
@@ -389,7 +406,7 @@ app.get(['^/:lang/list/:category'], async function (req, res) {
 
 	const categoryDataList = axios.get(`${API_PATH}/summary/list2`, {
 		params: {
-			page_size: 12,
+			page_size: 31,
 			page_index: 1,
 			category_id: categoryListData.data.data[index].id,
 			site_id: siteId

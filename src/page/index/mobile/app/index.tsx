@@ -16,9 +16,10 @@ interface IProps {
 	seoEnvMap: IEnvMap;
 	seoCategoryListData: any;
 	seoCategoryDataList: any;
+	seoNewList: any;
 }
 export default function App(props: IProps) {
-	const { seoActiveCategory, seoEnvMap, seoCategoryListData, seoCategoryDataList } = props;
+	const { seoActiveCategory, seoEnvMap, seoCategoryListData, seoCategoryDataList ,seoNewList } = props;
 	const showTime = seoEnvMap && seoEnvMap.timeEnable && seoEnvMap.timeEnable.enable === false ? false : true;
 	const { imgDomain, lang, creativeId, widgetId } = seoEnvMap;
 	// console.log(widgetId, 'widgetId');
@@ -53,14 +54,14 @@ export default function App(props: IProps) {
 			<HeaderMobile seoEnvMap={seoEnvMap} useMenu={true} seoCategoryListData={seoCategoryListData} seoActiveCategory={""} />
 			<div className={styles["index-card"]}>
 				<div className={styles["index-top"]}>
-					<LazyImage src={getScaleImgSrc(seoCategoryDataList[0].listData[0], imgDomain, "585*466")} alt={seoCategoryDataList[0].listData[0].title} />
+					<LazyImage src={getScaleImgSrc(seoNewList[0], imgDomain, "585*466")} alt={seoNewList[0].title} />
 					<div className={styles["top-show"]}>
 						<div className={styles["show-content"]}>
 							<div className={styles["txt-content"]}>
-								<div className={styles["category"]}>Nature</div>
-								<div className={styles["title"]}>{seoCategoryDataList[0].listData[0].title}</div>
+								<div className={styles["category"]}>{getLocale(lang,'nature')}</div>
+								<div className={styles["title"]}>{seoNewList[0].title}</div>
 							</div>
-							<LinkOrA className={styles["read-more"]} path={appendCreativeIdToHref(`/${lang}/${seoCategoryDataList[0].listData[0].id || seoCategoryDataList[0].listData[0].path}`, creativeId, widgetId)}>{getLocale(lang,'read_more')}</LinkOrA>
+							<LinkOrA className={styles["read-more"]} path={appendCreativeIdToHref(`/${lang}/${seoNewList[0].id || seoNewList[0].path}`, creativeId, widgetId)}>{getLocale(lang,'read_more')}</LinkOrA>
 						</div>
 					</div>
 				</div>
@@ -100,7 +101,7 @@ export default function App(props: IProps) {
 				</div>
 				<div className={styles["scroll-wrap"]} ref={scrollRef} style={{ overflowX: "auto", whiteSpace: "nowrap" }}>
 					{
-						seoCategoryDataList[0].listData.slice(1, 5).map((item, index, arr) => {
+						seoNewList.slice(1).map((item, index, arr) => {
 							const isLast = index === arr.length - 1;
 							return (
 								<div key={index} className={styles["scroll-item-wrap"]}>

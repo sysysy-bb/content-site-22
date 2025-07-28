@@ -35,7 +35,7 @@ export default function LikeList(props: IProps) {
     // const href = isSelfContent ? `/${id}` : link;
     // const href = appendCreativeIdToHref(`/${lang}/${path || id}`, creativeId);
 
-    const onContentClick = (type: number, category: string, title: string) => {
+    const onContentClick = (type: number, title: string) => {
         const isSelfContent = type === 1;
         if (!isSelfContent) {
             return;
@@ -76,7 +76,7 @@ export default function LikeList(props: IProps) {
                 listData.map((item, index) => {
                     return (
                         <>
-                            <LinkOrA className={cls(styles["result-card"])} path={appendCreativeIdToHref(`/${lang}/${item.path || item.id}`, creativeId,widgetId)} onClick={() => onContentClick(item.type, item.category[0], item.title)}
+                            <LinkOrA className={cls(styles["result-card"])} path={appendCreativeIdToHref(`/${lang}/${item.path || item.id}`, creativeId,widgetId)} onClick={() => onContentClick(item.type, item.title)}
                             >
                                 <div className={styles["img"]}>
                                     <LazyImage src={getScaleImgSrc(item, imgDomain, '157*131')} alt={item.title} />

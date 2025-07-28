@@ -15,13 +15,13 @@ interface IProps {
 
 export default function ShowCard(props: IProps) {
     const { content, category, imgDomain, creativeId, seoEnvMap } = props;
-    const { widgetId } = seoEnvMap;
+    const { widgetId,lang } = seoEnvMap;
     const { id, title, type, path } = content;
     // type[1.站点内容, 2.search广告]
     const isSelfContent = type === 1;
 
     // const href = isSelfContent ? `/${id}` : link;
-    const href = appendCreativeIdToHref(`/${path || id}`, creativeId, widgetId);
+    const href = appendCreativeIdToHref(`/${lang}/${path || id}`, creativeId, widgetId);
 
     const onContentClick = () => {
         if (!isSelfContent) {
