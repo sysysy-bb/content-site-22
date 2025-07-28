@@ -278,7 +278,7 @@ app.get(['^/:lang/', '^/:lang/index.html', '^/:lang/home.html'], async function 
 			return axios
 				.get(`${API_PATH}/summary/list2`, {
 					params: {
-						page_size: 12,
+						page_size: 13,
 						page_index: 1,
 						category_id: category.id,
 						site_id: siteId

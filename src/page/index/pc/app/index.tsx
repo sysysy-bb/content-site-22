@@ -272,7 +272,7 @@ export default function App(props: IProps) {
 
 								{
 									seoCategoryDataList[5] && seoCategoryDataList[5].listData && seoCategoryDataList[5].listData.length > 0 && (
-										<MoreCategoryList creativeId={creativeId} widgetId={widgetId} showTime={showTime} lang={lang} categoryName={seoCategoryDataList[5].category_name} categoryList={seoCategoryDataList[5].listData} imgDomain={imgDomain} />
+										<MoreCategoryList creativeId={creativeId} widgetId={widgetId} showTime={showTime} lang={lang} categoryName={seoCategoryDataList[5].category_name} categoryList={seoCategoryDataList[5].listData.slice(0, seoCategoryDataList[5].listData.length > 12 ? 12 : seoCategoryDataList[5].listData.length)} imgDomain={imgDomain} />
 									)
 								}
 							</div>
