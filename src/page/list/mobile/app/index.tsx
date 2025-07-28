@@ -2,13 +2,13 @@ import { useState, useEffect } from 'preact/hooks';
 import { adsComponentsInit, trackBiEvent } from '@utils';
 import { fetchList } from '@stores';
 import styles from './style.less';
-import { IContent, IContentList, IEnvMap } from '@types';
+import { ICategory, IContent, IContentList, IEnvMap } from '@types';
 import { ContentLoadMore, HeaderMobile } from '@components';
 import ListCard from './ListCard';
 
 interface IProps {
 	seoCategory: string;
-	seoCategoryListData: Array<string>;
+	seoCategoryListData: Array<ICategory>;
 	seoCategoryListItemData: Array<IContent>;
 	seoEnvMap: IEnvMap
 }
@@ -31,7 +31,7 @@ export default function App(props: IProps) {
 
 	const [adsInitialized, setAdsInitialized] = useState(false);
 	const [listData, setListData] = useState(seoCategoryListItemData);
-	const [ hasMore, setHasMore ] = useState(true);
+	const [hasMore, setHasMore] = useState(true);
 
 	const [time, setTime] = useState(null);
 
@@ -51,8 +51,8 @@ export default function App(props: IProps) {
 			page_size: PAGE_SIZE,
 			category: seoCategory,
 			// 后端返回的推荐newList是根据published_time排序的，所以这里需要根据published_time来获取下一页数据
-			last_published_time: listData[listData.length -1].published_time,
-			last_id: listData[listData.length -1].id
+			last_published_time: listData[listData.length - 1].published_time,
+			last_id: listData[listData.length - 1].id
 		}).then((res) => {
 			// 将新数据追加到原来的推荐列表中
 			setListData((prevData) => [...prevData, ...res.data]);
@@ -63,7 +63,7 @@ export default function App(props: IProps) {
 		})
 	}
 
-	
+
 
 	useEffect(() => {
 		if (adsInitialized) {
@@ -80,7 +80,7 @@ export default function App(props: IProps) {
 
 	// 发送事件
 	const sendEvent = (event_name: string) => {
-		const params:any = {
+		const params: any = {
 			event_name,
 			page_id: seoCategory
 		}
@@ -94,13 +94,13 @@ export default function App(props: IProps) {
 		sendEvent('page_reach');
 		let isSendLeave = false;
 
-		window.addEventListener('pagehide', function(){
+		window.addEventListener('pagehide', function () {
 			if (!isSendLeave) {
 				sendEvent('page_leave');
 				isSendLeave = true;
 			}
 		}, false);
-		window.addEventListener('pagehide', function(){
+		window.addEventListener('pagehide', function () {
 			if (!isSendLeave) {
 				sendEvent('page_leave');
 				isSendLeave = true;
@@ -116,16 +116,16 @@ export default function App(props: IProps) {
 						{seoCategory}
 					</div>
 					<>
-						{listData.map((item,index)=>{
-							
-							return <ListCard  content={item} category={seoCategory} imgDomain={imgDomain} creativeId={creativeId} key={index} seoEnvMap={seoEnvMap}/>
+						{listData.length > 0 && listData.map((item, index) => {
+
+							return <ListCard content={item} category={seoCategory} imgDomain={imgDomain} creativeId={creativeId} key={index} seoEnvMap={seoEnvMap} />
 						})}
 					</>
 				</div>
 			</div>
-			<ContentLoadMore  loadMore={loadMoreData}
+			<ContentLoadMore loadMore={loadMoreData}
 				hasMore={hasMore}
-				/>
+			/>
 		</section>
 	);
 }
