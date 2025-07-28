@@ -49,7 +49,7 @@ export default function ShowCard(props: IProps) {
                         <svg xmlns="http://www.w3.org/2000/svg" width="4" height="4" viewBox="0 0 4 4" fill="none">
                             <circle cx="2" cy="2" r="2" fill="white" />
                         </svg>
-                        <div className={styles["tag-text"]}>tag001</div>
+                        <div className={styles["tag-text"]}>{category}</div>
                     </div>
                     <div className={styles["title"]}>{title}</div>
                 </div>
