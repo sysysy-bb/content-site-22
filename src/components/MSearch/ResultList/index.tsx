@@ -12,18 +12,18 @@ interface IProps {
     creativeId: string;
     lang: string;
     showTime: boolean;
-    widgetId:string;
+    widgetId: string;
 }
 export default function ResultCard(props: IProps) {
 
-    const { item, imgDomain, creativeId, lang, showTime,widgetId } = props;
-    const { title, type, path, published_time, category,id } = item;
+    const { item, imgDomain, creativeId, lang, showTime, widgetId } = props;
+    const { title, type, path, published_time, category, id } = item;
     // const [categoryname, setCategoryname] = useState('')
     // type[1.站点内容, 2.search广告]
     const isSelfContent = type === 1;
 
     // const href = isSelfContent ? `/${id}` : link;
-    const href = appendCreativeIdToHref(`/${lang}/${path || id}`, creativeId,widgetId);
+    const href = appendCreativeIdToHref(`/${lang}/${path || id}`, creativeId, widgetId);
 
     const onContentClick = () => {
         if (!isSelfContent) {
@@ -40,7 +40,7 @@ export default function ResultCard(props: IProps) {
             event_label: title,
         });
     };
-    
+
     return (
         <LinkOrA className={cls(styles["result-card"])} path={href} onClick={onContentClick}>
             <div className={styles["img"]}>
@@ -48,7 +48,9 @@ export default function ResultCard(props: IProps) {
             </div>
             <div className={styles["right"]}>
                 <div className={styles["title"]}>{title}</div>
-                <div className={styles["time"]}>{showTime && getFormattedDate(published_time)}</div>
+                {
+                    showTime && <div className={styles["time"]}>{getFormattedDate(published_time)}</div>
+                }
             </div>
         </LinkOrA>
     )
