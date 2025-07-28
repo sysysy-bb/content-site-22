@@ -1,6 +1,6 @@
 import { useState } from 'preact/hooks';
 import styles from './style.less';
-import { IEnvMap } from '@types';
+import { ICategory, IEnvMap } from '@types';
 import deletePng from '@assets/images/delete.png'
 import SearchPng from '@assets/images/charm_search.png'
 import { PageHeader } from '@components';
@@ -13,9 +13,9 @@ import { MSearch } from '@components';
 interface IProps {
 	seoEnvMap: IEnvMap;
 	useMenu: boolean
-	seoCategoryListData: Array<string>;
+	seoCategoryListData: Array<ICategory>;
 	searchResult?: string;
-	seoActiveCategory: any
+	seoActiveCategory: string
 
 }
 
