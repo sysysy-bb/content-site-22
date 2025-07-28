@@ -3,7 +3,7 @@ import { Swiper, HeaderMobile } from '@components'
 import { details, fetchList } from '@stores';
 import { trackBiEvent, gtmEvent, getBrowser, adsComponentsInit } from '@utils';
 import styles from './style.less';
-import { IContent, IContentList, IEnvMap } from '@types';
+import { ICategoryList, IContent, IContentList, IEnvMap } from '@types';
 import { PATTERN, REG_SEARCH_TAG, REG_CONTENT_PAGINATION } from '@constants';
 import ShowCard from './ShowCard';
 
@@ -23,7 +23,7 @@ interface IProps {
 	seoDetailsData: IContent;
 	seoEnvMap: IEnvMap;
 	seoCategoryListData: Array<string>;
-	seoCategoryDataList: Array<any>;
+	seoCategoryDataList: ICategoryList;
 }
 export default function App(props: IProps) {
 
@@ -69,10 +69,10 @@ export default function App(props: IProps) {
 	}
 	useEffect(() => {
 		// 找到当前分类的数据
-		const matched = seoCategoryDataList.find(item => item.category_name === category_name);
-		if (matched) {
+		// const matched = seoCategoryDataList.find(item => item.category_name === category_name);
+		if (seoCategoryDataList) {
 			// 过滤掉与当前内容 id 相同的数据
-			const filteredList = matched.listData.filter(item => item.id !== id);
+			const filteredList = seoCategoryDataList.listData.filter(item => item.id !== id);
 			setList(filteredList);
 		}
 	}, [seoCategoryDataList, category_name, id]);

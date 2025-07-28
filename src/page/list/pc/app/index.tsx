@@ -12,11 +12,12 @@ interface IProps {
 	seoCategoryListData: Array<ICategory>;
 	seoCategoryListItemData: Array<IContent>;
 	seoCategory: string;
+	seoDetailsData: IContent;
 }
 
 
 export default function App(props: IProps) {
-	const { seoEnvMap, seoCategoryListData, seoCategoryListItemData, seoCategory } = props;
+	const { seoEnvMap, seoCategoryListData, seoCategoryListItemData, seoCategory,seoDetailsData } = props;
 	const { theme, creativeId, widgetId, lang, imgDomain, timeEnable } = seoEnvMap;
 	const showTime = timeEnable && timeEnable.enable === false ? false : true;
 	const [detail1, setDetail1] = useState<IContent>();
@@ -26,9 +27,10 @@ export default function App(props: IProps) {
 	const [detail2ContentHtml, setDetail2ContentHtml] = useState('');
 	const [detail3ContentHtml, setDetail3ContentHtml] = useState('');
 	useEffect(() => {
-		details(seoCategoryListItemData[4].path, seoEnvMap.siteId).then((res: any) => {
-			setDetail1(res.data.data);
-		})
+		// details(seoCategoryListItemData[4].path, seoEnvMap.siteId).then((res: any) => {
+		// 	setDetail1(res.data.data);
+		// })
+		setDetail1ContentHtml(stringHtmlInsetAdDomForDetail(seoDetailsData.content, seoDetailsData.imgs))
 		details(seoCategoryListItemData[9].path, seoEnvMap.siteId).then((res: any) => {
 			setDetail2(res.data.data);
 		})
@@ -38,9 +40,9 @@ export default function App(props: IProps) {
 
 	}, [seoCategoryListItemData])
 	useEffect(() => {
-		if (detail1 && detail1.content) {
-			setDetail1ContentHtml(stringHtmlInsetAdDomForDetail(detail1.content, detail1.imgs));
-		}
+		// if (detail1 && detail1.content) {
+		// 	setDetail1ContentHtml(stringHtmlInsetAdDomForDetail(detail1.content, detail1.imgs));
+		// }
 		if (detail2 && detail2.content) {
 			setDetail2ContentHtml(stringHtmlInsetAdDomForDetail(detail2.content, detail2.imgs));
 		}
@@ -105,11 +107,16 @@ export default function App(props: IProps) {
 			<HeaderPc logo={theme.logo} seoEnvMap={seoEnvMap} searchResult={""} seoCategoryListData={seoCategoryListData} ActiveCategory={seoCategory} />
 			<div className={styles["page-wrap"]}>
 				{/*  */}
-				<div className={styles["list-mid"]}>
-					<IndexSwiper creativeId={creativeId} widgetId={widgetId} isShow={false} lang={lang} categoryList={seoCategoryListItemData.slice(0, 4)} imgDomain={imgDomain} />
-				</div>
 				{
-					detail1 && (
+					seoCategoryListItemData.length > 0 ?
+						(
+							<div className={styles["list-mid"]}>
+								<IndexSwiper creativeId={creativeId} widgetId={widgetId} isShow={false} lang={lang} categoryList={seoCategoryListItemData.slice(0, seoCategoryListItemData.length > 4 ? 4 : seoCategoryListItemData.length)} imgDomain={imgDomain} />
+							</div>
+						) : null
+				}
+				{
+					seoDetailsData && seoCategoryListItemData.length > 4 && (
 						<div className={styles["list-wrap"]}>
 							<div className={styles["content-left-warp"]}>
 								{
@@ -129,11 +136,16 @@ export default function App(props: IProps) {
 						</div>
 					)
 				}
-				<div className={styles["list-mid"]}>
-					<IndexSwiper creativeId={creativeId} widgetId={widgetId} isShow={false} lang={lang} categoryList={seoCategoryListItemData.slice(5, 9)} imgDomain={imgDomain} />
-				</div>
 				{
-					detail2 && (
+					seoCategoryListItemData.length > 5 ?
+						(
+							<div className={styles["list-mid"]}>
+								<IndexSwiper creativeId={creativeId} widgetId={widgetId} isShow={false} lang={lang} categoryList={seoCategoryListItemData.slice(5, seoCategoryListItemData.length > 9 ? 9 : seoCategoryListItemData.length)} imgDomain={imgDomain} />
+							</div>
+						) : null
+				}
+				{
+					detail2 && seoCategoryListItemData.length > 9 && (
 						<div className={styles["list-wrap"]}>
 							<div className={styles["content-left-warp"]}>
 								{
@@ -153,11 +165,17 @@ export default function App(props: IProps) {
 						</div>
 					)
 				}
-				<div className={styles["list-mid"]}>
-					<IndexSwiper creativeId={creativeId} widgetId={widgetId} isShow={false} lang={lang} categoryList={seoCategoryListItemData.slice(10, 14)} imgDomain={imgDomain} />
-				</div>
 				{
-					detail3 && (
+					seoCategoryListItemData.length > 10 ?
+						(
+							<div className={styles["list-mid"]}>
+								<IndexSwiper creativeId={creativeId} widgetId={widgetId} isShow={false} lang={lang} categoryList={seoCategoryListItemData.slice(10, seoCategoryListItemData.length > 14 ? 14 : seoCategoryListItemData.length)} imgDomain={imgDomain} />
+							</div>
+						) : null
+				}
+
+				{
+					detail3 && seoCategoryListItemData.length > 14 && (
 						<div className={styles["list-wrap"]}>
 							<div className={styles["content-left-warp"]}>
 								{
@@ -177,7 +195,9 @@ export default function App(props: IProps) {
 						</div>
 					)
 				}
-				{renderBottom()}
+				{
+					seoCategoryListItemData.length > 15 && renderBottom()
+				}
 
 			</div>
 		</section>

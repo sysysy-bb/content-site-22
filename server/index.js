@@ -294,16 +294,16 @@ app.get(['^/:lang/', '^/:lang/index.html', '^/:lang/home.html'], async function 
 	let seoCategoryDataList = await Promise.all(featchCategoryList);
 	//综合分类下的最新文章
 	let seoNewList = [];
-	const mergeListData=seoCategoryDataList.flatMap(item=>item.listData);
+	const mergeListData = seoCategoryDataList.flatMap(item => item.listData);
 	//降序
-	const sortListData=mergeListData.sort((a,b)=>{
+	const sortListData = mergeListData.sort((a, b) => {
 		return new Date(b.published_time) - new Date(a.published_time);
 	})
 
-	const excludeIds = new Set(sortListData.slice(0,isMobile? 4 : 8).map(item => item.id));
+	const excludeIds = new Set(sortListData.slice(0, isMobile ? 4 : 8).map(item => item.id));
 	//排除综合分类的数据
-	const filterData=seoCategoryDataList.map((section,index)=>{
-		const filteredListData=section.listData.filter(item => !excludeIds.has(item.id));
+	const filterData = seoCategoryDataList.map((section, index) => {
+		const filteredListData = section.listData.filter(item => !excludeIds.has(item.id));
 		return {
 			...section,
 			listData: filteredListData
@@ -333,7 +333,7 @@ app.get(['^/:lang/', '^/:lang/index.html', '^/:lang/home.html'], async function 
 				seoCategoryListData,
 				seoActiveCategory: seoCategoryListData[0],
 				seoCategoryDataList: filterData,
-				seoNewList: sortListData.slice(0,isMobile? 4 : 8)
+				seoNewList: sortListData.slice(0, isMobile ? 4 : 8)
 			}, f2eFiles));
 		}))
 		.catch(err => {
@@ -413,7 +413,7 @@ app.get(['^/:lang/list/:category'], async function (req, res) {
 		}
 	})
 	axios.all([sdkConfig, getSiteConfigByHostname(siteConfigPath, req.hostname, imgDomain, creativeId, isMobile), categoryList, categoryDataList, showTime])
-		.then(axios.spread((sdkSiteConfigRes, siteConfigRes, categoryListRes, categoryDataListRes, showTimeRes) => {
+		.then(axios.spread(async (sdkSiteConfigRes, siteConfigRes, categoryListRes, categoryDataListRes, showTimeRes) => {
 			let sdkSiteConfigObj = {};
 			if (sdkSiteConfigRes && sdkSiteConfigRes.data && sdkSiteConfigRes.data.site_id === siteId) {
 				sdkSiteConfigObj = sdkSiteConfigRes.data;
@@ -425,12 +425,34 @@ app.get(['^/:lang/list/:category'], async function (req, res) {
 			seoCategoryListData = categoryListRes.data.data;
 			let seoCategoryListItemData = []
 			seoCategoryListItemData = categoryDataListRes.data.data || []
+			let seoDetailsData = {};
+
+			if (seoCategoryListItemData.length > 4) {
+				const details = axios.get(`${API_PATH}/${encodeURIComponent(seoCategoryListItemData[4].path || seoCategoryListItemData[4].id)}`, {
+					params: {
+						site_id: siteId
+					}
+				});
+
+				var detailsRes = await details;
+
+
+				if (detailsRes.data) {
+					seoDetailsData = detailsRes.data.data;
+					seoDetailsData.content = seoDetailsData.content.replace(/^<pre><code\s*>(.*?)<\/code><\/pre>/, '');
+					seoDetailsData.content = seoDetailsData.content.replace(/ClickTag(?:\s|&nbsp;)+link=[^<]*/g, '');
+					seoDetailsData.content = seoDetailsData.content.replace(/<p><\/p>/g, '');
+				}
+			}
+
+
 
 			res.end(SSR(ENV, {
 				seoEnvMap,
 				seoCategory: category,
 				seoCategoryListData,
-				seoCategoryListItemData
+				seoCategoryListItemData,
+				seoDetailsData
 			}, f2eFiles));
 		})).catch(err => {
 			wgtNodeUtils.appendLog(`列表页面`, ENV, components, err, { useSendFeiShu: false });
@@ -868,27 +890,7 @@ app.get(['^/:lang/:contentId'], async function (req, res, next) {
 	});
 
 
-	let seoCategoryListData = categoryList.data.data || [];
-	// 获取分类的详细数据
-	const featchCategoryList =
-		seoCategoryListData.map((category, index) => {
-			return axios
-				.get(`${API_PATH}/summary/list2`, {
-					params: {
-						page_size: 12,
-						page_index: 1,
-						category_id: category.id,
-						site_id: siteId
-					},
-				})
-				.then((res) => {
-					return {
-						category_name: category.name,
-						listData: res.data.data,
-					};
-				});
-		}) || [];
-	let seoCategoryDataList = await Promise.all(featchCategoryList);
+
 	// 是否展示时间
 	const showTime = axios.get(`${API_GAME_BRIDGE_PATH}/site/${siteId}/property/content_time_show`);
 
@@ -901,7 +903,7 @@ app.get(['^/:lang/:contentId'], async function (req, res, next) {
 	const fetchList = [sdkConfig, await getSiteConfigByHostname(siteConfigPath, req.hostname, imgDomain, creativeId, isMobile), details, categoryList];
 
 	axios.all([showTime, ...fetchList])
-		.then(axios.spread((showTimeRes, sdkSiteConfigRes, siteConfigRes, detailsRes, categoryListRes) => {
+		.then(axios.spread(async (showTimeRes, sdkSiteConfigRes, siteConfigRes, detailsRes, categoryListRes) => {
 			let sdkSiteConfigObj = {};
 			if (sdkSiteConfigRes && sdkSiteConfigRes.data && sdkSiteConfigRes.data.site_id === siteId) {
 				sdkSiteConfigObj = sdkSiteConfigRes.data;
@@ -915,10 +917,37 @@ app.get(['^/:lang/:contentId'], async function (req, res, next) {
 				seoDetailsData.content = seoDetailsData.content.replace(/ClickTag(?:\s|&nbsp;)+link=[^<]*/g, '');
 				seoDetailsData.content = seoDetailsData.content.replace(/<p><\/p>/g, '');
 			}
+
+			let CategoryListData = categoryListRes.data.data || [];
+			let featchCategoryList
+			for (let i = 0; i < CategoryListData.length; i++) {
+				if (seoDetailsData.category?.includes(CategoryListData[i].id)) {
+
+					featchCategoryList = axios
+						.get(`${API_PATH}/summary/list2`, {
+							params: {
+								page_size: 27,
+								page_index: 1,
+								category_id: CategoryListData[i].id,
+								site_id: siteId
+							},
+						})
+						.then((res) => {
+							return {
+								category_name: CategoryListData[i].name,
+								listData: res.data.data,
+							};
+						});
+				}
+			}
+
+			let seoCategoryDataList = await featchCategoryList;
+
+
 			res.end(SSR(ENV, {
 				seoEnvMap,
 				seoDetailsData,
-				seoCategoryListData: categoryListRes.data.data,
+				seoCategoryListData: CategoryListData,
 				seoCategoryDataList,
 				// seoArticleDetails
 			}, f2eFiles));

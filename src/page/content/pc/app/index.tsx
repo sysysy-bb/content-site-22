@@ -14,7 +14,7 @@ interface IProps {
 	seoDetailsData: IContent;
 	seoCategoryListData: Array<ICategory>;
 	seoEnvMap: IEnvMap;
-	seoCategoryDataList: Array<ICategoryList>;
+	seoCategoryDataList: ICategoryList;
 }
 
 export default function App(props: IProps) {
@@ -36,23 +36,26 @@ export default function App(props: IProps) {
 
 	useEffect(() => {
 		// 找到当前分类的数据
-		const matched = seoCategoryDataList.find(item => item.category_name === category_name);
-		if (matched) {
+		// const matched = seoCategoryDataList.find(item => item.category_name === category_name);
+		if (seoCategoryDataList) {
 			// 过滤掉与当前内容 id 相同的数据
-			const filteredList = matched.listData.filter(item => item.id !== id);
+			const filteredList = seoCategoryDataList.listData.filter(item => item.id !== id);
 			setList(filteredList);
 		}
 	}, [seoCategoryDataList])
 	useEffect(() => {
-		if (list.length > 0) {
+
+		if (list.length > 4) {
 			details(list[4].path, siteId).then((res: any) => {
 				setDetailT(res.data.data);
 			})
+		}
+		if (list.length > 9) {
 			details(list[9].path, siteId).then((res: any) => {
 				setDetail3(res.data.data);
 			})
 		}
-	})
+	}, [list])
 
 	useEffect(() => {
 		if (detailT && detailT.content) {
@@ -299,9 +302,13 @@ export default function App(props: IProps) {
 						<div className={styles["content-text"]} dangerouslySetInnerHTML={{ __html: contentHtml }} />
 					</div>
 				</div>
-				<div className={styles["content-mid"]}>
-					<IndexSwiper creativeId={creativeId} widgetId={widgetId} isShow={false} lang={lang} categoryList={list.slice(0, 4)} imgDomain={imgDomain} />
-				</div>
+				{
+					list && list.length > 0 && (
+						<div className={styles["content-mid"]}>
+							<IndexSwiper creativeId={creativeId} widgetId={widgetId} isShow={false} lang={lang} categoryList={list.slice(0, list.length > 4 ? 4 : list.length)} imgDomain={imgDomain} />
+						</div>
+					)
+				}
 				{detailT && (
 					<div className={styles["content-warp"]}>
 						<div className={styles["content-left-warp"]}>
@@ -323,9 +330,14 @@ export default function App(props: IProps) {
 						</div>
 					</div>
 				)}
-				<div className={styles["content-mid"]}>
-					<IndexSwiper creativeId={creativeId} widgetId={widgetId} isShow={false} lang={lang} categoryList={list.slice(5, 9)} imgDomain={imgDomain} />
-				</div>
+				{
+					list && list.length > 5 && (
+						<div className={styles["content-mid"]}>
+							<IndexSwiper creativeId={creativeId} widgetId={widgetId} isShow={false} lang={lang} categoryList={list.slice(5, list.length > 9 ? 9 : list.length)} imgDomain={imgDomain} />
+						</div>
+					)
+				}
+
 				{
 					detail3 && (<div className={styles["content-warp"]}>
 						<div className={styles["content-left-warp"]}>
@@ -344,9 +356,14 @@ export default function App(props: IProps) {
 						</div>
 					</div>)
 				}
-				<div className={styles["content-mid"]}>
-					<IndexSwiper creativeId={creativeId} widgetId={widgetId} isShow={false} lang={lang} categoryList={list.slice(10)} imgDomain={imgDomain} />
-				</div>
+				{
+					list && list.length > 10 && (
+						<div className={styles["content-mid"]}>
+							<IndexSwiper creativeId={creativeId} widgetId={widgetId} isShow={false} lang={lang} categoryList={list.slice(10)} imgDomain={imgDomain} />
+						</div>
+					)
+				}
+
 
 			</div>
 
