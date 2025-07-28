@@ -238,13 +238,15 @@ export default function HeaderPc(props: IProps) {
 			</div>
 			{
 				seoCategoryListData && seoCategoryListData.length > 0 && (
-					<CategoryListData seoCategoryListData={seoCategoryListData} seoEnvMap={seoEnvMap} setIsMore={setIsMore} isMore={isMore} ActiveCategory={ActiveCategory} />
+					<div className={styles['class-catrgory']}>
+						<CategoryListData seoCategoryListData={seoCategoryListData} seoEnvMap={seoEnvMap} setIsMore={setIsMore} isMore={isMore} ActiveCategory={ActiveCategory} />
+					</div>
 				)
 			}
 
 			{
 				isSearch && (
-					<IsSearch  creativeId={creativeId} widgetId={widgetId} scrollSearch={scrollSearch} showTime={showTime} loading={loading} imgDomain={seoEnvMap.imgDomain} listData={listData} setIsSearch={setIsSearch} isSearch={isSearch} lang={lang} searchValue={searchValue} inputChange={inputChange} inputKeyDown={inputKeyDown} handleSearch={handleSearch} />
+					<IsSearch creativeId={creativeId} widgetId={widgetId} scrollSearch={scrollSearch} showTime={showTime} loading={loading} imgDomain={seoEnvMap.imgDomain} listData={listData} setIsSearch={setIsSearch} isSearch={isSearch} lang={lang} searchValue={searchValue} inputChange={inputChange} inputKeyDown={inputKeyDown} handleSearch={handleSearch} />
 				)
 			}
 

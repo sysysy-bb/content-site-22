@@ -16,25 +16,30 @@ interface IProps {
 	showTime: boolean
 	creativeId: string
 	widgetId: string
+	isIndexTop: boolean
 }
 
 
 export default function MoreCategory(props: IProps) {
-	const { isTop, categoryList, imgDomain, lang, categoryName, showTime,creativeId,widgetId } = props;
-	const isFour = isTop ? 4 : 1;
-	const isEight = isTop ? 8 : 5;
-	const isTwelve = isTop ? 12 : 9;
-	const isSixTeen = isTop ? 16 : 13;
+	const { isTop, categoryList, imgDomain, lang, categoryName, showTime, creativeId, widgetId, isIndexTop } = props;
+	const isFour = isTop ? isIndexTop ? 3 : 4 : isIndexTop ? 0 : 1;
+	const isEight = isTop ? isIndexTop ? 7 : 8 : isIndexTop ? 4 : 5;
+	const isTwelve = isTop ? isIndexTop ? 11 : 12 : isIndexTop ? 8 : 9;
+	const isSixTeen = isTop ? isIndexTop ? 15 : 16 : isIndexTop ? 12 : 13;
 
 	return (
 		<div className={styles["more-Category"]}>
-			<MoreCategoryTop lang={lang} isTop={false} categoryList={categoryList} imgDomain={imgDomain} creativeId={creativeId} widgetId={widgetId} />
+			{
+				!isIndexTop && (
+					<MoreCategoryTop lang={lang} isTop={false} categoryList={categoryList} imgDomain={imgDomain} creativeId={creativeId} widgetId={widgetId} />
+				)
+			}
 			{
 				categoryList.length > isFour && (
 					<div className={styles['center']}>
 						<div className={styles['center-top']}>
 							<div className={styles['top-left']}>{categoryName}</div>
-							<LinkOrA className={styles['top-right']} path={appendCreativeIdToHref(`/${lang}/list/${categoryName}`,creativeId,widgetId)}>
+							<LinkOrA className={styles['top-right']} path={appendCreativeIdToHref(`/${lang}/list/${categoryName}`, creativeId, widgetId)}>
 								<div className={styles['text']}>{getLocale(lang, "see_more")}</div>
 								<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
 									<path d="M7.125 3.875L10.625 7.375H3V8.625H10.625L7.125 12.125L8 13L13 8L8 3L7.125 3.875Z" fill="black" />
@@ -46,7 +51,7 @@ export default function MoreCategory(props: IProps) {
 								{
 									categoryList.slice(isFour, categoryList.length > isEight ? isEight : categoryList.length).map((item, index) => {
 										return (
-											<LinkOrA path={appendCreativeIdToHref(`/${lang}/${item.path || item.id}`,creativeId,widgetId)} className={styles['left-item']}>
+											<LinkOrA path={appendCreativeIdToHref(`/${lang}/${item.path || item.id}`, creativeId, widgetId)} className={styles['left-item']}>
 												<div className={styles['item-img']}>
 													<LazyImg alt={item.title} src={getScaleImgSrc(item, imgDomain, "189*158")} />
 												</div>
@@ -70,7 +75,7 @@ export default function MoreCategory(props: IProps) {
 											categoryList.slice(isEight, categoryList.length > isTwelve ? isTwelve : categoryList.length).map((item, index) => {
 												const isBigImg = index === (categoryList.slice(isEight, categoryList.length > isTwelve ? isTwelve : categoryList.length).length - 2)
 												return (
-													<LinkOrA path={appendCreativeIdToHref(`/${lang}/${item.path || item.id}`,creativeId,widgetId)} className={cls(styles['right-item'], isBigImg ? styles['right-item-big'] : "")}>
+													<LinkOrA path={appendCreativeIdToHref(`/${lang}/${item.path || item.id}`, creativeId, widgetId)} className={cls(styles['right-item'], isBigImg ? styles['right-item-big'] : "")}>
 														<div className={styles['item-img']}>
 															<LazyImg alt={item.title} src={getScaleImgSrc(item, imgDomain, isBigImg ? "276*162" : "90*90")} />
 														</div>
@@ -94,7 +99,11 @@ export default function MoreCategory(props: IProps) {
 					</div>
 				)
 			}
-			<MoreCategoryTop lang={lang} isTop={true} categoryList={categoryList.slice(0, 4)} imgDomain={imgDomain} creativeId={creativeId} widgetId={widgetId} />
+			{
+				categoryList.length > isTwelve && (
+					<MoreCategoryTop lang={lang} isTop={true} categoryList={categoryList.slice(isTwelve, isSixTeen)} imgDomain={imgDomain} creativeId={creativeId} widgetId={widgetId} />
+				)
+			}
 		</div>
 	)
 }

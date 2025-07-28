@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'preact/hooks';
 import { IEnvMap, ICategory, IContent } from '@types';
 import styles from './style.less';
-import { HeaderPc } from '@components';
+import { HeaderPc, LinkOrA } from '@components';
 import { IndexSwiper } from '@components';
 import { getFormattedDateTwo } from '@utils';
 import { details } from '@stores';
@@ -117,7 +117,7 @@ export default function App(props: IProps) {
 				}
 				{
 					seoDetailsData && seoCategoryListItemData.length > 4 && (
-						<div className={styles["list-wrap"]}>
+						<LinkOrA className={styles["list-wrap"]} path={`/${lang}/${seoCategoryListItemData[4].path || seoCategoryListItemData[4].id}`}>
 							<div className={styles["content-left-warp"]}>
 								{
 									showTime && (
@@ -133,7 +133,7 @@ export default function App(props: IProps) {
 
 								<div className={styles["content-text"]} dangerouslySetInnerHTML={{ __html: detail1ContentHtml }} />
 							</div>
-						</div>
+						</LinkOrA>
 					)
 				}
 				{
@@ -146,7 +146,7 @@ export default function App(props: IProps) {
 				}
 				{
 					detail2 && seoCategoryListItemData.length > 9 && (
-						<div className={styles["list-wrap"]}>
+						<LinkOrA className={styles["list-wrap"]} path={`/${lang}/${seoCategoryListItemData[9].path || seoCategoryListItemData[9].id}`}>
 							<div className={styles["content-left-warp"]}>
 								{
 									showTime && (
@@ -162,7 +162,7 @@ export default function App(props: IProps) {
 
 								<div className={styles["content-text"]} dangerouslySetInnerHTML={{ __html: detail2ContentHtml }} />
 							</div>
-						</div>
+						</LinkOrA>
 					)
 				}
 				{
@@ -176,7 +176,7 @@ export default function App(props: IProps) {
 
 				{
 					detail3 && seoCategoryListItemData.length > 14 && (
-						<div className={styles["list-wrap"]}>
+						<LinkOrA className={styles["list-wrap"]} path={`/${lang}/${seoCategoryListItemData[14].path || seoCategoryListItemData[14].id}`}>
 							<div className={styles["content-left-warp"]}>
 								{
 									showTime && (
@@ -192,7 +192,7 @@ export default function App(props: IProps) {
 
 								<div className={styles["content-text"]} dangerouslySetInnerHTML={{ __html: detail3ContentHtml }} />
 							</div>
-						</div>
+						</LinkOrA>
 					)
 				}
 				{

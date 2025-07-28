@@ -94,23 +94,24 @@ export default function CategoryListData(props: IProps) {
 			</div>
 			{
 				isMore && (
-					<div className={styles["header-nav-more"]} ref={CategoryRef}>
-						{
-							seoCategoryListData.slice(5, seoCategoryListData.length).map((item, index) => {
-								let aHref = `/${lang}/list/${item.name}`;
-								return (
-									<LinkOrA path={appendCreativeIdToHref(
-										aHref,
-										creativeId,
-										widgetId
-									)} className={cls(styles["header-nav-item"], ActiveCategory === item.name ? styles["active"] : "")}>
-										{item.name}
-									</LinkOrA>
-								)
-							})
-						}
+					<div className={styles['header-nav-more-bg']}>
+						<div className={styles["header-nav-more"]} ref={CategoryRef}>
+							{
+								seoCategoryListData.slice(5, seoCategoryListData.length).map((item, index) => {
+									let aHref = `/${lang}/list/${item.name}`;
+									return (
+										<LinkOrA path={appendCreativeIdToHref(
+											aHref,
+											creativeId,
+											widgetId
+										)} className={cls(styles["header-nav-item"], ActiveCategory === item.name ? styles["active"] : "")}>
+											{item.name}
+										</LinkOrA>
+									)
+								})
+							}
+						</div>
 					</div>
-
 				)
 			}
 			<div className={styles["header-share"]}>

@@ -13,14 +13,16 @@
 	z-index: 999;
 
 	.top {
-		width: 100%;
+		width: 1200px;
 		display: flex;
-		padding: 12px 120px 24px 120px;
+		// padding: 12px 120px 24px 120px;
 		align-items: flex-start;
 		align-content: flex-start;
 		gap: 32px;
 		align-self: stretch;
 		flex-wrap: wrap;
+		padding: 12px 0 24px;
+		margin: 0 auto;
 
 		.header-lang {
 			width: 100%;
@@ -92,7 +94,7 @@
 						transition: all .3s ease-in-out;
 					}
 
-					.language-icon-active{
+					.language-icon-active {
 						transform: rotate(-180deg);
 					}
 				}
@@ -155,6 +157,13 @@
 		}
 	}
 
-
+	.class-catrgory {
+		width: 100%;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: center;
+		background: var(--theme-bg-color);
+	}
 
 }
