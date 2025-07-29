@@ -929,7 +929,7 @@ app.get(['^/:lang/:contentId'], async function (req, res, next) {
 					featchCategoryList = axios
 						.get(`${API_PATH}/summary/list2`, {
 							params: {
-								page_size: 27,
+								page_size: 29,
 								page_index: 1,
 								category_id: CategoryListData[i].id,
 								site_id: siteId,

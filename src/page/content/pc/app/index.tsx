@@ -37,41 +37,60 @@ export default function App(props: IProps) {
 	const [twoNum, setTwoNum] = useState(9);
 
 	useEffect(() => {
-		var oneNum = Math.floor(Math.random() * 13) + 1;
-		var twoNum = Math.floor(Math.random() * (26 - 13 + 1)) + 13;
-		setOneNum(oneNum);
-		setTwoNum(twoNum);
+		var oneNums = Math.floor(Math.random() * 13) + 1;
+		var twoNums = Math.floor(Math.random() * (20 - 13 + 1)) + 13;
+		// console.log(oneNums, "oneNums");
+		// console.log(twoNums, "twoNums");
+		
+		setOneNum(oneNums);
+		setTwoNum(twoNums);
 		// 找到当前分类的数据
 		// const matched = seoCategoryDataList.find(item => item.category_name === category_name);
 		if (seoCategoryDataList) {
 			// 过滤掉与当前内容 id 相同的数据
-			const filteredList = seoCategoryDataList.listData.filter(item => item.id !== id);
-			setList(filteredList.length > 26 ? filteredList.slice(0, 26) : filteredList);
+			const excludeIds = [id, seoCategoryDataList.listData[oneNums]?.id, seoCategoryDataList.listData[twoNums]?.id];
+
+			const filteredList = seoCategoryDataList.listData.filter(
+				item => !excludeIds.includes(item.id)
+			);
+			// console.log(seoCategoryDataList.listData[oneNums].id, "seoCategoryDataList.listData[oneNums].id");
+			// console.log(seoCategoryDataList.listData[twoNums].id, "seoCategoryDataList.listData[twoNums].id");
+
+			// console.log(filteredList, "filteredList");
+
+			setList(filteredList.length > 24 ? filteredList.slice(0, 24) : filteredList);
+			// console.log(filteredList.length > 24 ? filteredList.slice(0, 24) : filteredList, "filteredList.length > 26 ? filteredList.slice(0, 26) : filteredList");
+
 		}
 	}, [seoCategoryDataList])
 
 	useEffect(() => {
 		if (list.length > 0) {
-			if (list.length > oneNum) {
-				details(list[oneNum].path, siteId).then((res: any) => {
+			// console.log(oneNum,"oneNum");
+			// console.log(twoNum,"twoNum");
+			// console.log(list,"list");
+			
+			
+			if (seoCategoryDataList.listData.length > oneNum) {
+				details(seoCategoryDataList.listData[oneNum]?.path, siteId).then((res: any) => {
 					setDetailT(res.data.data);
 				})
 			} else {
-				details(list[4].path, siteId).then((res: any) => {
+				details(seoCategoryDataList.listData[4].path, siteId).then((res: any) => {
 					setDetailT(res.data.data);
 				})
 			}
-			if (list.length > twoNum) {
-				details(list[twoNum].path, siteId).then((res: any) => {
+			if (seoCategoryDataList.listData.length > twoNum) {
+				details(seoCategoryDataList.listData[twoNum]?.path, siteId).then((res: any) => {
 					setDetail3(res.data.data);
 				})
 			} else {
-				details(list[9].path, siteId).then((res: any) => {
+				details(seoCategoryDataList.listData[9].path, siteId).then((res: any) => {
 					setDetailT(res.data.data);
 				})
 			}
 		}
-	}, [list])
+	}, [list, oneNum, twoNum, siteId]);
 
 	useEffect(() => {
 		if (detailT && detailT.content) {
@@ -290,33 +309,37 @@ export default function App(props: IProps) {
 		}
 	}
 	function renderDetailImg(imgs: string[] | undefined, swiperName: string = 'swiper_detail') {
-    if (imgs && imgs.length) {
-        const w = document.documentElement.clientWidth;
-        const useWebp = getBrowser() !== 'safari';
-        const suffix = useWebp ? '.webp' : '.jpeg';
-        const imgArr = imgs.map(item => `${imgDomain}/image/${w * 1.5}*450/${item}${suffix}?type=news_icon`);
-        if (imgArr.length === 1) {
-            return (
-                <div className={styles["carousel"]}>
-                    <img src={imgArr[0]} alt="" />
-                </div>
-            )
-        }
-        if (imgArr.length > 1) {
-            return (
-                <div className={styles["carousel"]}>
-                    <Swiper swiperName={swiperName} swiperList={imgArr} swiperHeight={563} swipeWidth={1114} swiperGap={0} />
-                </div>
-            )
-        }
-    }
-    return null;
-}
+		if (imgs && imgs.length) {
+			const w = document.documentElement.clientWidth;
+			const useWebp = getBrowser() !== 'safari';
+			const suffix = useWebp ? '.webp' : '.jpeg';
+			const imgArr = imgs.map(item => `${imgDomain}/image/${w * 1.5}*450/${item}${suffix}?type=news_icon`);
+			if (imgArr.length === 1) {
+				return (
+					<div className={styles["carousel"]}>
+						<img src={imgArr[0]} alt="" />
+					</div>
+				)
+			}
+			if (imgArr.length > 1) {
+				return (
+					<div className={styles["carousel"]}>
+						<Swiper swiperName={swiperName} swiperList={imgArr} swiperHeight={563} swipeWidth={1114} swiperGap={0} />
+					</div>
+				)
+			}
+		}
+		return null;
+	}
 	if (!loading) {
 		return null
 	}
 	function renderBottom() {
-		const lists = list.slice(10)
+		// console.log(list.length);
+
+		const lists = list.slice(8)
+		// console.log(list, "lists");
+
 		const listData = [];
 		for (let i = 0; i < lists.length; i += 4) {
 			listData.push(lists.slice(i, i + 4));
@@ -383,15 +406,15 @@ export default function App(props: IProps) {
 							{/* {
 								renderImg()
 							} */}
-							 {renderDetailImg(detailT.imgs, 'swiper_detailT')}
+							{renderDetailImg(detailT.imgs, 'swiper_detailT')}
 							<div className={styles["content-text"]} dangerouslySetInnerHTML={{ __html: detailT.content }} />
 						</div>
 					</div>
 				)}
 				{
-					list && list.length > 5 && (
+					list && list.length > 4 && (
 						<div className={styles["content-mid"]}>
-							<IndexSwiper creativeId={creativeId} widgetId={widgetId} isShow={false} lang={lang} categoryList={list.slice(5, list.length > 9 ? 9 : list.length)} imgDomain={imgDomain} />
+							<IndexSwiper creativeId={creativeId} widgetId={widgetId} isShow={false} lang={lang} categoryList={list.slice(4, list.length > 8 ? 8 : list.length)} imgDomain={imgDomain} />
 						</div>
 					)
 				}
@@ -413,13 +436,13 @@ export default function App(props: IProps) {
 							{/* {
 								renderImg()
 							} */}
-							 {renderDetailImg(detail3.imgs, 'swiper_detail3')}
+							{renderDetailImg(detail3.imgs, 'swiper_detail3')}
 							<div className={styles["content-text"]} dangerouslySetInnerHTML={{ __html: detail3.content }} />
 						</div>
 					</div>)
 				}
 				{
-					list && list.length > 10 && (
+					list && list.length > 8 && (
 						renderBottom()
 					)
 				}

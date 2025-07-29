@@ -71,13 +71,13 @@ export default function App(props: IProps) {
 
 
 	useEffect(() => {
-		var oneNum = Math.floor(Math.random() * 25) + 1;
+		var oneNum = Math.floor(Math.random() * 10 ) + 13;
 		setOneNum(oneNum);
 		// 找到当前分类的数据
 		// const matched = seoCategoryDataList.find(item => item.category_name === category_name);
 		if (seoCategoryDataList) {
 			// 过滤掉与当前内容 id 相同的数据
-			const filteredList = seoCategoryDataList.listData.filter(item => item.id !== id);
+			const filteredList = seoCategoryDataList.listData.filter(item => item.id !== id && item.id !==seoCategoryDataList.listData[oneNum].id);
 			setList(filteredList);
 		}
 	}, [seoCategoryDataList, category_name, id]);
@@ -315,7 +315,7 @@ export default function App(props: IProps) {
 		if (imgArr.length) {
 			if (imgArr.length === 1) {
 				return (
-					<div className="carousel">
+					<div className={styles["carousel"]}>
 						<img src={imgArr[0]} alt="" />
 					</div>
 				)
@@ -323,7 +323,7 @@ export default function App(props: IProps) {
 			if (imgArr.length > 1) {
 				return (
 					<>
-						<div className="carousel">
+						<div className={styles["carousel"]}>
 							<Swiper swiperName="swiper_1" swiperList={imgArr} swiperHeight={250} swipeWidth={document.documentElement.clientWidth - 32} swiperGap={0} />
 						</div>
 					</>
@@ -341,14 +341,14 @@ export default function App(props: IProps) {
 			const imgArr = detailT.imgs.map(item => `${imgDomain}/image/${w * 1.5}*450/${item}${suffix}?type=news_icon`);
 			if (imgArr.length === 1) {
 				return (
-					<div className="carousel">
+					<div className={styles["carousel"]}>
 						<img src={imgArr[0]} alt="" />
 					</div>
 				)
 			}
 			if (imgArr.length > 1) {
 				return (
-					<div className="carousel">
+					<div className={styles["carousel"]}>
 						<Swiper swiperName="swiper_detailT" swiperList={imgArr} swiperHeight={250} swipeWidth={document.documentElement.clientWidth - 32} swiperGap={0} />
 					</div>
 				)

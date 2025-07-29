@@ -32,12 +32,16 @@ export default function App(props: IProps) {
 		// 	setDetail1(res.data.data);
 		// })
 		setDetail1ContentHtml(stringHtmlInsetAdDomForDetail(seoDetailsData.content, seoDetailsData.imgs))
-		details(seoCategoryListItemData[9].path, seoEnvMap.siteId).then((res: any) => {
+		if(seoCategoryListItemData.length > 9) {
+			details(seoCategoryListItemData[9].path, seoEnvMap.siteId).then((res: any) => {
 			setDetail2(res.data.data);
 		})
-		details(seoCategoryListItemData[14].path, seoEnvMap.siteId).then((res: any) => {
-			setDetail3(res.data.data);
-		})
+		}
+		if(seoCategoryListItemData.length > 14) {
+			details(seoCategoryListItemData[14].path, seoEnvMap.siteId).then((res: any) => {
+				setDetail3(res.data.data);
+			})
+		}
 
 	}, [seoCategoryListItemData])
 	useEffect(() => {
@@ -50,30 +54,30 @@ export default function App(props: IProps) {
 		if (detail3 && detail3.content) {
 			setDetail3ContentHtml(stringHtmlInsetAdDomForDetail(detail3.content, detail3.imgs));
 		}
-	}, [detail1, detail2, detail3])
+	}, [ detail2, detail3])
 	const replacer = (reg: string, p1: string) => {
 		return `<iframe width="100%" height="315px" src="https://www.youtube.com/embed/${p1}" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe/>`;
 	}
 	function stringHtmlInsetAdDomForDetail(stringHtml: string, imgs?: string[]) {
 		const parser = new DOMParser();
 		const doc = parser.parseFromString(stringHtml, 'text/html');
-		let pElements: any = [];
-		pElements = doc.querySelectorAll('p');
-		if (imgs && imgs.length) {
-			const w = document.documentElement.clientWidth;
-			const useWebp = getBrowser() !== 'safari';
-			const suffix = useWebp ? '.webp' : '.jpeg';
-			imgs.forEach((url, index) => {
-				const targetP = pElements[index * 1];
-				if (targetP) {
-					const img = doc.createElement('img');
-					img.src = `${imgDomain}/image/${w * 1.5}*450/${url}${suffix}?type=news_icon`;
-					img.alt = `image-${index}`;
-					img.loading = 'lazy';
-					targetP.insertAdjacentElement('afterend', img);
-				}
-			});
-		}
+		// let pElements: any = [];
+		// pElements = doc.querySelectorAll('p');
+		// if (imgs && imgs.length) {
+		// 	const w = document.documentElement.clientWidth;
+		// 	const useWebp = getBrowser() !== 'safari';
+		// 	const suffix = useWebp ? '.webp' : '.jpeg';
+		// 	imgs.forEach((url, index) => {
+		// 		const targetP = pElements[index * 1];
+		// 		if (targetP) {
+		// 			const img = doc.createElement('img');
+		// 			img.src = `${imgDomain}/image/${w * 1.5}*450/${url}${suffix}?type=news_icon`;
+		// 			img.alt = `image-${index}`;
+		// 			img.loading = 'lazy';
+		// 			targetP.insertAdjacentElement('afterend', img);
+		// 		}
+		// 	});
+		// }
 		let innerHtml = doc.documentElement.querySelector('body').innerHTML;
 		innerHtml = innerHtml.replace(PATTERN, replacer);
 		innerHtml = innerHtml.replace(REG_SEARCH_TAG, '');
@@ -130,7 +134,6 @@ export default function App(props: IProps) {
 		<section className={styles['list-pc-wrap']}>
 			<HeaderPc logo={theme.logo} seoEnvMap={seoEnvMap} searchResult={""} seoCategoryListData={seoCategoryListData} ActiveCategory={seoCategory} />
 			<div className={styles["page-wrap"]}>
-				{/*  */}
 				{
 					seoCategoryListItemData.length > 0 ?
 						(
@@ -140,7 +143,7 @@ export default function App(props: IProps) {
 						) : null
 				}
 				{
-					seoDetailsData && seoCategoryListItemData.length > 4 && (
+					seoDetailsData && seoCategoryListItemData.length > 4 && detail1ContentHtml && (
 						<LinkOrA className={styles["list-wrap"]} path={`/${lang}/${seoCategoryListItemData[4].path || seoCategoryListItemData[4].id}`}>
 							<div className={styles["content-left-warp"]}>
 								{
@@ -154,8 +157,9 @@ export default function App(props: IProps) {
 								<h1 className={styles["title"]}>
 									{seoCategoryListItemData[4].title}
 								</h1>
-
-								<div className={styles["content-text"]} dangerouslySetInnerHTML={{ __html: detail1ContentHtml }} />
+								
+								{renderDetailImg(seoDetailsData.imgs, 'swiper_list1')}
+								<div className={styles["content-text"]} dangerouslySetInnerHTML={{ __html:  detail1ContentHtml }} />
 							</div>
 						</LinkOrA>
 					)
@@ -183,7 +187,7 @@ export default function App(props: IProps) {
 								<h1 className={styles["title"]}>
 									{seoCategoryListItemData[9].title}
 								</h1>
-								{renderDetailImg(detail2.imgs, 'swiper_detail2')}
+								{renderDetailImg(detail2.imgs, 'swiper_list2')}
 								<div className={styles["content-text"]} dangerouslySetInnerHTML={{ __html: detail2.content }} />
 							</div>
 						</LinkOrA>
@@ -213,7 +217,7 @@ export default function App(props: IProps) {
 								<h1 className={styles["title"]}>
 									{seoCategoryListItemData[14].title}
 								</h1>
-								{ renderDetailImg(detail3.imgs, 'swiper_detail3') }
+								{ renderDetailImg(detail3.imgs, 'swiper_list3') }
 
 								<div className={styles["content-text"]} dangerouslySetInnerHTML={{ __html: detail3.content }} />
 							</div>
