@@ -15,7 +15,7 @@ interface IProps {
     lang: string;
     showTime: boolean;
     category: string;
-    widgetId:string;
+    widgetId: string;
 
 }
 // 每次拉取条数
@@ -23,7 +23,7 @@ const PAGE_SIZE = 12;
 let nowPage = 2;
 export default function LikeList(props: IProps) {
 
-    const { imgDomain, creativeId, lang, showTime, list, category,widgetId} = props;
+    const { imgDomain, creativeId, lang, showTime, list, category, widgetId } = props;
     const [listData, setListData] = useState(list);
 
 
@@ -69,6 +69,15 @@ export default function LikeList(props: IProps) {
         })
 
     }
+    function formatDateTimeLocal(timeString: string) {
+        const date = new Date(timeString)
+        const year = date.getFullYear()
+        const month = String(date.getMonth() + 1).padStart(2, "0")
+        const day = String(date.getDate()).padStart(2, "0")
+        const hours = String(date.getHours()).padStart(2, "0")
+        const mins = String(date.getMinutes()).padStart(2, "0")
+        return `${year}-${month}-${day} ${hours}:${mins}`
+    }
 
     return (
         <>
@@ -76,22 +85,22 @@ export default function LikeList(props: IProps) {
                 listData.map((item, index) => {
                     return (
                         <>
-                            <LinkOrA className={cls(styles["result-card"])} path={appendCreativeIdToHref(`/${lang}/${item.path || item.id}`, creativeId,widgetId)} onClick={() => onContentClick(item.type, item.title)}
+                            <LinkOrA className={cls(styles["result-card"])} path={appendCreativeIdToHref(`/${lang}/${item.path || item.id}`, creativeId, widgetId)} onClick={() => onContentClick(item.type, item.title)}
                             >
                                 <div className={styles["img"]}>
                                     <LazyImage src={getScaleImgSrc(item, imgDomain, '157*131')} alt={item.title} />
                                 </div>
                                 <div className={styles["right"]}>
                                     <div className={styles["title"]}>{item.title}</div>
-                                    <div className={styles["time"]}>{showTime && getFormattedDate(item.published_time)}</div>
+                                    <div className={styles["time"]}>{showTime && formatDateTimeLocal(item.published_time)}</div>
                                 </div>
                             </LinkOrA>
-                           
+
                         </>
                     )
                 })
             }
-             <ContentLoadMore  loadMore={loadMoreData} hasMore={hasMore} />
+            <ContentLoadMore loadMore={loadMoreData} hasMore={hasMore} />
         </>
     )
 }

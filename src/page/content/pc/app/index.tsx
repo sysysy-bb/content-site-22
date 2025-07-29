@@ -277,7 +277,26 @@ export default function App(props: IProps) {
 	if (!loading) {
 		return null
 	}
-
+	function renderBottom() {
+		const lists = list.slice(10)
+		const listData = [];
+		for (let i = 0; i < lists.length; i += 4) {
+			listData.push(lists.slice(i, i + 4));
+		}
+		return (
+			<>
+				{
+					listData.map((item, index) => {
+						return (
+							<div className={styles["content-mid"]}>
+								<IndexSwiper creativeId={creativeId} widgetId={widgetId} isShow={false} lang={lang} categoryList={item} imgDomain={imgDomain} />
+							</div>
+						)
+					})
+				}
+			</>
+		)
+	}
 
 	return (
 		<section className={styles["content-wrap-pc"]}>
@@ -358,9 +377,7 @@ export default function App(props: IProps) {
 				}
 				{
 					list && list.length > 10 && (
-						<div className={styles["content-mid"]}>
-							<IndexSwiper creativeId={creativeId} widgetId={widgetId} isShow={false} lang={lang} categoryList={list.slice(10)} imgDomain={imgDomain} />
-						</div>
+						renderBottom()
 					)
 				}
 
