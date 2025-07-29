@@ -23,8 +23,8 @@ export const locales: { [key: string]: { [key: string]: string } } = {
         'language': 'Language',
         'you_may_like': 'You may like',
         'read_more': 'Read more',
-        'nature': 'Nature'
-
+        'nature': 'Nature',
+        "search": "Search"
     },
     // 西班牙语
     'es': {
@@ -49,7 +49,8 @@ export const locales: { [key: string]: { [key: string]: string } } = {
         'language': 'Idioma',
         'you_may_like': 'Te puede interesar',
         'read_more': 'Leer más',
-        'nature': 'Naturaleza'
+        'nature': 'Naturaleza',
+        "search":'Buscar'
     },
     // 法语
     'fr': {
@@ -74,7 +75,8 @@ export const locales: { [key: string]: { [key: string]: string } } = {
         'language': 'Langue',
         'you_may_like': 'Vous aimerez peut-être',
         'read_more': 'Lire plus',
-        'nature': 'Nature'
+        'nature': 'Nature',
+        "search":'Rechercher'
     },
     // 葡萄牙语
     'pt': {
@@ -89,7 +91,7 @@ export const locales: { [key: string]: { [key: string]: string } } = {
         'terms_of_use_content': 'Informações sobre o uso de cookies e qualquer relação associada são fornecidas separadamente no site {mainDomain}.',
         'about_us': 'Sobre nós',
         'about_us_content': 'Bem-vindo ao {mainDomain}, sua fonte confiável para as últimas e mais confiáveis notícias de todo o mundo. Nossa missão é fornecer informações precisas, perspicazes e oportunas aos nossos leitores, capacitando-os a se manterem informados e engajados nos eventos atuais.',
-        'latest news': 'últimas notícias x',
+        'latest news': 'últimas notícias',
         'learn more': 'saiba mais',
         'see all': 'ver tudo',
         'popular news': 'notícias populares',
@@ -99,7 +101,8 @@ export const locales: { [key: string]: { [key: string]: string } } = {
         'language': 'Idioma',
         'you_may_like': 'Você pode gostar',
         'read_more': 'Ler mais',
-        'nature': 'Natureza'
+        'nature': 'Natureza',
+        "search":'Pesquisar'
     },
     // 意大利语
     'it': {
@@ -114,7 +117,7 @@ export const locales: { [key: string]: { [key: string]: string } } = {
         'terms_of_use_content': 'Informazioni sull\'uso dei cookie e su eventuali relazioni associate sono fornite separatamente sul sito {mainDomain}.',
         'about_us': 'Chi siamo',
         'about_us_content': 'Benvenuto su {mainDomain}, la tua fonte affidabile per le ultime e più affidabili notizie da tutto il mondo. La nostra missione è fornire informazioni accurate, perspicaci e tempestive ai nostri lettori, consentendo loro di rimanere informati e coinvolti con gli eventi attuali.',
-        'latest news': 'ultime notizie x',
+        'latest news': 'ultime notizie',
         'learn more': 'saperne di più',
         'see all': 'vedi tutto',
         'popular news': 'notizie popolari',
@@ -124,7 +127,8 @@ export const locales: { [key: string]: { [key: string]: string } } = {
         'language': 'Lingua',
         'you_may_like': 'Potrebbe piacerti',
         'read_more': 'Leggi di più',
-        'nature': 'Natura'
+        'nature': 'Natura',
+        "search":'Cerca'
     }
 }
 

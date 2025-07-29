@@ -32,34 +32,37 @@ export default function App(props: IProps) {
 	const [detail3, setDetail3] = useState<IContent>();
 
 	useEffect(() => {
-		if (seoCategoryDataList[7].listData[4]) {
-			details(seoCategoryDataList[7].listData[4].path, seoEnvMap.siteId).then((res: any) => {
-				setDetail1(res.data.data);
-			})
-		}
-		if (seoCategoryDataList[7].listData[5]) {
-			details(seoCategoryDataList[7].listData[5].path, seoEnvMap.siteId).then((res: any) => {
-				setDetail2(res.data.data);
-			})
-		}
-		if (seoCategoryDataList[7].listData[6]) {
-			details(seoCategoryDataList[7].listData[6].path, seoEnvMap.siteId).then((res: any) => {
-				setDetail3(res.data.data);
-			})
+		if (seoCategoryDataList.length > 7) {
+			if (seoCategoryDataList[7].listData[4]) {
+				details(seoCategoryDataList[7].listData[4].path, seoEnvMap.siteId).then((res: any) => {
+					setDetail1(res.data.data);
+				})
+			}
+			if (seoCategoryDataList[7].listData[5]) {
+				details(seoCategoryDataList[7].listData[5].path, seoEnvMap.siteId).then((res: any) => {
+					setDetail2(res.data.data);
+				})
+			}
+			if (seoCategoryDataList[7].listData[6]) {
+				details(seoCategoryDataList[7].listData[6].path, seoEnvMap.siteId).then((res: any) => {
+					setDetail3(res.data.data);
+				})
+			}
 		}
 
 	}, [])
 
 	useEffect(() => {
-
-		if (detail1 && detail1.content) {
-			setDetail1ContentHtml(stringHtmlInsetAdDomForDetail(detail1.content));
-		}
-		if (detail2 && detail2.content) {
-			setDetail2ContentHtml(stringHtmlInsetAdDomForDetail(detail2.content));
-		}
-		if (detail3 && detail3.content) {
-			setDetail3ContentHtml(stringHtmlInsetAdDomForDetail(detail3.content));
+		if (seoCategoryDataList.length > 7) {
+			if (detail1 && detail1.content) {
+				setDetail1ContentHtml(stringHtmlInsetAdDomForDetail(detail1.content));
+			}
+			if (detail2 && detail2.content) {
+				setDetail2ContentHtml(stringHtmlInsetAdDomForDetail(detail2.content));
+			}
+			if (detail3 && detail3.content) {
+				setDetail3ContentHtml(stringHtmlInsetAdDomForDetail(detail3.content));
+			}
 		}
 	}, [detail1, detail2, detail3])
 
@@ -77,31 +80,56 @@ export default function App(props: IProps) {
 		return innerHtml;
 	}
 
-	const renderImg = (imgArr) => {
-		const w = document.documentElement.clientWidth;
 
+	// const renderImg = (imgArr) => {
+	// 	const w = document.documentElement.clientWidth;
+
+	// 	const useWebp = getBrowser() !== 'safari';
+	// 	const suffix = useWebp ? '.webp' : '.jpeg';
+	// 	const _imgs = imgArr.map(item => `${imgDomain}/image/${w * 1.5}*450/${item}${suffix}?type=news_icon`);
+	// 	if (_imgs.length) {
+	// 		if (_imgs.length === 1) {
+	// 			return (
+	// 				<div className={styles["carousel"]}>
+	// 					<img src={_imgs[0]} alt="" />
+	// 				</div>
+
+	// 			)
+	// 		}
+	// 		if (_imgs.length > 1) {
+	// 			return (
+	// 				<div className={styles["carousel"]}>
+	// 					<Swiper swiperName="swiper_1" swiperList={_imgs} swiperHeight={563} swipeWidth={1114} swiperGap={0} />
+	// 				</div>
+	// 			)
+	// 		}
+	// 	} else {
+	// 		return null
+	// 	}
+	// }
+	const renderImg = (imgArr?: string[]) => {
+		if (!Array.isArray(imgArr) || imgArr.length === 0) {
+			return null;
+		}
+		const w = document.documentElement.clientWidth;
 		const useWebp = getBrowser() !== 'safari';
 		const suffix = useWebp ? '.webp' : '.jpeg';
 		const _imgs = imgArr.map(item => `${imgDomain}/image/${w * 1.5}*450/${item}${suffix}?type=news_icon`);
-		if (_imgs.length) {
-			if (_imgs.length === 1) {
-				return (
-					<div className={styles["carousel"]}>
-						<img src={_imgs[0]} alt="" />
-					</div>
-
-				)
-			}
-			if (_imgs.length > 1) {
-				return (
-					<div className={styles["carousel"]}>
-						<Swiper swiperName="swiper_1" swiperList={_imgs} swiperHeight={563} swipeWidth={1114} swiperGap={0} />
-					</div>
-				)
-			}
-		} else {
-			return null
+		if (_imgs.length === 1) {
+			return (
+				<div className={styles["carousel"]}>
+					<img src={_imgs[0]} alt="" />
+				</div>
+			)
 		}
+		if (_imgs.length > 1) {
+			return (
+				<div className={styles["carousel"]}>
+					<Swiper swiperName="swiper_1" swiperList={_imgs} swiperHeight={563} swipeWidth={1114} swiperGap={0} />
+				</div>
+			)
+		}
+		return null;
 	}
 	return (
 		<section className={styles['index-wrap-pc']}>
@@ -216,7 +244,7 @@ export default function App(props: IProps) {
 						}
 
 						{
-							seoCategoryDataList[1] && seoCategoryDataList[1].listData && seoCategoryDataList[1].listData.length > 0 && (
+							seoCategoryDataList[1] && seoCategoryDataList[1]?.listData && seoCategoryDataList[1]?.listData.length > 0 && (
 								<MoreCategoryList creativeId={creativeId} widgetId={widgetId} showTime={showTime} lang={lang} categoryName={seoCategoryDataList[1].category_name} categoryList={seoCategoryDataList[1].listData.slice(0, seoCategoryDataList[1].listData.length > 4 ? 4 : seoCategoryDataList[1].listData.length)} imgDomain={imgDomain} />
 							)
 						}
@@ -224,30 +252,30 @@ export default function App(props: IProps) {
 				</div>
 
 				{
-					seoCategoryDataList[2] && seoCategoryDataList[2].listData.length > 0 && (
+					seoCategoryDataList[2] && seoCategoryDataList[2]?.listData.length > 0 && (
 						<IndexSwiper creativeId={creativeId} widgetId={widgetId} isShow={true} lang={lang} categoryName={seoCategoryDataList[2].category_name} categoryList={seoCategoryDataList[2].listData.slice(0, seoCategoryDataList[2].listData.length > 4 ? 4 : seoCategoryDataList[2].listData.length)} imgDomain={imgDomain} />
 					)
 				}
 				{
-					seoCategoryDataList[3] && seoCategoryDataList[3].listData.length > 4 && (
+					seoCategoryDataList[3] && seoCategoryDataList[3]?.listData.length > 4 && (
 						<RedThree creativeId={creativeId} widgetId={widgetId} showTime={showTime} lang={lang} categoryList={seoCategoryDataList[3].listData.slice(4, seoCategoryDataList[3].listData.length > 7 ? 7 : seoCategoryDataList[3].listData.length)} imgDomain={imgDomain} />
 					)
 				}
 				{
-					seoCategoryDataList[4] && seoCategoryDataList[4].listData.length > 0 && (
+					seoCategoryDataList[4] && seoCategoryDataList[4]?.listData.length > 0 && (
 						<IndexSwiper creativeId={creativeId} widgetId={widgetId} isShow={true} lang={lang} categoryName={seoCategoryDataList[4].category_name} categoryList={seoCategoryDataList[4].listData.slice(0, seoCategoryDataList[4].listData.length > 4 ? 4 : seoCategoryDataList[4].listData.length)} imgDomain={imgDomain} />
 					)
 				}
 
 				{
-					seoCategoryDataList[4].listData.length > 4 && (
+					seoCategoryDataList[4]?.listData.length > 4 && (
 						<div className={styles['banner-content']}>
 							<div className={styles['content-more']}>
 								{
-									seoCategoryDataList[4] && seoCategoryDataList[4].listData.length > 0 && (
+									seoCategoryDataList[4] && seoCategoryDataList[4]?.listData.length > 0 && (
 										<div className={styles['content-top-swiper']}>
 											{
-												seoCategoryDataList[4].listData.length > 4 && (
+												seoCategoryDataList[4]?.listData.length > 4 && (
 													<div className={styles['bottom']}>
 														<MoreCategoryTop lang={lang} isTop={true} categoryList={seoCategoryDataList[4].listData.slice(4)} imgDomain={imgDomain} creativeId={creativeId} widgetId={widgetId} />
 													</div>
@@ -258,7 +286,7 @@ export default function App(props: IProps) {
 									)
 								}
 								{
-									seoCategoryDataList[6] && seoCategoryDataList[6].listData.length > 0 && (
+									seoCategoryDataList[6] && seoCategoryDataList[6]?.listData.length > 0 && (
 										<div className={styles['banner-swiper']}>
 											<MoreCategory isIndexTop={true} creativeId={creativeId} widgetId={widgetId} showTime={showTime} lang={lang} isTop={false} categoryName={seoCategoryDataList[6].category_name} categoryList={seoCategoryDataList[6].listData} imgDomain={imgDomain} />
 										</div>
@@ -270,7 +298,7 @@ export default function App(props: IProps) {
 							<div className={styles['banner-right']}>
 
 								{
-									seoCategoryDataList[5] && seoCategoryDataList[5].listData && seoCategoryDataList[5].listData.length > 0 && (
+									seoCategoryDataList[5] && seoCategoryDataList[5]?.listData && seoCategoryDataList[5]?.listData.length > 0 && (
 										<MoreCategoryList creativeId={creativeId} widgetId={widgetId} showTime={showTime} lang={lang} categoryName={seoCategoryDataList[5].category_name} categoryList={seoCategoryDataList[5].listData.slice(0, seoCategoryDataList[5].listData.length > 12 ? 12 : seoCategoryDataList[5].listData.length)} imgDomain={imgDomain} />
 									)
 								}
@@ -280,16 +308,16 @@ export default function App(props: IProps) {
 				}
 
 				{
-					seoCategoryDataList[7] && seoCategoryDataList[7].listData.length > 0 && (
+					seoCategoryDataList[7] && seoCategoryDataList[7]?.listData.length > 0 && (
 						<div className={styles['bottom-content']}>
 							<IndexSwiper isClass={"bottom-swiper"} creativeId={creativeId} widgetId={widgetId} isShow={true} lang={lang} categoryName={seoCategoryDataList[7].category_name} categoryList={seoCategoryDataList[7].listData.slice(0, seoCategoryDataList[7].listData.length > 4 ? 4 : seoCategoryDataList[7].listData.length)} imgDomain={imgDomain} />
 
 							{
-								seoCategoryDataList[7].listData.length > 4 && detail1 && (
-									<LinkOrA className={cls(styles["list-wrap"],styles["list-wrap-first"])} path={`/${lang}/${seoCategoryDataList[7].listData[4].path || seoCategoryDataList[7].listData[4].id}`}>
+								seoCategoryDataList[7]?.listData.length > 4 && detail1 && (
+									<LinkOrA className={cls(styles["list-wrap"], styles["list-wrap-first"])} path={`/${lang}/${seoCategoryDataList[7].listData[4].path || seoCategoryDataList[7].listData[4].id}`}>
 										<div className={styles["content-left-warp"]}>
 											{
-												renderImg(detail1.imgs)
+												renderImg(detail1?.imgs)
 											}
 											{
 												showTime && (
@@ -310,11 +338,11 @@ export default function App(props: IProps) {
 							}
 
 							{
-								seoCategoryDataList[7].listData.length > 5 && detail2 && (
+								seoCategoryDataList[7]?.listData.length > 5 && detail2 && (
 									<LinkOrA className={styles["list-wrap"]} path={`/${lang}/${seoCategoryDataList[7].listData[5].path || seoCategoryDataList[7].listData[5].id}`}>
 										<div className={styles["content-left-warp"]}>
 											{
-												renderImg(detail2.imgs)
+												renderImg(detail2?.imgs)
 											}
 											{
 												showTime && (
@@ -336,11 +364,11 @@ export default function App(props: IProps) {
 
 
 							{
-								seoCategoryDataList[7].listData.length > 6 && detail3 && (
+								seoCategoryDataList[7]?.listData.length > 6 && detail3 && (
 									<LinkOrA className={styles["list-wrap"]} path={`/${lang}/${seoCategoryDataList[7].listData[6].path || seoCategoryDataList[7].listData[6].id}`}>
 										<div className={styles["content-left-warp"]}>
 											{
-												renderImg(detail3.imgs)
+												renderImg(detail3?.imgs)
 											}
 											{
 												showTime && (

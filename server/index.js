@@ -281,7 +281,9 @@ app.get(['^/:lang/', '^/:lang/index.html', '^/:lang/home.html'], async function 
 						page_size: 20,
 						page_index: 1,
 						category_id: category.id,
-						site_id: siteId
+						site_id: siteId,
+						language: lang.toUpperCase(),
+						need_other: false
 					},
 				})
 				.then((res) => {
@@ -306,7 +308,7 @@ app.get(['^/:lang/', '^/:lang/index.html', '^/:lang/home.html'], async function 
 		const filteredListData = section.listData.filter(item => !excludeIds.has(item.id));
 		return {
 			...section,
-			listData: filteredListData.slice(0,isMobile?(filteredListData.length>5?5:filteredListData.length):(filteredListData.length>12?12:filteredListData.length))
+			listData: filteredListData.slice(0, isMobile ? (filteredListData.length > 5 ? 5 : filteredListData.length) : (filteredListData.length > 12 ? 12 : filteredListData.length))
 		}
 	})
 	// 是否展示时间
@@ -408,7 +410,9 @@ app.get(['^/:lang/list/:category'], async function (req, res) {
 			page_size: 31,
 			page_index: 1,
 			category_id: categoryListData.data.data[index].id,
-			site_id: siteId
+			language: lang.toUpperCase(),
+			site_id: siteId,
+			need_other: false
 		}
 	})
 	axios.all([sdkConfig, getSiteConfigByHostname(siteConfigPath, req.hostname, imgDomain, creativeId, isMobile), categoryList, categoryDataList, showTime])
@@ -928,7 +932,9 @@ app.get(['^/:lang/:contentId'], async function (req, res, next) {
 								page_size: 27,
 								page_index: 1,
 								category_id: CategoryListData[i].id,
-								site_id: siteId
+								site_id: siteId,
+								language: lang.toUpperCase(),
+								need_other: false
 							},
 						})
 						.then((res) => {

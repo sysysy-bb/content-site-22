@@ -27,7 +27,7 @@ const recommendAds = [
 const adsMap: Record<string, { width: number; height: number; zoneId: string }> = {};
 export default function App(props: IProps) {
 	const { seoCategory, seoEnvMap, seoCategoryListData, seoCategoryListItemData } = props;
-	const { imgDomain, zoneMap, siteId, creativeId, mainDomain } = seoEnvMap;
+	const { imgDomain, zoneMap, siteId, creativeId, mainDomain,lang } = seoEnvMap;
 
 	const [adsInitialized, setAdsInitialized] = useState(false);
 	const [listData, setListData] = useState(seoCategoryListItemData);
@@ -52,7 +52,10 @@ export default function App(props: IProps) {
 			category: seoCategory,
 			// 后端返回的推荐newList是根据published_time排序的，所以这里需要根据published_time来获取下一页数据
 			last_published_time: listData[listData.length - 1].published_time,
-			last_id: listData[listData.length - 1].id
+			last_id: listData[listData.length - 1].m_id,
+			site_id: siteId,
+			language: lang.toUpperCase(),
+			need_other: false
 		}).then((res) => {
 			// 将新数据追加到原来的推荐列表中
 			setListData((prevData) => [...prevData, ...res.data]);

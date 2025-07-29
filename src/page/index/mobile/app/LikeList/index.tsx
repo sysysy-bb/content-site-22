@@ -1,7 +1,7 @@
 import { useState } from "preact/hooks";
 import LazyImage from "@components/lazy-img";
 import styles from "./style.less";
-import { appendCreativeIdToHref, getFormattedDate, getScaleImgSrc } from "@utils";
+import { appendCreativeIdToHref, getScaleImgSrc } from "@utils";
 import { trackBiEvent } from "@utils";
 import { gtmEvent } from "@utils";
 import cls from "classnames";
@@ -59,7 +59,9 @@ export default function LikeList(props: IProps) {
             page_size: PAGE_SIZE,
             category: category,
             last_published_time: listData[listData.length - 1].published_time,
-            last_id: listData[listData.length - 1].id
+            last_id: listData[listData.length - 1].m_id,
+            language: lang.toUpperCase(),
+            need_other: false
         }).then((res) => {
             setListData((prevData) => [...prevData, ...res.data]);
             nowPage++;

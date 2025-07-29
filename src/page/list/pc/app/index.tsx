@@ -7,6 +7,7 @@ import { getFormattedDateTwo } from '@utils';
 import { details } from '@stores';
 import { PATTERN, REG_SEARCH_TAG, REG_CONTENT_PAGINATION } from '@constants';
 import { getBrowser } from '@utils';
+import { Swiper } from '@components';
 interface IProps {
 	seoEnvMap: IEnvMap
 	seoCategoryListData: Array<ICategory>;
@@ -17,7 +18,7 @@ interface IProps {
 
 
 export default function App(props: IProps) {
-	const { seoEnvMap, seoCategoryListData, seoCategoryListItemData, seoCategory,seoDetailsData } = props;
+	const { seoEnvMap, seoCategoryListData, seoCategoryListItemData, seoCategory, seoDetailsData } = props;
 	const { theme, creativeId, widgetId, lang, imgDomain, timeEnable } = seoEnvMap;
 	const showTime = timeEnable && timeEnable.enable === false ? false : true;
 	const [detail1, setDetail1] = useState<IContent>();
@@ -101,6 +102,29 @@ export default function App(props: IProps) {
 			</>
 		)
 	}
+	function renderDetailImg(imgs: string[] | undefined, swiperName: string = 'swiper_detail') {
+		if (imgs && imgs.length) {
+			const w = document.documentElement.clientWidth;
+			const useWebp = getBrowser() !== 'safari';
+			const suffix = useWebp ? '.webp' : '.jpeg';
+			const imgArr = imgs.map(item => `${imgDomain}/image/${w * 1.5}*450/${item}${suffix}?type=news_icon`);
+			if (imgArr.length === 1) {
+				return (
+					<div className={styles["carousel"]}>
+						<img src={imgArr[0]} alt="" />
+					</div>
+				)
+			}
+			if (imgArr.length > 1) {
+				return (
+					<div className={styles["carousel"]}>
+						<Swiper swiperName={swiperName} swiperList={imgArr} swiperHeight={563} swipeWidth={1114} swiperGap={0} />
+					</div>
+				)
+			}
+		}
+		return null;
+	}
 
 	return (
 		<section className={styles['list-pc-wrap']}>
@@ -159,8 +183,8 @@ export default function App(props: IProps) {
 								<h1 className={styles["title"]}>
 									{seoCategoryListItemData[9].title}
 								</h1>
-
-								<div className={styles["content-text"]} dangerouslySetInnerHTML={{ __html: detail2ContentHtml }} />
+								{renderDetailImg(detail2.imgs, 'swiper_detail2')}
+								<div className={styles["content-text"]} dangerouslySetInnerHTML={{ __html: detail2.content }} />
 							</div>
 						</LinkOrA>
 					)
@@ -189,8 +213,9 @@ export default function App(props: IProps) {
 								<h1 className={styles["title"]}>
 									{seoCategoryListItemData[14].title}
 								</h1>
+								{ renderDetailImg(detail3.imgs, 'swiper_detail3') }
 
-								<div className={styles["content-text"]} dangerouslySetInnerHTML={{ __html: detail3ContentHtml }} />
+								<div className={styles["content-text"]} dangerouslySetInnerHTML={{ __html: detail3.content }} />
 							</div>
 						</LinkOrA>
 					)

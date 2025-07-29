@@ -47,7 +47,7 @@ export default function ContentListMobile(props: IProps) {
 					page_index: nowPage,
 					category: nowCategory,
 					last_published_time: nowList[nowList.length - 1]?.published_time,
-					last_id: nowList[nowList.length - 1]?.id,
+					last_id: nowList[nowList.length - 1]?.m_id,
 					site_id: siteId
 				}).then((res: IContentList) => {
 					const { data } = res;

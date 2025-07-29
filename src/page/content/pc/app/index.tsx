@@ -33,27 +33,43 @@ export default function App(props: IProps) {
 	const [detail3ContentHtml, setDetail3ContentHtml] = useState('');
 	const isSpecial = siteId === '24788157';
 	const showTime = timeEnable && timeEnable.enable === false ? false : true;
+	const [oneNum, setOneNum] = useState(4);
+	const [twoNum, setTwoNum] = useState(9);
 
 	useEffect(() => {
+		var oneNum = Math.floor(Math.random() * 13) + 1;
+		var twoNum = Math.floor(Math.random() * (26 - 13 + 1)) + 13;
+		setOneNum(oneNum);
+		setTwoNum(twoNum);
 		// 找到当前分类的数据
 		// const matched = seoCategoryDataList.find(item => item.category_name === category_name);
 		if (seoCategoryDataList) {
 			// 过滤掉与当前内容 id 相同的数据
 			const filteredList = seoCategoryDataList.listData.filter(item => item.id !== id);
-			setList(filteredList);
+			setList(filteredList.length > 26 ? filteredList.slice(0, 26) : filteredList);
 		}
 	}, [seoCategoryDataList])
-	useEffect(() => {
 
-		if (list.length > 4) {
-			details(list[4].path, siteId).then((res: any) => {
-				setDetailT(res.data.data);
-			})
-		}
-		if (list.length > 9) {
-			details(list[9].path, siteId).then((res: any) => {
-				setDetail3(res.data.data);
-			})
+	useEffect(() => {
+		if (list.length > 0) {
+			if (list.length > oneNum) {
+				details(list[oneNum].path, siteId).then((res: any) => {
+					setDetailT(res.data.data);
+				})
+			} else {
+				details(list[4].path, siteId).then((res: any) => {
+					setDetailT(res.data.data);
+				})
+			}
+			if (list.length > twoNum) {
+				details(list[twoNum].path, siteId).then((res: any) => {
+					setDetail3(res.data.data);
+				})
+			} else {
+				details(list[9].path, siteId).then((res: any) => {
+					setDetailT(res.data.data);
+				})
+			}
 		}
 	}, [list])
 
@@ -273,7 +289,29 @@ export default function App(props: IProps) {
 			return null
 		}
 	}
-
+	function renderDetailImg(imgs: string[] | undefined, swiperName: string = 'swiper_detail') {
+    if (imgs && imgs.length) {
+        const w = document.documentElement.clientWidth;
+        const useWebp = getBrowser() !== 'safari';
+        const suffix = useWebp ? '.webp' : '.jpeg';
+        const imgArr = imgs.map(item => `${imgDomain}/image/${w * 1.5}*450/${item}${suffix}?type=news_icon`);
+        if (imgArr.length === 1) {
+            return (
+                <div className={styles["carousel"]}>
+                    <img src={imgArr[0]} alt="" />
+                </div>
+            )
+        }
+        if (imgArr.length > 1) {
+            return (
+                <div className={styles["carousel"]}>
+                    <Swiper swiperName={swiperName} swiperList={imgArr} swiperHeight={563} swipeWidth={1114} swiperGap={0} />
+                </div>
+            )
+        }
+    }
+    return null;
+}
 	if (!loading) {
 		return null
 	}
@@ -315,10 +353,10 @@ export default function App(props: IProps) {
 						<h1 className={styles["title"]}>
 							{title}
 						</h1>
-						{/* {
+						{
 							renderImg()
-						} */}
-						<div className={styles["content-text"]} dangerouslySetInnerHTML={{ __html: contentHtml }} />
+						}
+						<div className={styles["content-text"]} dangerouslySetInnerHTML={{ __html: content }} />
 					</div>
 				</div>
 				{
@@ -343,9 +381,10 @@ export default function App(props: IProps) {
 								{detailT.title}
 							</h1>
 							{/* {
-                            renderImg()
-                        } */}
-							<div className={styles["content-text"]} dangerouslySetInnerHTML={{ __html: detailTContentHtml }} />
+								renderImg()
+							} */}
+							 {renderDetailImg(detailT.imgs, 'swiper_detailT')}
+							<div className={styles["content-text"]} dangerouslySetInnerHTML={{ __html: detailT.content }} />
 						</div>
 					</div>
 				)}
@@ -371,7 +410,11 @@ export default function App(props: IProps) {
 							<h1 className={styles["title"]}>
 								{detail3.title}
 							</h1>
-							<div className={styles["content-text"]} dangerouslySetInnerHTML={{ __html: detail3ContentHtml }} />
+							{/* {
+								renderImg()
+							} */}
+							 {renderDetailImg(detail3.imgs, 'swiper_detail3')}
+							<div className={styles["content-text"]} dangerouslySetInnerHTML={{ __html: detail3.content }} />
 						</div>
 					</div>)
 				}

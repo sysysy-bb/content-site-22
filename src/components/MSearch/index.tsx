@@ -138,7 +138,9 @@ export default function MSearch(props: IProps) {
                 page_index: nowPage,
                 keyword: searchValue,
                 last_id: resultList[resultList.length - 1].m_id,
-                site_id: siteId
+                site_id: siteId,
+				language: lang.toUpperCase(),
+				need_other: false
             }).then((res: IContentList) => {
                 const { data } = res;
                 nowList = resultList.concat(data)

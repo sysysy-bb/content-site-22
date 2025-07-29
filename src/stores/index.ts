@@ -11,10 +11,12 @@ interface IFetchListParams {
 	search_val?: string;
 	keyword?: string;
 	site_id?: string
+	language?: string;
+	need_other?: boolean; // 是否需要其他数据
 }
 export const fetchList = (params: IFetchListParams): Promise<IContentList> => {
 	return new Promise((resolve, reject) => {
-		basicService.get('/summary/list', { params }).then((res: any) => {
+		basicService.get('/summary/list2', { params }).then((res: any) => {
 			resolve(res || {});
 		})
 			.catch((err: any) => {

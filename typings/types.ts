@@ -24,6 +24,7 @@ export interface IContent {
 	imgs?: Array<string>,
 	path: string,
 	abstract?: string; // 列表没有
+	m_id?: string; 
 }
 
 // node 产出的环境变量

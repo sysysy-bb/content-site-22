@@ -1,3 +1,4 @@
+import { getLocale } from '@utils/locales';
 import styles from './style.less';
 import { useEffect, useRef } from 'preact/hooks';
 
@@ -38,7 +39,7 @@ export default function LoadMore(props: IProps) {
 							<div />
 							<div />
 						</div>
-					</div> : <div className={styles['no-more']}>No More</div>
+					</div> : <div className={styles['no-more']}></div>
 			}
 		</>
 	);

@@ -29,7 +29,7 @@ export default function App(props: IProps) {
 
 	const { seoDetailsData, seoEnvMap, seoCategoryListData, seoCategoryDataList } = props;
 	let { id, title, content, published_time, category_name, imgs } = seoDetailsData;
-	const { zoneMap, imgDomain, siteId, creativeId, theme, timeEnable } = seoEnvMap;
+	const { zoneMap, imgDomain, siteId, creativeId, theme, timeEnable, lang } = seoEnvMap;
 	const { logo } = theme || {};
 	const [listData, setListData] = useState([]);
 	const [showMore, setShowMore] = useState(false);
@@ -67,7 +67,12 @@ export default function App(props: IProps) {
 		}
 		trackBiEvent(event_name, params);
 	}
+	const [oneNum, setOneNum] = useState(3);
+
+
 	useEffect(() => {
+		var oneNum = Math.floor(Math.random() * 25) + 1;
+		setOneNum(oneNum);
 		// 找到当前分类的数据
 		// const matched = seoCategoryDataList.find(item => item.category_name === category_name);
 		if (seoCategoryDataList) {
@@ -77,15 +82,23 @@ export default function App(props: IProps) {
 		}
 	}, [seoCategoryDataList, category_name, id]);
 
+	// console.log(list, 'list');
 
 
 	useEffect(() => {
-
 		if (list.length > 0) {
-			details(list[3].path, siteId).then((res: any) => {
-				setDetailT(res.data.data);
-			})
+			if (list.length > oneNum) {
+				details(list[oneNum].path, siteId).then((res: any) => {
+					setDetailT(res.data.data);
+				})
+			} else {
+				details(list[3].path, siteId).then((res: any) => {
+					setDetailT(res.data.data);
+				})
+			}
 		}
+
+
 	}, [list])
 
 
@@ -117,7 +130,9 @@ export default function App(props: IProps) {
 			last_published_time: published_time,
 			last_id: id,
 			category: category_name,
-			site_id: siteId
+			site_id: siteId,
+			language: lang.toUpperCase(),
+			need_other: false
 		}).then((res: IContentList) => {
 			const { data } = res;
 			setListData(data);
@@ -318,6 +333,29 @@ export default function App(props: IProps) {
 			return null
 		}
 	}
+	function renderDetailTImg() {
+		if (detailT && detailT.imgs && detailT.imgs.length) {
+			const w = document.documentElement.clientWidth;
+			const useWebp = getBrowser() !== 'safari';
+			const suffix = useWebp ? '.webp' : '.jpeg';
+			const imgArr = detailT.imgs.map(item => `${imgDomain}/image/${w * 1.5}*450/${item}${suffix}?type=news_icon`);
+			if (imgArr.length === 1) {
+				return (
+					<div className="carousel">
+						<img src={imgArr[0]} alt="" />
+					</div>
+				)
+			}
+			if (imgArr.length > 1) {
+				return (
+					<div className="carousel">
+						<Swiper swiperName="swiper_detailT" swiperList={imgArr} swiperHeight={250} swipeWidth={document.documentElement.clientWidth - 32} swiperGap={0} />
+					</div>
+				)
+			}
+		}
+		return null;
+	}
 
 	if (!loading) {
 		return null
@@ -341,28 +379,36 @@ export default function App(props: IProps) {
 						{/* { renderImg() } */}
 						<h1 className={styles["title"]}>
 							{title}
-							{showTime && <span className={styles["title-time"]}>
+							<span className={styles["title-time"]}>
 								{
-									formatDateTimeLocal(published_time)
+									showTime && formatDateTimeLocal(published_time)
 								}
-							</span>}
+							</span>
 						</h1>
-						{/* <BarHeader headerName="Instructions"/> */}
-						<div className={styles["text"]} dangerouslySetInnerHTML={{ __html: contentHtml }} />
-					</div>
-				</div>
-				<div className={styles["show-more"]}>
-					<div className={styles["show-title"]}>
-						{category_name}
-					</div>
-					<div className={styles["show-card"]}>
 						{
-							list.length >= 3 && list.slice(0, 3).map((item, index) => {
-								return <ShowCard category={category_name} imgDomain={imgDomain} creativeId={creativeId} seoEnvMap={seoEnvMap} content={item} />
-							})
+							renderImg()
 						}
+						{/* <BarHeader headerName="Instructions"/> */}
+						<div className={styles["text"]} dangerouslySetInnerHTML={{ __html: content }} />
 					</div>
 				</div>
+				{
+					list.length >= 3 && (
+						<div className={styles["show-more"]}>
+							<div className={styles["show-title"]}>
+								{category_name}
+							</div>
+							<div className={styles["show-card"]}>
+								{
+									list.length >= 3 && list.slice(0, 3).map((item, index) => {
+										return <ShowCard category={category_name} imgDomain={imgDomain} creativeId={creativeId} seoEnvMap={seoEnvMap} content={item} />
+									})
+								}
+							</div>
+						</div>
+					)
+				}
+
 				{
 					detailT && (
 						<div className={styles["detail-more"]}>
@@ -370,32 +416,41 @@ export default function App(props: IProps) {
 								<div className={styles["text-wrap"]}>
 									<h1 className={styles["title"]}>
 										{detailT.title}
-										{showTime && <span className={styles["title-time"]}>
+										<span className={styles["title-time"]}>
 											{
-												formatDateTimeLocal(detailT.published_time)
+												showTime && formatDateTimeLocal(detailT.published_time)
 											}
 										</span>
-										}
+
 									</h1>
-									<div className={styles["text"]} dangerouslySetInnerHTML={{ __html: detailTContentHtml }} />
+									{
+										renderDetailTImg()
+									}
+									{/* <BarHeader headerName="Instructions"/> */}
+									<div className={styles["text"]} dangerouslySetInnerHTML={{ __html: detailT.content }} />
 								</div>
 							</div>
 						</div>
 					)
 				}
 
-				<div className={styles["show-more"]}>
-					<div className={styles["show-title"]}>
-						{category_name}
-					</div>
-					<div className={styles["show-card"]}>
-						{
-							list.length >= 7 && list.slice(4, 7).map((item, index) => {
-								return <ShowCard category={category_name} imgDomain={imgDomain} creativeId={creativeId} seoEnvMap={seoEnvMap} content={item} />
-							})
-						}
-					</div>
-				</div>
+				{
+					list.length >= 7 && (
+						<div className={styles["show-more"]}>
+							<div className={styles["show-title"]}>
+								{category_name}
+							</div>
+							<div className={styles["show-card"]}>
+								{
+									list.length >= 7 && list.slice(4, 7).map((item, index) => {
+										return <ShowCard category={category_name} imgDomain={imgDomain} creativeId={creativeId} seoEnvMap={seoEnvMap} content={item} />
+									})
+								}
+							</div>
+						</div>
+					)
+				}
+
 			</section>
 		</>
 	);

@@ -27,7 +27,7 @@ export default function App(props: IProps) {
 	const scrollRef = useRef<HTMLDivElement>(null);
 	const [canScrollLeft, setCanScrollLeft] = useState(false);
 	const [canScrollRight, setCanScrollRight] = useState(false);
-	const [name,setName]= useState('News');
+	const [name, setName] = useState('News');
 	const updateArrowStatus = () => {
 		const el = scrollRef.current;
 		if (!el) return;
@@ -35,15 +35,15 @@ export default function App(props: IProps) {
 		// +1 防止浮点误差
 		setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 1);
 	};
-	useEffect(()=>{
-		let isName=seoCategoryListData.find((item)=>{
+	useEffect(() => {
+		let isName = seoCategoryListData.find((item) => {
 			return item.id === Number(seoNewList[0].category[0])
 		})
-		if(isName){
+		if (isName) {
 			setName(isName.name)
 		}
 	})
-	
+
 	useEffect(() => {
 		updateArrowStatus();
 		const el = scrollRef.current;
@@ -59,7 +59,7 @@ export default function App(props: IProps) {
 		const delta = (dir === "left" ? -1 : 1) * el.clientWidth * 0.8;
 		el.scrollBy({ left: delta, behavior: "smooth" });
 	};
-	
+
 	return (
 		<section className={styles["index-wrap-mobile"]}>
 			<HeaderMobile seoEnvMap={seoEnvMap} useMenu={true} seoCategoryListData={seoCategoryListData} seoActiveCategory={""} />
@@ -136,44 +136,64 @@ export default function App(props: IProps) {
 						})
 					}
 				</div>
-				<div className={styles["category-show"]}>
-					<div className={styles["category-title"]}>{seoCategoryDataList[0].category_name}</div>
-					<div className={styles["category-card"]}>
-						{
-							seoCategoryDataList[0].listData.slice(0, seoCategoryDataList[0].listData.length >= 5 ? 5 : seoCategoryDataList[0].listData.length).map((item, index) => {
-								return <ContentOne content={item} category={seoCategoryDataList[0].category_name} imgDomain={imgDomain} creativeId={creativeId} seoEnvMap={seoEnvMap} />
-							})
-						}
-					</div>
+				{
+					seoCategoryDataList.length > 0 && seoCategoryDataList[0]?.listData.length > 0 && (
+						<div className={styles["category-show"]}>
+							<div className={styles["category-title"]}>{seoCategoryDataList[0].category_name}</div>
+							<div className={styles["category-card"]}>
+								{
+									seoCategoryDataList[0].listData.slice(0, seoCategoryDataList[0].listData.length >= 5 ? 5 : seoCategoryDataList[0].listData.length).map((item, index) => {
+										return <ContentOne content={item} category={seoCategoryDataList[0].category_name} imgDomain={imgDomain} creativeId={creativeId} seoEnvMap={seoEnvMap} />
+									})
+								}
+							</div>
 
-				</div>
-				<div className={styles["category-show-t"]}>
-					<div className={styles["category-title"]}>{seoCategoryDataList[1].category_name}</div>
-					<div className={styles["category-card"]}>
-						{
-							seoCategoryDataList[1].listData.slice(0, seoCategoryDataList[1].listData.length >= 5 ? 5 : seoCategoryDataList[1].listData.length).map((item, index) => {
-								return <ContentTwo content={item} category={seoCategoryDataList[1].category_name} imgDomain={imgDomain} creativeId={creativeId} seoEnvMap={seoEnvMap} />
-							})
-						}
-					</div>
+						</div>
+					)
+				}
+				{
+					seoCategoryDataList.length > 1 && seoCategoryDataList[1]?.listData.length > 0 && (
+						<div className={styles["category-show-t"]}>
+							<div className={styles["category-title"]}>{seoCategoryDataList[1].category_name}</div>
+							<div className={styles["category-card"]}>
+								{
+									seoCategoryDataList[1].listData.slice(0, seoCategoryDataList[1].listData.length >= 5 ? 5 : seoCategoryDataList[1].listData.length).map((item, index) => {
+										return <ContentTwo content={item} category={seoCategoryDataList[1].category_name} imgDomain={imgDomain} creativeId={creativeId} seoEnvMap={seoEnvMap} />
+									})
+								}
+							</div>
 
-				</div>
+						</div>
+					)
+				}
 
-				<div className={styles["category-list"]}>
-					{
-						seoCategoryListData.slice(2).map((item, index) => {
-							return (
-								<LinkOrA path={appendCreativeIdToHref(`/${lang}/list/${item.name}`, creativeId, widgetId)} className={styles["category-item"]}>{item.name}</LinkOrA>
-							)
-						})
-					}
-				</div>
-				<div className={styles["like"]}>
-					<div className={styles["like-title"]}>{getLocale(lang, 'you_may_like')}</div>
-					{
-						seoCategoryDataList[2].listData.length > 0 && <LikeList widgetId={widgetId} category={seoCategoryDataList[2].category_name} list={seoCategoryDataList[2].listData} imgDomain={imgDomain} creativeId={creativeId} lang={lang} showTime={showTime} />
-					}
-				</div>
+				{
+					seoCategoryListData.length > 0 && (
+
+						<div className={styles["category-list"]}>
+							{
+								seoCategoryListData.map((item, index) => {
+									return (
+										<LinkOrA path={appendCreativeIdToHref(`/${lang}/list/${item.name}`, creativeId, widgetId)} className={styles["category-item"]}>{item.name}</LinkOrA>
+									)
+								})
+							}
+						</div>
+					)}
+
+				{
+					seoCategoryDataList.length > 2 && seoCategoryDataList[2]?.listData.length > 0 && (
+
+						<div className={styles["like"]}>
+							<div className={styles["like-title"]}>{getLocale(lang, 'you_may_like')}</div>
+							{
+								seoCategoryDataList[2].listData.length > 0 && <LikeList widgetId={widgetId} category={seoCategoryDataList[2].category_name} list={seoCategoryDataList[2].listData} imgDomain={imgDomain} creativeId={creativeId} lang={lang} showTime={showTime} />
+							}
+						</div>
+
+					)
+				}
+
 			</div>
 		</section>
 	);
