@@ -3,7 +3,7 @@ import { Swiper, HeaderMobile } from '@components'
 import { details, fetchList } from '@stores';
 import { trackBiEvent, gtmEvent, getBrowser, adsComponentsInit } from '@utils';
 import styles from './style.less';
-import { ICategoryList, IContent, IContentList, IEnvMap } from '@types';
+import { ICategory, ICategoryList, IContent, IContentList, IEnvMap } from '@types';
 import { PATTERN, REG_SEARCH_TAG, REG_CONTENT_PAGINATION } from '@constants';
 import ShowCard from './ShowCard';
 
@@ -22,7 +22,7 @@ let imgElements: any = [];
 interface IProps {
 	seoDetailsData: IContent;
 	seoEnvMap: IEnvMap;
-	seoCategoryListData: Array<string>;
+	seoCategoryListData: Array<ICategory>;
 	seoCategoryDataList: ICategoryList;
 }
 export default function App(props: IProps) {

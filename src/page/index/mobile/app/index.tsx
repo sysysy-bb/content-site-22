@@ -27,6 +27,7 @@ export default function App(props: IProps) {
 	const scrollRef = useRef<HTMLDivElement>(null);
 	const [canScrollLeft, setCanScrollLeft] = useState(false);
 	const [canScrollRight, setCanScrollRight] = useState(false);
+	const [name,setName]= useState('News');
 	const updateArrowStatus = () => {
 		const el = scrollRef.current;
 		if (!el) return;
@@ -34,7 +35,15 @@ export default function App(props: IProps) {
 		// +1 防止浮点误差
 		setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 1);
 	};
-
+	useEffect(()=>{
+		let isName=seoCategoryListData.find((item)=>{
+			return item.id === Number(seoNewList[0].category[0])
+		})
+		if(isName){
+			setName(isName.name)
+		}
+	})
+	
 	useEffect(() => {
 		updateArrowStatus();
 		const el = scrollRef.current;
@@ -61,7 +70,7 @@ export default function App(props: IProps) {
 						<div className={styles["top-show"]}>
 							<div className={styles["show-content"]}>
 								<div className={styles["txt-content"]}>
-									<div className={styles["category"]}>{getLocale(lang, 'nature')}</div>
+									<div className={styles["category"]}>{name}</div>
 									<div className={styles["title"]}>{seoNewList[0].title}</div>
 								</div>
 								<LinkOrA className={styles["read-more"]} path={appendCreativeIdToHref(`/${lang}/${seoNewList[0].id || seoNewList[0].path}`, creativeId, widgetId)}>{getLocale(lang, 'read_more')}</LinkOrA>
