@@ -35,6 +35,7 @@ export default function MSearch(props: IProps) {
     const [resultList, setResultList] = useState<any[]>([]);
     const [hasMore, setHasMore] = useState(true);
     // const [loading, setLoading] = useState(false);
+    const [load, setLoad] = useState(false);
     const [isLoadingMore, setIsLoadingMore] = useState(false);
     const inputRef = useRef<HTMLInputElement>(null);
     const [hasSearched, setHasSearched] = useState(false);
@@ -60,6 +61,7 @@ export default function MSearch(props: IProps) {
                 return;
             }
             setHasSearched(true);
+            setLoad(true);
             try {
                 const params = {
                     page_size: 24,
@@ -87,6 +89,10 @@ export default function MSearch(props: IProps) {
                         () => inputRef.current && inputRef.current.focus(),
                         0
                     );
+                }
+            } finally {
+                if (isMountedRef.current) {
+                    setLoad(false); // 结束 loading
                 }
             }
         }
@@ -230,7 +236,7 @@ export default function MSearch(props: IProps) {
                     </div>
                 )
             } */}
-            {
+            {/* {
                 hasSearched ? (
                     resultList && resultList.length > 0 ? (
                         <div className={styles["search-results"]}>
@@ -254,7 +260,31 @@ export default function MSearch(props: IProps) {
                         </div>
                     )
                 ) : null  // 未搜索时不展示任何结果
-            }
+            } */}
+            {load ? (
+                <div className={styles["loading"]}></div> // 你可以替换为 loading 图标或动画
+            ) : resultList.length > 0 ? (
+                <div className={styles["search-results"]}>
+                    {resultList.map((item, index) => (
+                        <div ref={index === resultList.length - 1 ? lastItemRef : null}>
+                            <ResultCard
+                                widgetId={widgetId}
+                                key={`${item?.id || index}`}
+                                imgDomain={imgDomain}
+                                creativeId={creativeId}
+                                lang={lang}
+                                showTime={showTime}
+                                item={item}
+                            />
+                        </div>
+                    ))}
+                </div>
+            ) : hasSearched ? (
+                <div className={styles["empty"]}>
+                    <img src={Empty} alt="empty" />
+                </div>
+            ) : null}
+
 
 
         </div>
