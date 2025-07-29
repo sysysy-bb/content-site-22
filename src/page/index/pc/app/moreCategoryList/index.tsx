@@ -45,7 +45,7 @@ export default function MoreCategoryList(props: IProps) {
 			</div>
 			<div className={styles['btn']}>
 				<LinkOrA path={appendCreativeIdToHref(`/${lang}/list/${categoryName}`,creativeId,widgetId)} className={styles['more']}>
-					{getLocale(lang, "learn more")}
+					{getLocale(lang, "see_more")}
 				</LinkOrA>
 			</div>
 		</div>

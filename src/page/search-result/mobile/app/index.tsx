@@ -24,7 +24,7 @@ const recommendAds = [
 ]
 // import { appendCreativeIdToHref } from '@utils';
 // 主域使用的site id
-const MAIN_SITE_ID = '24786993';
+const MAIN_SITE_ID = '24791353';
 
 interface IProps {
 	seoActiveCategory: string;

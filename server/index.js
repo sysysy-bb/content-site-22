@@ -101,7 +101,7 @@ const getSiteConfigByHostname = async function (url, hostname, imgDomain, creati
 			// 如果未获取到数据，使用myworldfix.com做为默认数据
 			if (!siteData) {
 				siteData = {
-					siteId: '24786993',
+					siteId: '24791353',
 					zoneMap: {
 						'160x600_pc_category_left': '45697',
 						'160x600_pc_category_right': '45698',
@@ -278,7 +278,7 @@ app.get(['^/:lang/', '^/:lang/index.html', '^/:lang/home.html'], async function 
 			return axios
 				.get(`${API_PATH}/summary/list2`, {
 					params: {
-						page_size: 13,
+						page_size: 20,
 						page_index: 1,
 						category_id: category.id,
 						site_id: siteId
@@ -306,7 +306,7 @@ app.get(['^/:lang/', '^/:lang/index.html', '^/:lang/home.html'], async function 
 		const filteredListData = section.listData.filter(item => !excludeIds.has(item.id));
 		return {
 			...section,
-			listData: filteredListData
+			listData: filteredListData.slice(0,filteredListData.length>12?12:filteredListData.length)
 		}
 	})
 	// 是否展示时间

@@ -1,6 +1,6 @@
 // 默认使用语言, 语言列表, 可以参考国家缩写对应表: https://yumingsuoxie.bmcx.com/
 const API_PREFIX = '/feed';
-const DEFAULT_SITE_ID = '24786993';
+const DEFAULT_SITE_ID = '24791353';
 const API_GAME_BRIDGE_PREFIX = '/gamebridge/v1';
 
 // 默认语言列表

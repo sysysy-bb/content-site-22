@@ -96,7 +96,7 @@ export default function App(props: IProps) {
 			if (_imgs.length > 1) {
 				return (
 					<div className={styles["carousel"]}>
-						<Swiper swiperName="swiper_1" swiperList={_imgs} swiperHeight={400} swipeWidth={1114} swiperGap={0} />
+						<Swiper swiperName="swiper_1" swiperList={_imgs} swiperHeight={563} swipeWidth={1114} swiperGap={0} />
 					</div>
 				)
 			}
