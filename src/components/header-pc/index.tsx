@@ -40,6 +40,7 @@ export default function HeaderPc(props: IProps) {
 	const showTime = seoEnvMap && seoEnvMap.timeEnable && seoEnvMap.timeEnable.enable === false ? false : true;
 	const [listData, setListData] = useState<Array<IContent>>([]);
 	const [loading, setLoading] = useState(false);
+	const [isNosearch, setNosearch] = useState(false);
 	const [time, setTime] = useState(null);
 	const [nextData, setNextData] = useState([]);
 
@@ -75,6 +76,7 @@ export default function HeaderPc(props: IProps) {
 	const inputKeyDown = (e: any) => {
 		if (e.key === 'Enter') {
 			handleSearch()
+			setNosearch(true)
 		}
 
 	}
@@ -191,6 +193,12 @@ export default function HeaderPc(props: IProps) {
 		}
 		sendEvent('page_reach');
 	}, [loading])
+	useEffect(()=>{
+		if(!isSearch){
+			setSearchValue("")
+			setListData([])
+		}
+	},[isSearch])
 
 	return (
 		<div className={styles['header-component']}>
@@ -248,7 +256,7 @@ export default function HeaderPc(props: IProps) {
 
 			{
 				isSearch && (
-					<IsSearch creativeId={creativeId} widgetId={widgetId} scrollSearch={scrollSearch} showTime={showTime} loading={loading} imgDomain={seoEnvMap.imgDomain} listData={listData} setIsSearch={setIsSearch} isSearch={isSearch} lang={lang} searchValue={searchValue} inputChange={inputChange} inputKeyDown={inputKeyDown} handleSearch={handleSearch} />
+					<IsSearch isNosearch={isNosearch} creativeId={creativeId} widgetId={widgetId} scrollSearch={scrollSearch} showTime={showTime} loading={loading} imgDomain={seoEnvMap.imgDomain} listData={listData} setIsSearch={setIsSearch} isSearch={isSearch} lang={lang} searchValue={searchValue} inputChange={inputChange} inputKeyDown={inputKeyDown} handleSearch={handleSearch} />
 				)
 			}
 

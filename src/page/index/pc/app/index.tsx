@@ -16,13 +16,12 @@ import cls from 'classnames';
 
 interface IProps {
 	seoEnvMap: IEnvMap;
-	seoActiveCategory: ICategory;
 	seoCategoryListData: Array<ICategory>;
 	seoCategoryDataList: Array<ICategoryList>;
 	seoNewList: Array<IContent>,
 }
 export default function App(props: IProps) {
-	const { seoEnvMap, seoActiveCategory, seoCategoryListData, seoCategoryDataList, seoNewList } = props;
+	const { seoEnvMap, seoCategoryListData, seoCategoryDataList, seoNewList } = props;
 	const { creativeId, theme, isMobile, lang, logo, imgDomain, timeEnable, widgetId } = seoEnvMap;
 	const showTime = timeEnable && timeEnable.enable === false ? false : true;
 	const [detail1ContentHtml, setDetail1ContentHtml] = useState('');

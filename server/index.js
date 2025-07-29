@@ -306,7 +306,7 @@ app.get(['^/:lang/', '^/:lang/index.html', '^/:lang/home.html'], async function 
 		const filteredListData = section.listData.filter(item => !excludeIds.has(item.id));
 		return {
 			...section,
-			listData: filteredListData.slice(0,filteredListData.length>12?12:filteredListData.length)
+			listData: filteredListData.slice(0,isMobile?(filteredListData.length>5?5:filteredListData.length):(filteredListData.length>12?12:filteredListData.length))
 		}
 	})
 	// 是否展示时间
@@ -331,8 +331,7 @@ app.get(['^/:lang/', '^/:lang/index.html', '^/:lang/home.html'], async function 
 			res.end(SSR(ENV, {
 				seoEnvMap,
 				seoCategoryListData,
-				seoActiveCategory: seoCategoryListData[0],
-				seoCategoryDataList: filterData,
+				seoCategoryDataList: filterData.slice(0, isMobile ? 3 : seoCategoryListData.length),
 				seoNewList: sortListData.slice(0, isMobile ? 4 : 8)
 			}, f2eFiles));
 		}))

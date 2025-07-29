@@ -23,11 +23,12 @@ interface IProps {
 	scrollSearch: () => void
 	creativeId: string
 	widgetId: string
+	isNosearch:boolean
 }
 
 
 export default function IsSearch(props: IProps) {
-	const { setIsSearch, isSearch, lang, searchValue, inputChange, handleSearch, inputKeyDown, listData, loading, imgDomain, showTime, scrollSearch, creativeId, widgetId } = props;
+	const { isNosearch,setIsSearch, isSearch, lang, searchValue, inputChange, handleSearch, inputKeyDown, listData, loading, imgDomain, showTime, scrollSearch, creativeId, widgetId } = props;
 	const lastItemRef = useRef<HTMLDivElement>(null);
 
 	useEffect(() => {
@@ -101,7 +102,7 @@ export default function IsSearch(props: IProps) {
 										}
 									</div>
 								) : (
-									searchValue && (
+									searchValue && isNosearch && (
 										<>
 											<div className={styles["none-result"]}>
 												<img src={noneImg} className={styles["none_img"]} alt="" />
