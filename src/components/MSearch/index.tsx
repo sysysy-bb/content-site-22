@@ -20,7 +20,7 @@ interface IProps {
     onClose: () => void;
     siteId: string;
     showTime: boolean;
-    widgetId:string;
+    widgetId: string;
 }
 
 // 是否启用拉取
@@ -30,7 +30,7 @@ let useFetch = false;
 let nowPage = 1;
 // ...existing code...
 export default function MSearch(props: IProps) {
-    const { lang, creativeId, imgDomain, onClose, siteId, showTime,widgetId } = props;
+    const { lang, creativeId, imgDomain, onClose, siteId, showTime, widgetId } = props;
     const [searchValue, setSearchValue] = useState("");
     const [resultList, setResultList] = useState<any[]>([]);
     const [hasMore, setHasMore] = useState(true);
@@ -43,6 +43,7 @@ export default function MSearch(props: IProps) {
     const [page, setPage] = useState(1);
     const PAGE_SIZE = 12;
     let nowList: any[] = [];
+
     useEffect(() => {
         if (inputRef.current) {
             inputRef.current.focus();
@@ -113,7 +114,7 @@ export default function MSearch(props: IProps) {
         [handleSearch, searchValue]
     );
 
-    
+
 
 
     const [loading, setLoading] = useState(false);
@@ -197,13 +198,13 @@ export default function MSearch(props: IProps) {
                     />
                 </div>
             </div>
-
-            {
-                resultList.length > 0 && (
+            <div className={styles["search-title"]}>
+                {searchValue}
+            </div>
+            {/* {
+                resultList.length > 0 ? (
                     <>
-                        <div className={styles["search-title"]}>
-                            {searchValue}
-                        </div>
+
                         <div className={styles["search-results"]}>{
                             resultList.map((item, index) => (
                                 <div ref={index === resultList.length - 1 ? lastItemRef : null}>
@@ -220,14 +221,41 @@ export default function MSearch(props: IProps) {
                             ))
                         }
                         </div>
-                        
+
                     </>
+                ) : (
+                    <div className={styles["empty"]}>
+                        <img src={Empty} alt="empty" />
+                    </div>
                 )
-               
-
-
+            } */}
+            {
+                hasSearched ? (
+                    resultList && resultList.length > 0 ? (
+                        <div className={styles["search-results"]}>
+                            {resultList.map((item, index) => (
+                                <div ref={index === resultList.length - 1 ? lastItemRef : null}>
+                                    <ResultCard
+                                        widgetId={widgetId}
+                                        key={`${item?.id || index}`}
+                                        imgDomain={imgDomain}
+                                        creativeId={creativeId}
+                                        lang={lang}
+                                        showTime={showTime}
+                                        item={item}
+                                    />
+                                </div>
+                            ))}
+                        </div>
+                    ) : (
+                        <div className={styles["empty"]}>
+                            <img src={Empty} alt="empty" />
+                        </div>
+                    )
+                ) : null  // 未搜索时不展示任何结果
             }
-            
+
+
         </div>
     )
 }

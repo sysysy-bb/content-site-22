@@ -40,7 +40,15 @@ export default function ResultCard(props: IProps) {
             event_label: title,
         });
     };
-
+    function formatDateTimeLocal(timeString: string) {
+		const date = new Date(timeString)
+		const year = date.getFullYear()
+		const month = String(date.getMonth() + 1).padStart(2, "0")
+		const day = String(date.getDate()).padStart(2, "0")
+		const hours = String(date.getHours()).padStart(2, "0")
+		const mins = String(date.getMinutes()).padStart(2, "0")
+		return `${year}-${month}-${day} ${hours}:${mins}`
+	}
     return (
         <LinkOrA className={cls(styles["result-card"])} path={href} onClick={onContentClick}>
             <div className={styles["img"]}>
@@ -49,7 +57,7 @@ export default function ResultCard(props: IProps) {
             <div className={styles["right"]}>
                 <div className={styles["title"]}>{title}</div>
                 {
-                    showTime && <div className={styles["time"]}>{getFormattedDate(published_time)}</div>
+                    showTime && <div className={styles["time"]}>{formatDateTimeLocal(published_time)}</div>
                 }
             </div>
         </LinkOrA>
