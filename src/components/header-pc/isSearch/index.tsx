@@ -4,7 +4,7 @@ import styles from './style.less';
 import { getLocale } from '@utils/locales';
 import { IContent, IEnvMap } from '@types';
 import { useEffect, useRef } from 'preact/hooks';
-import noneImg from '@assets/images/404.jpg'
+import noneImg from '@assets/images/nosearch.png'
 import LazyImg from '@components/lazy-img';
 import { appendCreativeIdToHref, getFormattedDateTwo, getScaleImgSrc } from '@utils';
 
@@ -75,7 +75,7 @@ export default function IsSearch(props: IProps) {
 					) : (
 						<>
 							{
-								listData ? listData.length !== 0 && (
+								listData && listData.length !== 0 ? (
 									<div className={styles["search-result-list"]}>
 										{
 											listData.map((item, index) => {
@@ -101,15 +101,18 @@ export default function IsSearch(props: IProps) {
 										}
 									</div>
 								) : (
-									<>
-										<div className={styles["none-result"]}>
-											<img src={noneImg} className={styles["none_img"]} alt="" />
+									searchValue && (
+										<>
+											<div className={styles["none-result"]}>
+												<img src={noneImg} className={styles["none_img"]} alt="" />
 
-											<div className={styles["none-text"]}>
+												{/* <div className={styles["none-text"]}>
 												{getLocale(lang, 'no_result')}
+											</div> */}
 											</div>
-										</div>
-									</>
+										</>
+									)
+
 								)
 							}
 						</>

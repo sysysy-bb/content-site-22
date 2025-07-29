@@ -195,6 +195,7 @@ export default function MSearch(props: IProps) {
                         value={searchValue}
                         ref={inputRef}
                         type="text"
+                        placeholder={getLocale(lang, "search")}
                     />
                 </div>
             </div>

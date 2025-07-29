@@ -12,6 +12,8 @@ import CategoryListData from './CategoryListData';
 import { fetchSearchLists } from '@stores';
 import IsSearch from './isSearch';
 import { LazyImg } from '@components';
+import LazyImage from '@components/lazy-img';
+import nosearch from '@assets/images/nosearch.png';
 
 interface IProps {
 	logo?: string,

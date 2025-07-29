@@ -62,25 +62,6 @@ export default function HeaderMobile(props: IProps) {
 						<path d="M17.2049 16.452L21 20.2462L19.7462 21.5L15.952 17.7049C14.5402 18.8366 12.7842 19.4522 10.9748 19.4496C6.57271 19.4496 3 15.8769 3 11.4748C3 7.07271 6.57271 3.5 10.9748 3.5C15.3769 3.5 18.9496 7.07271 18.9496 11.4748C18.9522 13.2842 18.3366 15.0402 17.2049 16.452ZM15.4274 15.7945C16.5517 14.6379 17.1797 13.0878 17.1774 11.4748C17.1774 8.04829 14.4013 5.27218 10.9748 5.27218C7.54829 5.27218 4.77218 8.04829 4.77218 11.4748C4.77218 14.9013 7.54829 17.6774 10.9748 17.6774C12.5878 17.6797 14.1379 17.0517 15.2945 15.9274L15.4274 15.7945Z" fill="black" />
 					</svg>
 				</div>
-				{/* {
-					showSearch &&
-					<span className={styles['toSearch']} onClick={toggleInput} />
-				} */}
-				{/* {showInput ? (
-					<div className={styles['header-content-input']}>
-						<input
-							type="text"
-							value={inputValue}
-							placeholder="Search..."
-							className={styles['header-input']}
-							onChange={(e) => saveValue(e.target.value)}
-							onKeyDown={inputKeyDown}
-						/>
-						<img src={SearchPng} alt="Icon 1" className={styles['input-search']} onClick={showSearchResult} />
-						<img src={deletePng} alt="Icon 2" className={styles['input-delete']} onClick={toggleInput} />
-					</div>
-				) : null
-				} */}
 			</div>
 			{
 				showMenu && (
