@@ -9,7 +9,7 @@ import defaultLogo from "@assets/images/logoDefault.png"
 import cls from 'classnames';
 import { getLocale } from '@utils/locales';
 import { MSearch } from '@components';
-
+import { LazyImg ,LinkOrA } from '@components';
 interface IProps {
 	seoEnvMap: IEnvMap;
 	useMenu: boolean
@@ -52,7 +52,9 @@ export default function HeaderMobile(props: IProps) {
 	return (
 		<div className={styles['header-component-mobile']}>
 			<div className={styles['header-content']}>
-				<a className={styles['title']} style={{ backgroundImage: `url(${logo ? logo : defaultLogo})` }} href={appendCreativeIdToHref(`/${lang}`, creativeId,widgetId)} title="Maticoo News" />
+				<LinkOrA className={styles['title']} path={appendCreativeIdToHref(`/${lang}`, creativeId, widgetId)} >
+						<LazyImg src={logo ? logo : defaultLogo} alt={"logo"} />
+				</LinkOrA>
 				<div className={styles['right']}>
 					<svg onClick={() => setShowMenu(true)} xmlns="http://www.w3.org/2000/svg" width="24" height="25" viewBox="0 0 24 25" fill="none">
 						<path d="M4.125 18.875H19.875M4.125 12.875H19.875M4.125 6.875H19.875" stroke="black" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" />
