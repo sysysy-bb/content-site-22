@@ -931,7 +931,7 @@ app.get(['^/:lang/:contentId'], async function (req, res, next) {
 							params: {
 								page_size: 29,
 								page_index: 1,
-								category_id: CategoryListData[i].id,
+								category_id: CategoryListData[i].id || CategoryListData[0].id,
 								site_id: siteId,
 								language: lang.toUpperCase(),
 								need_other: false
@@ -939,7 +939,25 @@ app.get(['^/:lang/:contentId'], async function (req, res, next) {
 						})
 						.then((res) => {
 							return {
-								category_name: CategoryListData[i].name,
+								category_name: CategoryListData[i].name || CategoryListData[0].name,
+								listData: res.data.data,
+							};
+						});
+				} else {
+					featchCategoryList = axios
+						.get(`${API_PATH}/summary/list2`, {
+							params: {
+								page_size: 29,
+								page_index: 1,
+								category_id: CategoryListData[0].id,
+								site_id: siteId,
+								language: lang.toUpperCase(),
+								need_other: false
+							},
+						})
+						.then((res) => {
+							return {
+								category_name: CategoryListData[0].name,
 								listData: res.data.data,
 							};
 						});

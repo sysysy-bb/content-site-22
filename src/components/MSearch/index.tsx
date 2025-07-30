@@ -68,9 +68,12 @@ export default function MSearch(props: IProps) {
                     page_index: 1,
                     keyword,
                     site_id: siteId,
-                    last_id: ""
+                    last_id: "",
+
+                    language: lang.toUpperCase(),
+                    need_other: false
                 };
-                const res = await fetchResultList(params);
+                const res = await fetchSearchLists(params);
                 if (isMountedRef.current) {
                     setResultList(res.data || []);
                     setHasMore(res.data.length >= params.page_size);
@@ -139,8 +142,8 @@ export default function MSearch(props: IProps) {
                 keyword: searchValue,
                 last_id: resultList[resultList.length - 1].m_id,
                 site_id: siteId,
-				language: lang.toUpperCase(),
-				need_other: false
+                language: lang.toUpperCase(),
+                need_other: false
             }).then((res: IContentList) => {
                 const { data } = res;
                 nowList = resultList.concat(data)

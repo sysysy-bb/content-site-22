@@ -53,7 +53,9 @@ export default function HeaderPc(props: IProps) {
 				page_index: nowPage,
 				keyword: searchValue,
 				last_id: "",
-				site_id: siteId
+				site_id: siteId,
+				language: lang.toUpperCase(),
+				need_other: false
 			}).then((res: IContentList) => {
 				const { data } = res;
 				nowList = listData.concat(data)
