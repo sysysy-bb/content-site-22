@@ -302,7 +302,7 @@ app.get(['^/:lang/', '^/:lang/index.html', '^/:lang/home.html'], async function 
 		return new Date(b.published_time) - new Date(a.published_time);
 	})
 
-	const excludeIds = new Set(sortListData.slice(0, isMobile ? 4 : 8).map(item => item.id));
+	const excludeIds = new Set(sortListData.slice(0, 8).map(item => item.id));
 	//排除综合分类的数据
 	const filterData = seoCategoryDataList.map((section, index) => {
 		const filteredListData = section.listData.filter(item => !excludeIds.has(item.id));
@@ -334,7 +334,7 @@ app.get(['^/:lang/', '^/:lang/index.html', '^/:lang/home.html'], async function 
 				seoEnvMap,
 				seoCategoryListData,
 				seoCategoryDataList: filterData.slice(0, isMobile ? 3 : seoCategoryListData.length),
-				seoNewList: sortListData.slice(0, isMobile ? 4 : 8)
+				seoNewList: sortListData.slice(0, sortListData.length>8?8: sortListData.length)
 			}, f2eFiles));
 		}))
 		.catch(err => {
