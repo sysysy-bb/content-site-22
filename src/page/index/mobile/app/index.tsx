@@ -25,96 +25,90 @@ export default function App(props: IProps) {
 	const { imgDomain, lang, creativeId, widgetId } = seoEnvMap;
 	// console.log(widgetId, 'widgetId');
 	const scrollRef = useRef<HTMLDivElement>(null);
-	const [canScrollLeft, setCanScrollLeft] = useState(false);
-	const [canScrollRight, setCanScrollRight] = useState(false);
+	// const [canScrollLeft, setCanScrollLeft] = useState(false);
+	// const [canScrollRight, setCanScrollRight] = useState(false);
 	const [name, setName] = useState('News');
-	const updateArrowStatus = () => {
-		const el = scrollRef.current;
-		if (!el) return;
-		setCanScrollLeft(el.scrollLeft > 0);
-		// +1 防止浮点误差
-		setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 1);
+	const [currentIndex, setCurrentIndex] = useState(0);
+	const timerRef = useRef<NodeJS.Timeout | null>(null);
+	const [isVisible, setIsVisible] = useState(false);
+	const indexTopRef = useRef<HTMLDivElement>(null);
+	const handleArrowClick = (dir: "left" | "right") => {
+		setCurrentIndex(prev => {
+			if (dir === "left") {
+				return prev > 0 ? prev - 1 : prev;
+			} else {
+				return prev < 4 ? prev + 1 : prev;
+			}
+		});
+		if (timerRef.current) clearInterval(timerRef.current);
+		// resetAutoPlay();
 	};
 	useEffect(() => {
-		let isName = seoCategoryListData.find((item) => {
-			return item.id === Number(seoNewList[0].category[0])
-		})
-		if (isName) {
-			setName(isName.name)
+		if (!isVisible) return;
+		const timer = setInterval(() => {
+			setCurrentIndex(prev => prev >= 4 ? 0 : prev + 1);
+		}, 3000);
+		return () => clearInterval(timer);
+	}, [isVisible])
+	const currentItem = seoNewList[currentIndex];
+	const canleft = currentIndex > 0;
+	const canright = currentIndex < 4;
+	useEffect(() => {
+		if (seoCategoryListData.length && currentItem) {
+			const isName = seoCategoryListData.find((item) => item.id === Number(currentItem.category?.[0]));
+			if (isName) setName(isName.name);
 		}
-	})
+	}, [currentIndex, seoCategoryListData, currentItem]);
+	    // Intersection Observer 监听可视区域
+    useEffect(() => {
+        const observer = new window.IntersectionObserver(
+            (entries) => {
+                if (entries[0].isIntersecting) {
+                    setIsVisible(true);
+                } else {
+                    setIsVisible(false);
+                }
+            },
+            { threshold: 0.1 }
+        );
+        if (indexTopRef.current) {
+            observer.observe(indexTopRef.current);
+        }
+        return () => {
+            if (indexTopRef.current) observer.unobserve(indexTopRef.current);
+        };
+    }, []);
 
-	useEffect(() => {
-		updateArrowStatus();
-		const el = scrollRef.current;
-		if (!el) return;
-		el.addEventListener("scroll", updateArrowStatus, { passive: true });
-		return () => el.removeEventListener("scroll", updateArrowStatus);
-	}, []);
-
-	// 点击箭头滚动
-	const scrollByWidth = (dir: "left" | "right") => {
-		const el = scrollRef.current;
-		if (!el) return;
-		const delta = (dir === "left" ? -1 : 1) * el.clientWidth * 0.8;
-		el.scrollBy({ left: delta, behavior: "smooth" });
-	};
 
 	return (
 		<section className={styles["index-wrap-mobile"]}>
 			<HeaderMobile seoEnvMap={seoEnvMap} useMenu={true} seoCategoryListData={seoCategoryListData} seoActiveCategory={""} />
 			<div className={styles["index-card"]}>
-				{seoNewList[0] && (
-					<div className={styles["index-top"]}>
-						<LazyImage src={getScaleImgSrc(seoNewList[0], imgDomain, "585*466")} alt={seoNewList[0].title} />
+				{currentItem && (
+					<div className={styles["index-top"]} ref={indexTopRef}>
+						<LazyImage src={getScaleImgSrc(currentItem, imgDomain, "585*466")} alt={currentItem.title} />
 						<div className={styles["top-show"]}>
 							<div className={styles["show-content"]}>
 								<div className={styles["txt-content"]}>
 									<div className={styles["category"]}>{name}</div>
-									<div className={styles["title"]}>{seoNewList[0].title}</div>
+									<div className={styles["title"]}>{currentItem.title}</div>
 								</div>
-								<LinkOrA className={styles["read-more"]} path={appendCreativeIdToHref(`/${lang}/${seoNewList[0].id || seoNewList[0].path}`, creativeId, widgetId)}>{getLocale(lang, 'read_more')}</LinkOrA>
+								<LinkOrA className={styles["read-more"]} path={appendCreativeIdToHref(`/${lang}/${currentItem.id || currentItem.path}`, creativeId, widgetId)}>{getLocale(lang, 'read_more')}</LinkOrA>
 							</div>
 						</div>
 					</div>
 				)}
 				<div className={styles["arrow"]}>
-					<svg
-						onClick={() => canScrollLeft && scrollByWidth("left")}
-						style={{ opacity: canScrollLeft ? 1 : 0.4, cursor: canScrollLeft ? "pointer" : "not-allowed" }}
-						xmlns="http://www.w3.org/2000/svg"
-						width="24" height="24" viewBox="0 0 24 24" fill="none"
-					>
-						<path
-							d="M10 16L6 12M6 12L10 8M6 12H18"
-							stroke="black"
-							strokeOpacity={canScrollLeft ? 1 : 0.4}
-							strokeWidth="1.5"
-							strokeMiterlimit="10"
-							strokeLinecap="round"
-							strokeLinejoin="round"
-						/>
+					<svg onClick={canleft ? () => handleArrowClick("left") : undefined} style={{ cursor: canleft ? "pointer" : "not-allowed" }} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+						<path d="M10 16L6 12M6 12L10 8M6 12H18" stroke="black" strokeOpacity={canleft ? 1 : 0.4} stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" />
 					</svg>
-					<svg
-						onClick={() => canScrollRight && scrollByWidth("right")}
-						style={{ opacity: canScrollRight ? 1 : 0.4, cursor: canScrollRight ? "pointer" : "not-allowed" }}
-						xmlns="http://www.w3.org/2000/svg"
-						width="24" height="24" viewBox="0 0 24 24" fill="none"
-					>
-						<path
-							d="M14 16L18 12M18 12L14 8M18 12H6"
-							stroke="black"
-							strokeOpacity={canScrollRight ? 1 : 0.4}
-							strokeWidth="1.5"
-							strokeMiterlimit="10"
-							strokeLinecap="round"
-							strokeLinejoin="round"
-						/>
+					<svg onClick={canright ? () => handleArrowClick("right") : undefined} style={{ cursor: canright ? "pointer" : "not-allowed" }} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+						<path d="M14 16L18 12M18 12L14 8M18 12H6" stroke="black" strokeOpacity={canright ? 1 : 0.4} stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" />
 					</svg>
 				</div>
 				<div className={styles["scroll-wrap"]} ref={scrollRef} style={{ overflowX: "auto", whiteSpace: "nowrap" }}>
 					{
-						seoNewList.length >= 1 && seoNewList.slice(1).map((item, index, arr) => {
+						seoNewList.length >= 1 && seoNewList.slice(5).map((item, index, arr) => {
 							const isLast = index === arr.length - 1;
 							return (
 								<div key={index} className={styles["scroll-item-wrap"]}>
