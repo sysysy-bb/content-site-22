@@ -28,10 +28,10 @@ export default function App(props: IProps) {
 				<>
 
 					<HeaderMobile seoEnvMap={seoEnvMap} useMenu={true} seoCategoryListData={seoCategoryListData} seoActiveCategory={""} />
-					<section className={styles["text-info"]}>
-						<div className={styles["text-content"]}>
-							<div className={styles["content-header"]}>{getLocale(lang, 'privacy_policy')}</div>
-							<div className={styles["content-container"]}>
+					<section className={styles["text-info-mobile"]}>
+						<div className={styles["text-content-mobile"]}>
+							<div className={styles["content-header-mobile"]}>{getLocale(lang, 'privacy_policy')}</div>
+							<div className={styles["content-container-mobile"]}>
 								{renderContent()}
 							</div>
 						</div>
@@ -39,7 +39,7 @@ export default function App(props: IProps) {
 
 				</>
 			) : (
-				<div className={styles["privacy-policy-content"]}>
+				<div>
 					<HeaderPc logo={theme.logo} seoEnvMap={seoEnvMap} searchResult={""} seoCategoryListData={seoCategoryListData} ActiveCategory={""} />
 
 					<section className={styles["text-info"]}>

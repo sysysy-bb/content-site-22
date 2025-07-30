@@ -30,11 +30,11 @@ export default function App(props: IProps) {
 				{isMobile ? (
 					<>
 						<HeaderMobile seoEnvMap={seoEnvMap} useMenu={true} seoCategoryListData={seoCategoryListData} seoActiveCategory={""} />
-						<div className={styles["terms-text-content"]}>
-							<div className={styles["content-header"]}>
+						<div className={styles["terms-text-content-mobile"]}>
+							<div className={styles["content-header-mobile"]}>
 								{getLocale(lang, "terms_of_use")}
 							</div>
-							<div className={styles["content-container"]}>
+							<div className={styles["content-container-mobile"]}>
 								{renderContent()}
 							</div>
 						</div>

@@ -48,17 +48,21 @@ export default function App(props: IProps) {
 		// const matched = seoCategoryDataList.find(item => item.category_name === category_name);
 		if (seoCategoryDataList) {
 			// 过滤掉与当前内容 id 相同的数据
-			const excludeIds = [id, seoCategoryDataList.listData[oneNums]?.id, seoCategoryDataList.listData[twoNums]?.id];
+			const excludeIds = [id];
+			const excludeMIds = [ seoCategoryDataList.listData[oneNums]?.m_id, seoCategoryDataList.listData[twoNums]?.m_id];
 
 			const filteredList = seoCategoryDataList.listData.filter(
 				item => !excludeIds.includes(item.id)
+			);
+			const filteredLists = filteredList.filter(
+				item => !excludeMIds.includes(item.m_id)
 			);
 			// console.log(seoCategoryDataList.listData[oneNums].id, "seoCategoryDataList.listData[oneNums].id");
 			// console.log(seoCategoryDataList.listData[twoNums].id, "seoCategoryDataList.listData[twoNums].id");
 
 			// console.log(filteredList, "filteredList");
 
-			setList(filteredList.length > 24 ? filteredList.slice(0, 24) : filteredList);
+			setList(filteredLists.length > 24 ? filteredLists.slice(0, 24) : filteredLists);
 			// console.log(filteredList.length > 24 ? filteredList.slice(0, 24) : filteredList, "filteredList.length > 26 ? filteredList.slice(0, 26) : filteredList");
 
 		}

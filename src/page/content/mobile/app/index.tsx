@@ -77,7 +77,7 @@ export default function App(props: IProps) {
 		// const matched = seoCategoryDataList.find(item => item.category_name === category_name);
 		if (seoCategoryDataList) {
 			// 过滤掉与当前内容 id 相同的数据
-			const filteredList = seoCategoryDataList.listData.filter(item => item.id !== id && item.id !==seoCategoryDataList.listData[oneNum].id);
+			const filteredList = seoCategoryDataList.listData.filter(item => item.id !== id && item.m_id !==seoCategoryDataList.listData[oneNum]?.m_id);
 			setList(filteredList);
 		}
 	}, [seoCategoryDataList, category_name, id]);
@@ -86,13 +86,13 @@ export default function App(props: IProps) {
 
 
 	useEffect(() => {
-		if (list.length > 0) {
-			if (list.length > oneNum) {
-				details(list[oneNum].path, siteId).then((res: any) => {
+		if (seoCategoryDataList.listData.length > 0) {
+			if (seoCategoryDataList.listData.length > oneNum) {
+				details(seoCategoryDataList.listData[oneNum]?.path, siteId).then((res: any) => {
 					setDetailT(res.data.data);
 				})
 			} else {
-				details(list[3].path, siteId).then((res: any) => {
+				details(seoCategoryDataList.listData[3]?.path, siteId).then((res: any) => {
 					setDetailT(res.data.data);
 				})
 			}
