@@ -95,7 +95,7 @@ export default function CategoryListData(props: IProps) {
 			</div>
 			{
 				isMore && (
-					<div className={styles['header-nav-more-bg']} style={{ top: scrollY <= 200 ? '179px' : '125px' }}>
+					<div className={styles['header-nav-more-bg']} style={{ top: scrollY <= 200 ? '179px' : '101px' }}>
 						<div className={styles["header-nav-more"]} ref={CategoryRef}>
 							{
 								seoCategoryListData.slice(5, seoCategoryListData.length).map((item, index) => {
