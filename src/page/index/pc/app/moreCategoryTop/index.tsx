@@ -14,11 +14,12 @@ interface IProps {
 	lang: string
 	creativeId: string
 	widgetId: string
+	isIndexTop?: boolean
 }
 
 
 export default function MoreCategoryTop(props: IProps) {
-	const { isTop, categoryList, imgDomain, lang,creativeId,widgetId } = props;
+	const { isTop, categoryList, imgDomain, lang,creativeId,widgetId,isIndexTop } = props;
 	const isFour = isTop ? 4 : 1;
 
 	return (
@@ -38,7 +39,7 @@ export default function MoreCategoryTop(props: IProps) {
 			</LinkOrA>
 			{
 				isTop && categoryList.length > 1 && (
-					<div className={styles['top-three']}>
+					<div className={cls(styles['top-three'],isIndexTop && styles['top-index'])}>
 						{
 							categoryList.slice(1, categoryList.length > isFour ? isFour : categoryList.length).map((item, index) => {
 								return (

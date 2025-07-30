@@ -136,7 +136,7 @@ export default function App(props: IProps) {
 			<HeaderPc logo={theme.logo} seoEnvMap={seoEnvMap} searchResult={""} seoCategoryListData={seoCategoryListData} ActiveCategory={""} />
 			<div className={styles['index-banner']}>
 				<div className={styles['banner-content']}>
-					<div className={styles['content-more']}>
+					<div className={styles['content-more']} style={{ borderRight: 'none' }}>
 						{
 							seoNewList && seoNewList.length > 0 && (
 								<div className={styles['content-top-swiper']}>
@@ -195,7 +195,7 @@ export default function App(props: IProps) {
 					</div>
 
 
-					<div className={styles['banner-right']}>
+					<div className={styles['banner-right']} style={{ borderLeft: '0.5px solid #CCC' }}>
 						<div className={styles['right-top']}>
 							<div className={styles['top-title']}>{getLocale(lang, "latest news")}</div>
 							{

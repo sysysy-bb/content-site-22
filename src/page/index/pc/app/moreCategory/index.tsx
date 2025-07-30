@@ -101,7 +101,7 @@ export default function MoreCategory(props: IProps) {
 			}
 			{
 				categoryList.length > isTwelve && (
-					<MoreCategoryTop lang={lang} isTop={true} categoryList={categoryList.slice(isTwelve, isSixTeen)} imgDomain={imgDomain} creativeId={creativeId} widgetId={widgetId} />
+					<MoreCategoryTop isIndexTop={isIndexTop} lang={lang} isTop={true} categoryList={categoryList.slice(isTwelve, isSixTeen)} imgDomain={imgDomain} creativeId={creativeId} widgetId={widgetId} />
 				)
 			}
 		</div>

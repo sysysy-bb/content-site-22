@@ -1,6 +1,6 @@
 {
 	"name": "content-site",
-	"version": "0.0.6",
+	"version": "0.0.7",
 	"components": "ConetntSiteV22",
 	"main": "./src/index.js",
 	"scripts": {
