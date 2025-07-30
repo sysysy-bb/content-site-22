@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import cls from 'classnames';
 import defaultLogoUrl from '@assets/images/logoDefault.png'
 import searchUrl from '@assets/images/search.svg'
@@ -170,23 +170,6 @@ export default function HeaderPc(props: IProps) {
 
 
 	useEffect(() => {
-		// 发送gtm事件: 首页进入事件
-		// gtmEvent('search_result_pv', {
-		// 	event_label: 'search-result'
-		// });
-
-		// adsComponentsInit().then(() => {
-		// 	window.adsTag.cmd.push(() => {
-		// 		Object.keys(adsMap).forEach(adsId => {
-		// 			const { width, height, zoneId } = adsMap[adsId];
-		// 			const dom = document.querySelector(`[data-ads-id="${adsId}"]`);
-		// 			window.adsTag.renderAds(dom, width, height, zoneId);
-		// 		});
-		// 	});
-		// });
-
-		// category = activeCategory;
-		// setLoading(true);
 		setTime(new Date().getTime());
 	}, []);
 
@@ -197,49 +180,74 @@ export default function HeaderPc(props: IProps) {
 		}
 		sendEvent('page_reach');
 	}, [loading])
-	useEffect(()=>{
-		if(!isSearch){
+	useEffect(() => {
+		if (!isSearch) {
 			setSearchValue("")
 			setListData([])
 		}
-	},[isSearch])
+	}, [isSearch])
+
+
+	const [scrollY, setScrollY] = useState(0);
+
+	const lastRun = useRef(0); 
+
+	useEffect(() => {
+		const throttleTime = 100; 
+
+		const handleScroll = () => {
+			const now = Date.now();
+			if (now - lastRun.current >= throttleTime) {
+				setScrollY(window.scrollY);
+				lastRun.current = now;
+			}
+		};
+
+		window.addEventListener("scroll", handleScroll);
+		return () => window.removeEventListener("scroll", handleScroll);
+	}, []);
 
 	return (
 		<div className={styles['header-component']}>
 			<div className={styles["top"]}>
-				<div className={styles["header-lang"]}>
-					<div className={styles["header-policy"]}>
-						{
-							headerPolicy.map((item, index) => {
-								return (
-									<>
-										<a href={item.url} key={item.name} className={styles['header-policy-item']}>{item.name}</a>
-										{
-											index !== headerPolicy.length - 1 && (
-												<div className={styles["line"]} />
-											)
-										}
-									</>
-								)
-							})
-						}
-					</div>
-					<div className={styles["header-language"]}>
+				{
+					scrollY <= 200 && (
+						<div className={styles["header-lang"]}>
+							<div className={styles["header-policy"]}>
+								{
+									headerPolicy.map((item, index) => {
+										return (
+											<>
+												<a href={item.url} key={item.name} className={styles['header-policy-item']}>{item.name}</a>
+												{
+													index !== headerPolicy.length - 1 && (
+														<div className={styles["line"]} />
+													)
+												}
+											</>
+										)
+									})
+								}
+							</div>
+							<div className={styles["header-language"]}>
 
-						<div className={styles["language-item"]} onClick={() => { setIsLanguage(!isLanguage) }}>
-							<div className={styles["language-name"]}>{lang}</div>
-							<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" className={cls(styles["language-icon"], isLanguage ? styles["language-icon-active"] : "")}>
-								<path d="M8 11L4.5359 6.5L11.4641 6.5L8 11Z" fill="white" fill-opacity="0.5" />
-							</svg>
+								<div className={styles["language-item"]} onClick={() => { setIsLanguage(!isLanguage) }}>
+									<div className={styles["language-name"]}>{lang}</div>
+									<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" className={cls(styles["language-icon"], isLanguage ? styles["language-icon-active"] : "")}>
+										<path d="M8 11L4.5359 6.5L11.4641 6.5L8 11Z" fill="white" fill-opacity="0.5" />
+									</svg>
+								</div>
+
+								{
+									isLanguage && (
+										<LanguageList lang={lang} languageList={languageList} setIsLanguage={setIsLanguage} />
+									)
+								}
+							</div>
 						</div>
+					)
+				}
 
-						{
-							isLanguage && (
-								<LanguageList lang={lang} languageList={languageList} setIsLanguage={setIsLanguage} />
-							)
-						}
-					</div>
-				</div>
 				<div className={styles['header-wrap']}>
 					<LinkOrA className={styles['title']} path={appendCreativeIdToHref(`/${lang}`, creativeId, widgetId)} >
 						<LazyImg src={logo ? logo : defaultLogoUrl} alt={"logo"} />
@@ -253,7 +261,7 @@ export default function HeaderPc(props: IProps) {
 			{
 				seoCategoryListData && seoCategoryListData.length > 0 && (
 					<div className={styles['class-catrgory']}>
-						<CategoryListData seoCategoryListData={seoCategoryListData} seoEnvMap={seoEnvMap} setIsMore={setIsMore} isMore={isMore} ActiveCategory={ActiveCategory} />
+						<CategoryListData scrollY={scrollY} seoCategoryListData={seoCategoryListData} seoEnvMap={seoEnvMap} setIsMore={setIsMore} isMore={isMore} ActiveCategory={ActiveCategory} />
 					</div>
 				)
 			}
