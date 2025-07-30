@@ -190,10 +190,10 @@ export default function HeaderPc(props: IProps) {
 
 	const [scrollY, setScrollY] = useState(0);
 
-	const lastRun = useRef(0); 
+	const lastRun = useRef(0);
 
 	useEffect(() => {
-		const throttleTime = 100; 
+		const throttleTime = 100;
 
 		const handleScroll = () => {
 			const now = Date.now();
@@ -209,7 +209,7 @@ export default function HeaderPc(props: IProps) {
 
 	return (
 		<div className={styles['header-component']}>
-			<div className={styles["top"]}>
+			<div className={styles["top"]} style={{ padding: scrollY <= 200 ? '12px 0 24px' : '6px 0' }}>
 				{
 					scrollY <= 200 && (
 						<div className={styles["header-lang"]}>
@@ -248,7 +248,7 @@ export default function HeaderPc(props: IProps) {
 					)
 				}
 
-				<div className={styles['header-wrap']}>
+				<div className={styles['header-wrap']} >
 					<LinkOrA className={styles['title']} path={appendCreativeIdToHref(`/${lang}`, creativeId, widgetId)} >
 						<LazyImg src={logo ? logo : defaultLogoUrl} alt={"logo"} />
 					</LinkOrA>
